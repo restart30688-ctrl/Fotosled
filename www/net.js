@@ -153,7 +153,7 @@ function srcOf(m){if(m.img)return m.img;var el=document.querySelector('[data-th=
 function openSeek(m){
 if(SK)closeSeek();
 var s=DB.subs.filter(function(x){return x.mid===m.id&&x.from===N.me}).sort(function(a,b){return b.at-a.at})[0];
-SK={m:m,sub:s||null,phase:s?(s.st==="ok"?"ok":s.st==="no"?"no":"wait"):"look",radar:false,watch:0,raf:0,pos:null,d:null,brg:0,range:100,shot:"",err:"",near:false};
+SK={m:m,sub:s||null,phase:s?(s.st==="ok"?"ok":s.st==="no"?"no":"wait"):"look",radar:false,watch:0,raf:0,pos:null,d:null,brg:0,range:100,shot:"",near:false};
 Q("#fsSeek").classList.add("on");renderSeek();F.S.p("tap")}
 function closeSeek(){if(!SK)return;stopRadar();SK=null;Q("#fsSeek").classList.remove("on");Q("#fsSeek").innerHTML="";F.TOP();if(!typing())F.DRAW();schedule()}
 function stopRadar(){if(!SK)return;if(SK.watch){try{navigator.geolocation.clearWatch(SK.watch)}catch(e){}SK.watch=0}
@@ -190,7 +190,7 @@ SK.raf=requestAnimationFrame(step)}
 function enableRadar(){
 if(!SK)return;var m=SK.m;
 if(!m.gps){F.TS("📍","Ведущий не отметил точку для этого места");return}
-SK.radar=true;SK.err="";renderSeek();
+SK.radar=true;renderSeek();
 if(!navigator.geolocation){F.TS("📍","GPS недоступен на этом устройстве");return}
 if(SK.watch)navigator.geolocation.clearWatch(SK.watch);
 SK.watch=navigator.geolocation.watchPosition(function(p){
@@ -289,9 +289,9 @@ F.S.p(ok?"win":"no");if(ok)F.BU(innerWidth/2,innerHeight*.4,90);
 F.TS(ok?"✅":"↩️",ok?"Кадр принят — игрок получил XP":"Отправлено на пересъёмку");
 renderLead();schedule();if(!typing())F.DRAW()}
 
-/* ---------- обновления ---------- */
-var OCK="fs_ota_cache",OGK="fs_ota_cfg";
-var OTA={cfg:{own:"restart30688-ctrl",repo:"Fotosled",br:"main",auto:true},cache:null,remote:null,ready:null,busy:false,st:"idle",msg:"Ещё не проверялось",pct:0,note:"",sig:""};
+/* ---------- обновления по воздуху ---------- */
+var OCK="fs_ota_cache",OGK="fs_ota_cfg",DEF_OWN="restart30688-ctrl";
+var OTA={cfg:{own:DEF_OWN,repo:"Fotosled",br:"main",auto:true},cache:null,remote:null,ready:null,busy:false,st:"idle",msg:"Ещё не проверялось",pct:0,note:"",sig:""};
 try{var oc=JSON.parse(localStorage.getItem(OGK));if(oc)Object.assign(OTA.cfg,oc)}catch(e){}
 try{var ok2=JSON.parse(localStorage.getItem(OCK));if(ok2&&ok2.game)OTA.cache=ok2}catch(e){}
 function otaCfgSave(){try{localStorage.setItem(OGK,JSON.stringify(OTA.cfg))}catch(e){}}
@@ -300,21 +300,33 @@ function otaLog(ic,m){var b=Q("#otaLog");if(!b)return;var d=document.createEleme
 d.innerHTML=ic+" <b>"+new Date().toLocaleTimeString("ru",{hour:"2-digit",minute:"2-digit"})+"</b> "+m;
 b.appendChild(d);while(b.children.length>30)b.firstChild.remove();b.scrollTop=b.scrollHeight}
 function otaKb(n){return Math.round(n/1024)+" КБ"}
-function otaGet(u,ms){var ac=new AbortController(),t=setTimeout(function(){ac.abort()},ms||8000);
+function otaGet(u,ms){var ac=new AbortController(),t=setTimeout(function(){ac.abort()},ms||9000);
 return fetch(u,{signal:ac.signal,cache:"no-store"}).then(function(r){clearTimeout(t);return r},function(e){clearTimeout(t);throw e})}
 function otaPull(u,expect,onp){
-return otaGet(u,25000).then(function(r){
+return otaGet(u,30000).then(function(r){
 if(!r.ok)throw new Error("HTTP "+r.status);
 var total=expect||+r.headers.get("content-length")||0;
-if(!r.body||!r.body.getReader)return r.text().then(function(t){onp(t.length,t.length);return t});
+if(!r.body||!r.body.getReader)return r.arrayBuffer().then(function(ab){var b=new Uint8Array(ab);onp(b.length,b.length);return{buf:b,text:TD.decode(b)}});
 var rd=r.body.getReader(),ch=[],got=0;
 function step(){return rd.read().then(function(s){
-if(s.done){var b=new Uint8Array(got),o=0;ch.forEach(function(x){b.set(x,o);o+=x.length});return new TextDecoder().decode(b)}
+if(s.done){var b=new Uint8Array(got),o=0;ch.forEach(function(x){b.set(x,o);o+=x.length});onp(got,total||got);return{buf:b,text:TD.decode(b)}}
 ch.push(s.value);got+=s.value.length;onp(got,total);return step()})}
 return step()})}
-function otaSha(t){try{return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(h){
+function otaSha(buf){try{return crypto.subtle.digest("SHA-256",buf).then(function(h){
 return[].map.call(new Uint8Array(h),function(x){return("0"+x.toString(16)).slice(-2)}).join("")},function(){return""})}catch(e){return Promise.resolve("")}}
 function otaSane(h){return typeof h==="string"&&h.indexOf("FSOK")>=0&&h.indexOf("FSOTA")<0&&/<\/html>\s*$/.test(h)}
+function otaFile(name,meta,onp,tries){
+return otaPull(otaBase()+"www/"+name+"?t="+Date.now(),meta.bytes||0,onp).then(function(res){
+if(!otaSane(res.text)&&name==="game.html")throw new Error("файл игры повреждён");
+return otaSha(res.buf).then(function(h){
+var shaOk=meta.sha256&&h&&h===meta.sha256;
+if(!shaOk&&meta.bytes&&res.buf.length!==meta.bytes)
+throw new Error("размер не совпал: "+res.buf.length+" из "+meta.bytes+" байт");
+return res})})
+.catch(function(e){
+if(tries>1){otaLog("↻",name+": повтор ("+(4-tries)+"/3)");
+return new Promise(function(r){setTimeout(r,900)}).then(function(){return otaFile(name,meta,onp,tries-1)})}
+throw e})}
 function otaRender(){
 if(!Q("#otaCard"))return;
 var sig=[OTA.st,OTA.msg,Math.round(OTA.pct*100),OTA.cache?OTA.cache.v:0,OTA.remote?OTA.remote.v:0,!!OTA.ready,OTA.note].join("|");
@@ -322,7 +334,7 @@ if(OTA.sig===sig)return;OTA.sig=sig;
 var cur=Q("#otaCur"),rem=Q("#otaRem"),src=Q("#otaSrc"),dot=Q("#otaDot"),msg=Q("#otaMsg"),bar=Q("#otaBar"),note=Q("#otaNote"),ap=Q("#otaApply");
 if(cur){cur.textContent="стоит "+(OTA.cache?"v"+OTA.cache.v:"встроенная");cur.className=OTA.cache?"cur":"off"}
 if(rem){rem.textContent=OTA.remote?("в сети v"+OTA.remote.v):(OTA.st==="bad"?"нет связи":"не проверено");
-rem.className=(OTA.remote&&OTA.cache&&OTA.remote.v>OTA.cache.v)?"new":(OTA.remote?"":"off")}
+rem.className=(OTA.remote&&(!OTA.cache||OTA.remote.v>OTA.cache.v))?"new":(OTA.remote?"":"off")}
 if(src)src.textContent=OTA.ready?"готово к установке":(OTA.cache?"из кэша":"из APK");
 if(dot)dot.className=OTA.st==="idle"?"":OTA.st;
 if(msg)msg.textContent=OTA.msg;
@@ -335,35 +347,34 @@ if(OTA.ready&&!d2){var s2=document.createElement("span");s2.className="navdot";n
 if(!OTA.ready&&d2)d2.remove()}}
 function otaCheck(force,silent){
 if(OTA.busy)return Promise.resolve();
-OTA.busy=true;OTA.st="check";OTA.msg="Проверяю обновления…";OTA.pct=0;OTA.ready=null;otaRender();
+OTA.busy=true;OTA.st="check";OTA.msg="Проверяю обновления…";OTA.pct=0;OTA.ready=null;OTA.sig="";otaRender();
 if(!silent)otaLog("🔎",otaBase()+"version.json");
-return otaGet(otaBase()+"version.json?t="+Date.now(),7000).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
+return otaGet(otaBase()+"version.json?t="+Date.now(),8000).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
 .then(function(m){
 OTA.remote=m;
-if(OTA.cache&&m.v<=OTA.cache.v&&!force){OTA.st="ok";OTA.msg="Установлена свежая версия v"+OTA.cache.v;OTA.pct=1;OTA.note=m.note||"";otaRender();if(!silent){F.S.p("ok");otaLog("✅","Обновлений нет")}return}
-OTA.st="dl";OTA.msg="Скачиваю v"+m.v+"…";otaRender();
+if(OTA.cache&&m.v<=OTA.cache.v&&!force){OTA.st="ok";OTA.msg="Установлена свежая версия v"+OTA.cache.v;OTA.pct=1;OTA.note=m.note||"";OTA.sig="";otaRender();if(!silent){F.S.p("ok");otaLog("✅","Обновлений нет")}return}
+OTA.st="dl";OTA.msg="Скачиваю v"+m.v+"…";OTA.sig="";otaRender();
 if(!silent)otaLog("⬇️","Обновление до v"+m.v+(m.note?" · "+m.note:""));
-var fg=(m.files&&m.files["game.html"])||{},fn=(m.files&&m.files["net.js"])||{},g=null,n="";
-return otaPull(otaBase()+"www/game.html?t="+Date.now(),fg.bytes,function(a,b){OTA.pct=b?a/b:0;OTA.msg="Скачиваю v"+m.v+" · "+otaKb(a);otaRender()})
-.then(function(t){g=t;
-if(fg.bytes&&g.length!==fg.bytes)throw new Error("файл пришёл обрезанным ("+g.length+" из "+fg.bytes+")");
-if(!otaSane(g))throw new Error("файл игры повреждён");
-return otaSha(g)})
-.then(function(h){if(fg.sha256&&h&&h!==fg.sha256)throw new Error("контрольная сумма не совпала");
-return otaPull(otaBase()+"www/net.js?t="+Date.now(),fn.bytes,function(){}).catch(function(){return""})})
-.then(function(t){n=t;
-OTA.ready={v:m.v,game:g,net:n};OTA.note=m.note||"";OTA.st="ok";OTA.pct=1;
-OTA.msg="Готово к установке · v"+m.v+" · "+otaKb(g.length+n.length);
+var fg=(m.files&&m.files["game.html"])||{},fn=(m.files&&m.files["net.js"])||{},G=null,Nn="";
+return otaFile("game.html",fg,function(a,b){OTA.pct=b?a/b:0;OTA.msg="Скачиваю v"+m.v+" · "+otaKb(a);OTA.sig="";otaRender()},3)
+.then(function(res){G=res;
+return otaFile("net.js",fn,function(){},3).catch(function(){return{text:"",buf:new Uint8Array(0)}})})
+.then(function(res){Nn=res;
+var bytes=G.buf.length+Nn.buf.length;
+OTA.ready={v:m.v,game:G.text,net:Nn.text,bytes:bytes};OTA.note=m.note||"";OTA.st="ok";OTA.pct=1;
+OTA.msg="Готово к установке · v"+m.v+" · "+otaKb(bytes);OTA.sig="";
 otaRender();F.S.p("ok");F.BU(innerWidth*.5,innerHeight*.5,80);
 otaLog("✅","Скачано v"+m.v+" — нажми «Применить»");
-F.TS("🔄","Обновление v"+m.v+" готово",{l:"В НАСТРОЙКИ",fn:function(){F.GO("set")}})})})
+F.TS("🔄","Обновление v"+m.v+" готово",{l:"ПРИМЕНИТЬ",fn:otaApply})})})
 .catch(function(e){
-OTA.st="bad";OTA.msg="Не удалось: "+(e.name==="AbortError"?"сеть не ответила":e.message);OTA.pct=0;otaRender();
-if(!silent){F.S.p("no");otaLog("⚠️",OTA.msg)}})
-.then(function(){OTA.busy=false;otaRender()})}
+var t=e.name==="AbortError"?"сеть не ответила":e.message;
+OTA.st="bad";OTA.msg="Не удалось: "+t;OTA.pct=0;OTA.sig="";otaRender();
+if(/размер не совпал/.test(t))OTA.note="Манифест устарел. Запусти в GitHub: Actions → OTA manifest → Run workflow.";
+if(!silent){F.S.p("no");otaLog("⚠️",t)}})
+.then(function(){OTA.busy=false;OTA.sig="";otaRender()})}
 function otaApply(){
 if(!OTA.ready)return;F.SAVE();
-try{localStorage.setItem(OCK,JSON.stringify({v:OTA.ready.v,game:OTA.ready.game,net:OTA.ready.net,at:Date.now()}))}
+try{localStorage.setItem(OCK,JSON.stringify({v:OTA.ready.v,game:OTA.ready.game,net:OTA.ready.net,bytes:OTA.ready.bytes,at:Date.now()}))}
 catch(e){F.TS("💾","Не хватило памяти для обновления");otaLog("⚠️","Кэш переполнен");return}
 otaLog("🚀","Запуск v"+OTA.ready.v);F.S.p("ok");
 var html=OTA.ready.game,net=OTA.ready.net;
@@ -372,7 +383,7 @@ html=re.test(html)?html.replace(re,"<scr"+"ipt>"+net+"<\/scr"+"ipt>"):html.repla
 setTimeout(function(){document.open();document.write(html);document.close()},260)}
 function otaReset(){
 try{localStorage.removeItem(OCK)}catch(e){}
-OTA.cache=null;OTA.ready=null;OTA.remote=null;OTA.st="idle";OTA.pct=0;OTA.msg="Кэш очищен — вернётся встроенная версия";
+OTA.cache=null;OTA.ready=null;OTA.remote=null;OTA.st="idle";OTA.pct=0;OTA.msg="Кэш очищен — вернётся встроенная версия";OTA.sig="";
 otaRender();otaLog("🗑","Кэш обновления удалён");F.S.p("no");F.TS("↩️","Обновление сброшено");
 setTimeout(function(){location.reload()},700)}
 function otaMount(){
@@ -384,18 +395,22 @@ card.innerHTML='<h3>🔄 ОБНОВЛЕНИЯ ИГРЫ</h3>'+
 '<div id="otaTrack"><div id="otaBar"></div></div><div id="otaNote"></div>'+
 '<div class="orow"><button class="btn bs sm g2" data-ota="check">↻ Проверить</button><button class="btn sm g2" data-ota="force">⬇️ Скачать заново</button></div>'+
 '<div class="orow"><button class="btn bg sm g2" id="otaApply" data-ota="apply" disabled>🚀 Применить и перезапустить</button><button class="btn bw sm" data-ota="reset">↩︎ Сброс</button></div>'+
-'<div class="of"><label>Владелец репозитория</label><input type="text" id="otaOwn" spellcheck="false" autocomplete="off"></div>'+
-'<div class="of"><label>Репозиторий</label><input type="text" id="otaRepo" spellcheck="false" autocomplete="off"></div>'+
+'<div class="of"><label>Репозиторий · можно «владелец/имя»</label><input type="text" id="otaRepo" spellcheck="false" autocomplete="off"></div>'+
 '<div class="of"><label>Ветка (канал)</label><input type="text" id="otaBr" spellcheck="false" autocomplete="off"></div>'+
 '<label class="sw" style="margin-top:8px"><input type="checkbox" id="otaAuto"><span class="t"></span><span class="l">Проверять при запуске</span></label>'+
 '<div id="otaLog"></div>';
 grid.insertBefore(card,grid.firstChild);
-Q("#otaOwn").value=OTA.cfg.own;Q("#otaRepo").value=OTA.cfg.repo;Q("#otaBr").value=OTA.cfg.br;Q("#otaAuto").checked=OTA.cfg.auto;
-[["otaOwn","own"],["otaRepo","repo"],["otaBr","br"]].forEach(function(p){
-var el=Q("#"+p[0]);
-el.addEventListener("change",function(){OTA.cfg[p[1]]=el.value.trim()||OTA.cfg[p[1]];el.value=OTA.cfg[p[1]];otaCfgSave();OTA.remote=null;OTA.sig="";otaRender();otaLog("⚙️","Источник: "+otaBase())});
-el.addEventListener("focus",function(){pending=true});
-el.addEventListener("blur",function(){setTimeout(refresh,80)})});
+var rp=Q("#otaRepo");
+rp.value=OTA.cfg.own===DEF_OWN?OTA.cfg.repo:OTA.cfg.own+"/"+OTA.cfg.repo;
+Q("#otaBr").value=OTA.cfg.br;Q("#otaAuto").checked=OTA.cfg.auto;
+rp.addEventListener("change",function(){
+var v=rp.value.trim().replace(/^\/+|\/+$/g,"");
+if(v.indexOf("/")>0){var a=v.split("/");OTA.cfg.own=a[0].trim()||DEF_OWN;OTA.cfg.repo=a.slice(1).join("/").trim()||OTA.cfg.repo}
+else if(v)OTA.cfg.repo=v;
+rp.value=OTA.cfg.own===DEF_OWN?OTA.cfg.repo:OTA.cfg.own+"/"+OTA.cfg.repo;
+otaCfgSave();OTA.remote=null;OTA.sig="";otaRender();otaLog("⚙️","Источник: "+otaBase())});
+Q("#otaBr").addEventListener("change",function(e){OTA.cfg.br=e.target.value.trim()||"main";e.target.value=OTA.cfg.br;otaCfgSave();OTA.remote=null;OTA.sig="";otaRender();otaLog("⚙️","Ветка: "+OTA.cfg.br)});
+[rp,Q("#otaBr")].forEach(function(el){el.addEventListener("focus",function(){pending=true});el.addEventListener("blur",function(){setTimeout(refresh,80)})});
 Q("#otaAuto").addEventListener("change",function(e){OTA.cfg.auto=e.target.checked;otaCfgSave();otaLog("⚙️","Автопроверка: "+(e.target.checked?"вкл":"выкл"));F.S.p("tap")});
 card.addEventListener("pointerdown",function(e){e.stopPropagation()},true);
 card.addEventListener("click",function(e){
@@ -405,8 +420,8 @@ if(a==="check")otaCheck(false,false);
 else if(a==="force")otaCheck(true,false);
 else if(a==="apply")otaApply();
 else if(a==="reset")otaReset()});
-otaLog("🎒","Проверка обновлений готова");
-if(OTA.cache)otaLog("💾","В кэше v"+OTA.cache.v+" · "+otaKb(OTA.cache.game.length));
+otaLog("🔗",otaBase());
+if(OTA.cache)otaLog("💾","В кэше v"+OTA.cache.v+" · "+otaKb(OTA.cache.bytes||OTA.cache.game.length));
 OTA.sig="";otaRender()}
 
 /* ---------- лобби и украшения ---------- */
@@ -540,7 +555,7 @@ o.innerHTML='<div class="fsHelpCard"><h3>🎒 Как играть<button class="
 '<div class="hhM"><b>Кольца</b><em>Масштаб подстраивается сам: чем ближе, тем мельче деления.</em></div>'+
 '<div class="hhM"><b>Температура</b><em>Далеко → прохладно → тепло → очень горячо → «ты на месте».</em></div>'+
 '<div class="hhM"><b>Буква С</b><em>Север сверху. Пунктир ведёт от тебя к цели.</em></div></div>'+
-'<h4>Обновления</h4><p>Настройки → «Обновления игры» → «Проверить». Игра скачает свежую версию и применит её без переустановки APK.</p>'+
+'<h4>Обновления</h4><p>Настройки → «Обновления игры» → «Проверить», затем «Применить». Игра перезапустится на новой версии без переустановки APK.</p>'+
 '<div class="row" style="margin-top:12px"><button class="btn bg big w" data-hh>Понятно, играем 🎒</button></div></div>';
 o.classList.add("on");
 o.onclick=function(e){if(e.target===o||(e.target.closest&&e.target.closest("[data-hh]"))){F.S.p("tap");o.classList.remove("on")}}}
