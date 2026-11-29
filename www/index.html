@@ -1,0 +1,202 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><!--FSOTA-->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7FD4FF"><title>ФОТОСЛЕД</title>
+<style>
+:root{--sky:#7FD4FF;--s2:#35B6F5;--sun:#FFD84D;--pk:#FF5FA2;--pk2:#E03C82;--lm:#8BD450;--lm2:#5FA832;--or:#FF9A3D;--or2:#E0761C;--pu:#A97BFF;--cr:#FFF6E5;--pp:#FFFDF7;--ink:#4A3520;--mu:#8A7256;--sh:#E8D9BE;--bad:#FF6B6B;--f:system-ui,'Segoe UI',Roboto,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{position:fixed;inset:0;overscroll-behavior:none}
+body{font:700 15px/1.45 var(--f);color:var(--ink);background:var(--sky);overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input{font:inherit;color:inherit}
+svg,canvas{display:block;max-width:100%}
+::-webkit-scrollbar{width:12px;height:12px}::-webkit-scrollbar-track{background:#FFE9C4;border-radius:10px}::-webkit-scrollbar-thumb{background:linear-gradient(var(--pk),var(--pu));border-radius:10px;border:3px solid #FFE9C4}::-webkit-scrollbar-thumb:hover{background:var(--pk2)}
+html{scrollbar-color:var(--pk) #FFE9C4;scrollbar-width:thin}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(#5EC8FA,#9FE4FF 45%,#DFF7C9)}
+#sun{position:absolute;right:6%;top:5%;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFF3A8,var(--sun));box-shadow:0 0 0 16px rgba(255,216,77,.3);animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(11px)}}
+.cl{position:absolute;background:#fff;border-radius:50px;opacity:.9}
+.cl:before,.cl:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.c1{width:130px;height:40px;top:13%;left:-160px;animation:dr 36s linear infinite}
+.c1:before{width:56px;height:56px;top:-24px;left:22px}.c1:after{width:40px;height:40px;top:-15px;left:72px}
+.c2{width:96px;height:32px;top:34%;left:-130px;animation:dr 52s linear infinite 7s}
+.c2:before{width:42px;height:42px;top:-18px;left:17px}.c2:after{width:31px;height:31px;top:-12px;left:54px}
+@keyframes dr{to{transform:translateX(120vw)}}
+#hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:34vh}
+#wrap{position:relative;z-index:2;height:100%;overflow-y:auto;padding:14px 15px calc(24px + env(safe-area-inset-bottom))}
+.in{max-width:940px;margin:0 auto}
+header{display:flex;align-items:center;gap:11px;margin-bottom:13px}
+.mk{width:52px;height:52px;border-radius:17px;background:#fff;box-shadow:0 5px 0 var(--sh);display:grid;place-items:center;font-size:27px;flex:none;animation:bob 3s ease-in-out infinite}
+h1{font-size:19px;font-weight:900;color:var(--pk2);line-height:1.1}
+h1 small{display:block;font-size:10.5px;color:var(--mu);letter-spacing:1.2px;text-transform:uppercase}
+.spc{flex:1}
+.ib{width:42px;height:42px;border-radius:14px;background:#fff;box-shadow:0 4px 0 var(--sh);display:grid;place-items:center;font-size:18px;flex:none}
+.ib:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sh)}
+.ib.off{opacity:.45}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);gap:13px;align-items:start}
+.pan{background:var(--pp);border:4px solid #fff;border-radius:24px;padding:14px;box-shadow:0 6px 0 rgba(180,150,110,.25)}
+.st{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:900}
+.dot{width:13px;height:13px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px #FFF0C9;flex:none;animation:pl 1.4s ease-in-out infinite}
+.dot.ok{background:var(--lm);box-shadow:0 0 0 4px #E9F9D8;animation:none}
+.dot.bad{background:var(--bad);box-shadow:0 0 0 4px #FFE0E0;animation:none}
+.dot.dl{background:var(--s2);box-shadow:0 0 0 4px #DCF2FF}
+@keyframes pl{50%{box-shadow:0 0 0 9px rgba(255,216,77,.25)}}
+.track{height:16px;border-radius:10px;background:#FFE9C4;border:3px solid #fff;overflow:hidden;margin:11px 0 7px;box-shadow:0 3px 0 var(--sh)}
+.bar{height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--lm),var(--sun),var(--pk));transition:width .2s}
+.meta{display:flex;gap:7px;flex-wrap:wrap;font-size:10.5px;font-weight:900;color:var(--mu)}
+.tag{background:#fff;border-radius:10px;padding:4px 9px;box-shadow:0 3px 0 var(--sh)}
+.tag.hi{background:var(--lm);color:#fff;box-shadow:0 3px 0 var(--lm2)}
+.tag.nw{background:var(--pk);color:#fff;box-shadow:0 3px 0 var(--pk2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:900;font-size:13.5px;border-radius:17px;padding:11px 15px;min-height:46px;color:#fff;background:var(--pk);box-shadow:0 5px 0 var(--pk2)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--pk2)}
+.btn:disabled{opacity:.45}
+.bs{background:var(--s2);box-shadow:0 5px 0 #1E90CE}.bs:active{box-shadow:0 1px 0 #1E90CE}
+.bg{background:var(--lm);box-shadow:0 5px 0 var(--lm2)}.bg:active{box-shadow:0 1px 0 var(--lm2)}
+.bw{background:#fff;color:var(--mu);box-shadow:0 5px 0 var(--sh)}.bw:active{box-shadow:0 1px 0 var(--sh)}
+.sm{min-height:38px;padding:7px 11px;font-size:12px;border-radius:14px}.w{width:100%}.big{min-height:56px;font-size:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.g2{flex:1;min-width:0}
+.note{font-size:11px;color:var(--mu);margin-top:10px;line-height:1.45}
+h2{font-size:11px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:var(--mu);margin:0 0 8px}
+.fld{margin-bottom:8px}
+.fld label{display:block;font-size:10.5px;font-weight:900;color:var(--mu);margin-bottom:3px}
+input[type=text]{width:100%;background:#fff;border:3px solid #FFE0B2;border-radius:14px;padding:9px 11px;font-size:13px;font-weight:800;outline:none}
+input:focus{border-color:var(--pk)}
+.tgs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0}
+.tg{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:7px 9px;box-shadow:0 3px 0 var(--sh);font-size:11px;font-weight:900;color:var(--mu);min-height:40px}
+.tg input{display:none}
+.tg .t{width:40px;height:23px;border-radius:20px;background:var(--sh);position:relative;flex:none}
+.tg .t:after{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:.18s}
+.tg input:checked+.t{background:var(--lm)}.tg input:checked+.t:after{left:20px}
+#log{max-height:150px;overflow-y:auto;background:#FFF3E0;border-radius:16px;padding:9px 10px;font-size:11px;line-height:1.6;color:var(--mu);scrollbar-color:var(--pk) #FFE9C4;scrollbar-width:thin}
+#log b{color:var(--ink)}
+#fx{position:fixed;inset:0;z-index:60;pointer-events:none}
+@media(max-width:760px){.grid{grid-template-columns:1fr}#log{max-height:110px}}
+</style></head><body>
+<div id="bg"><div id="sun"></div><div class="cl c1"></div><div class="cl c2"></div>
+<svg id="hills" viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 150Q150 80 320 140T650 120T950 150T1200 110V300H0Z" fill="#8FD96A"/><path d="M0 200Q200 140 420 195T800 175T1200 205V300H0Z" fill="#6FC24A"/><path d="M0 250Q250 215 520 250T1000 240T1200 260V300H0Z" fill="#4E9E2E"/></svg></div>
+<div id="wrap"><div class="in">
+<header><div class="mk">🎒</div><h1>ФОТОСЛЕД<small>запуск и обновления по воздуху</small></h1><div class="spc"></div><button class="ib" id="sndB">🔊</button></header>
+<div class="grid">
+<div class="pan">
+<div class="st"><span class="dot" id="dot"></span><span id="st">Готовлю запуск…</span></div>
+<div class="track"><div class="bar" id="bar"></div></div>
+<div class="meta"><span class="tag" id="tCur">версия —</span><span class="tag" id="tNew">проверка…</span><span class="tag" id="tSrc">источник —</span><span class="tag" id="tSize">— КБ</span></div>
+<div class="row"><button class="btn bg big g2" id="play" disabled>▶ Играть</button><button class="btn bs big" id="chk">↻ Проверить</button></div>
+<div class="row"><button class="btn sm g2" id="upd">⬇️ Обновить сейчас</button><button class="btn bw sm g2" id="off">📴 Офлайн-версия</button><button class="btn bw sm" id="clr">🗑 Кэш</button></div>
+<p class="note">Игра хранится в памяти телефона и запускается мгновенно. Обновления приходят из репозитория при старте — переустанавливать APK не нужно. Прогресс, отряд и XP не трогаются.</p>
+</div>
+<div class="pan">
+<h2>Источник обновлений</h2>
+<div class="fld"><label>Владелец репозитория</label><input type="text" id="own" spellcheck="false"></div>
+<div class="fld"><label>Репозиторий</label><input type="text" id="repo" spellcheck="false"></div>
+<div class="fld"><label>Ветка (канал)</label><input type="text" id="br" spellcheck="false"></div>
+<div class="tgs">
+<label class="tg"><input type="checkbox" id="auto"><span class="t"></span>Автообновление</label>
+<label class="tg"><input type="checkbox" id="go"><span class="t"></span>Автозапуск</label>
+</div>
+<h2>Журнал</h2><div id="log"></div>
+</div>
+</div>
+</div></div>
+<canvas id="fx"></canvas>
+<script>
+(function(){
+"use strict";
+var Q=function(s){return document.querySelector(s)};
+var CK="fs_ota_cache",GK="fs_ota_cfg";
+var cfg={own:"restart30688-ctrl",repo:"Fotosled",br:"main",auto:true,go:true,snd:true};
+try{var c=JSON.parse(localStorage.getItem(GK));if(c)Object.assign(cfg,c)}catch(e){}
+var cache=null;try{var k=JSON.parse(localStorage.getItem(CK));if(k&&k.game)cache=k}catch(e){}
+var busy=false,ready=false,remote=null;
+function saveCfg(){try{localStorage.setItem(GK,JSON.stringify(cfg))}catch(e){}}
+function log(ic,m){var b=Q("#log"),d=document.createElement("div");d.innerHTML=ic+" "+m;b.appendChild(d);while(b.children.length>40)b.firstChild.remove();b.scrollTop=b.scrollHeight}
+function st(t,k){Q("#st").textContent=t;Q("#dot").className="dot"+(k?" "+k:"")}
+function bar(a,b){Q("#bar").style.width=(b?Math.min(100,Math.round(a/b*100)):0)+"%"}
+function kb(n){return Math.round(n/1024)+" КБ"}
+var AC=null,AG=null;
+function beep(k){if(!cfg.snd)return;try{if(!AC){var C=window.AudioContext||window.webkitAudioContext;AC=new C();AG=AC.createGain();AG.gain.value=.5;AG.connect(AC.destination)}if(AC.state==="suspended")AC.resume();
+var F=k==="ok"?[660,880,1180]:k==="bad"?[220,160]:k==="dl"?[880,1320]:[760];
+F.forEach(function(f,i){var t=AC.currentTime+i*.08,o=AC.createOscillator(),g=AC.createGain();o.type=k==="bad"?"sawtooth":"triangle";o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.13,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g);g.connect(AG);o.start(t);o.stop(t+.18)})}catch(e){}}
+var fc=Q("#fx"),fx=fc.getContext("2d"),ps=[],run=false;
+function sz(){var d=Math.min(2,devicePixelRatio||1);fc.width=innerWidth*d;fc.height=innerHeight*d;fx.setTransform(d,0,0,d,0,0)}
+function burst(x,y,n){var C=["#FF5FA2","#FFD84D","#8BD450","#35B6F5","#A97BFF"];for(var i=0;i<n;i++){var a=Math.random()*6.28,v=3+Math.random()*8;ps.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,r:4+Math.random()*6,c:C[i%5],ro:Math.random()*7,l:1})}if(!run){run=true;requestAnimationFrame(lp)}}
+function lp(){fx.clearRect(0,0,innerWidth,innerHeight);ps=ps.filter(function(p){return p.l>0});ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.25;p.ro+=.2;p.l-=.014;fx.save();fx.globalAlpha=Math.max(0,p.l);fx.translate(p.x,p.y);fx.rotate(p.ro);fx.fillStyle=p.c;fx.fillRect(-p.r/2,-p.r/2,p.r,p.r*.7);fx.restore()});if(ps.length)requestAnimationFrame(lp);else{run=false;fx.clearRect(0,0,innerWidth,innerHeight)}}
+function base(){return"https://raw.githubusercontent.com/"+cfg.own.trim()+"/"+cfg.repo.trim()+"/"+cfg.br.trim()+"/"}
+function get(u,ms){var ac=new AbortController(),t=setTimeout(function(){ac.abort()},ms||7000);
+return fetch(u,{signal:ac.signal,cache:"no-store"}).then(function(r){clearTimeout(t);return r},function(e){clearTimeout(t);throw e})}
+function pull(u,expect,onp){
+return get(u,25000).then(function(r){
+if(!r.ok)throw new Error("HTTP "+r.status);
+var total=expect||+r.headers.get("content-length")||0;
+if(!r.body||!r.body.getReader)return r.text().then(function(t){onp(t.length,t.length);return t});
+var rd=r.body.getReader(),ch=[],got=0;
+function step(){return rd.read().then(function(s){if(s.done){var b=new Uint8Array(got),o=0;ch.forEach(function(x){b.set(x,o);o+=x.length});return new TextDecoder().decode(b)}
+ch.push(s.value);got+=s.value.length;onp(got,total);return step()})}
+return step()})}
+function sha(t){try{return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(h){return[].map.call(new Uint8Array(h),function(x){return("0"+x.toString(16)).slice(-2)}).join("")},function(){return""})}catch(e){return Promise.resolve("")}}
+function sane(h){return typeof h==="string"&&h.indexOf("FSOK")>=0&&h.indexOf("FSOTA")<0&&/<\/html>\s*$/.test(h)}
+function mark(){Q("#tCur").textContent="версия "+(cache?cache.v:"встроенная");Q("#tCur").className="tag"+(cache?" hi":"");
+Q("#tSrc").textContent="источник "+(cache?"кэш":"встроенная");Q("#tSize").textContent=cache?kb(cache.game.length+ (cache.net||"").length):"—"}
+function enable(){ready=!!cache;Q("#play").disabled=!ready}
+function launch(game,net){
+var html=game;
+if(net){var re=/<script[^>]*src=["']net\.js["'][^>]*>\s*<\/script>/i;
+html=re.test(html)?html.replace(re,"<scr"+"ipt>"+net+"<\/scr"+"ipt>"):html.replace("</body>","<scr"+"ipt>"+net+"<\/scr"+"ipt></body>")}
+log("🚀","Запуск игры");
+document.open();document.write(html);document.close()}
+function bundled(){
+return Promise.all([pull("game.html",0,function(){}),pull("net.js",0,function(){}).catch(function(){return""})])
+.then(function(a){if(!sane(a[0]))throw new Error("Переименуй старый index.html в game.html");return{v:0,game:a[0],net:a[1],src:"встроенная"}})}
+function best(){
+if(cache)return Promise.resolve(cache);
+st("Загружаю встроенную версию…");return bundled().then(function(b){Q("#tSrc").textContent="источник встроенная";Q("#tSize").textContent=kb(b.game.length);return b})}
+function playNow(){best().then(function(b){launch(b.game,b.net)},function(e){st("Нет игры: "+e.message,"bad");beep("bad");log("⚠️",e.message)})}
+function check(force){
+if(busy)return Promise.resolve();busy=true;Q("#chk").disabled=true;Q("#upd").disabled=true;
+st("Проверяю обновления…");Q("#tNew").textContent="проверка…";Q("#tNew").className="tag";bar(0,1);
+log("🔎",base()+"version.json");
+return get(base()+"version.json?t="+Date.now(),6000).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
+.then(function(m){
+remote=m;Q("#tNew").textContent="в сети v"+m.v;Q("#tNew").className="tag"+(cache&&m.v>cache.v?" nw":"");
+if(cache&&m.v<=cache.v&&!force){st("Установлена свежая версия","ok");bar(1,1);log("✅","Обновлений нет · v"+cache.v);beep("ok");enable();return}
+st("Скачиваю v"+m.v+"…","dl");log("⬇️","Обновление до v"+m.v+(m.note?" · "+m.note:""));
+var fg=(m.files&&m.files["game.html"])||{},fn=(m.files&&m.files["net.js"])||{};
+var g=null,n="";
+return pull(base()+"www/game.html?t="+Date.now(),fg.bytes,function(a,b){bar(a,b||fg.bytes||1);Q("#tSize").textContent=kb(a)})
+.then(function(t){g=t;if(fg.bytes&&g.length!==fg.bytes)throw new Error("Файл пришёл обрезанным ("+g.length+" из "+fg.bytes+")");
+if(!sane(g))throw new Error("Файл игры повреждён");
+return sha(g)}).then(function(h){if(fg.sha256&&h&&h!==fg.sha256)throw new Error("Контрольная сумма не совпала");
+return pull(base()+"www/net.js?t="+Date.now(),fn.bytes,function(){}).catch(function(){return""})})
+.then(function(t){n=t;
+cache={v:m.v,game:g,net:n,at:Date.now()};
+try{localStorage.setItem(CK,JSON.stringify(cache))}catch(e){throw new Error("Не хватило памяти для кэша")}
+bar(1,1);st("Обновлено до v"+m.v,"ok");beep("dl");burst(innerWidth/2,innerHeight*.45,90);
+log("✅","Установлено v"+m.v+" · "+kb(g.length+n.length));mark();enable()})})
+.catch(function(e){
+var msg=e.name==="AbortError"?"сеть не ответила":e.message;
+if(cache){st("Офлайн · играю из кэша","ok");log("📴",msg+" — запускаю сохранённую версию")}
+else{st("Нет сети и кэша","bad");log("⚠️",msg);beep("bad")}
+Q("#tNew").textContent="нет связи";enable()})
+.then(function(){busy=false;Q("#chk").disabled=false;Q("#upd").disabled=false})}
+Q("#play").onclick=function(){beep("ok");playNow()};
+Q("#chk").onclick=function(){beep("tap");check(false)};
+Q("#upd").onclick=function(){beep("tap");check(true)};
+Q("#off").onclick=function(){beep("tap");st("Встроенная версия","ok");log("📴","Запуск версии из APK");
+bundled().then(function(b){launch(b.game,b.net)},function(e){st(e.message,"bad");beep("bad")})};
+Q("#clr").onclick=function(){localStorage.removeItem(CK);cache=null;mark();enable();bar(0,1);st("Кэш очищен","bad");log("🗑","Кэш удалён, прогресс игры сохранён");beep("bad")};
+Q("#sndB").onclick=function(){cfg.snd=!cfg.snd;saveCfg();Q("#sndB").textContent=cfg.snd?"🔊":"🔇";Q("#sndB").classList.toggle("off",!cfg.snd);if(cfg.snd)beep("tap")};
+["own","repo","br"].forEach(function(k){var el=Q("#"+k);el.value=cfg[k];
+el.addEventListener("change",function(){cfg[k]=el.value.trim()||cfg[k];el.value=cfg[k];saveCfg();log("⚙️","Источник: "+base())})});
+[["auto","Автообновление"],["go","Автозапуск"]].forEach(function(p){var el=Q("#"+p[0]);el.checked=cfg[p[0]];
+el.addEventListener("change",function(){cfg[p[0]]=el.checked;saveCfg();log("⚙️",p[1]+": "+(el.checked?"вкл":"выкл"));beep("tap")})});
+Q("#sndB").textContent=cfg.snd?"🔊":"🔇";Q("#sndB").classList.toggle("off",!cfg.snd);
+addEventListener("resize",sz);sz();mark();enable();
+log("🎒","Загрузчик готов · "+base());
+if(cache)log("💾","В кэше v"+cache.v+" · "+kb(cache.game.length));
+var start=cfg.auto?check(false):(st(cache?"Готово · кэш v"+cache.v:"Нажми «Проверить»","ok"),Promise.resolve());
+start.then(function(){
+if(cfg.go){enable();if(ready||!cache){setTimeout(function(){if(!document.hidden)playNow()},cache?650:200)}
+else{best().then(function(){enable();setTimeout(playNow,400)},function(){})}}
+else{st(cache?"Готово · нажми «Играть»":"Проверь обновления","ok");enable()}});
+})();
+</script></body></html>
