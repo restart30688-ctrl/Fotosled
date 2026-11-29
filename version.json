@@ -1,8 +1,15 @@
 {
-  "v": 1,
-  "note": "первый запуск обновлений по воздуху",
+  "v": 50,
+  "note": "Update net.js",
+  "at": "2026-11-29T07:52:08.629Z",
   "files": {
-    "game.html": { "bytes": 0, "sha256": "" },
-    "net.js": { "bytes": 0, "sha256": "" }
+    "game.html": {
+      "bytes": 107985,
+      "sha256": "3e8b7d7384ee0d73772c72d9deb7e3cd05cb51c47f777a85b7c14e538902713f"
+    },
+    "net.js": {
+      "bytes": 35371,
+      "sha256": "df4c1b47e72dbadb2a1dec213db444d12a58176ced8842523c06fbb5587aa67b"
+    }
   }
 }
