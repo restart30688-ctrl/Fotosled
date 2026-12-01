@@ -1,0 +1,425 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7FD4FF"><title>Следопыты · диагностика</title>
+<style>
+:root{--sky:#7FD4FF;--s2:#35B6F5;--s3:#1E90CE;--sun:#FFD84D;--pk:#FF5FA2;--pk2:#E03C82;--lm:#8BD450;--lm2:#5FA832;--or:#FF9A3D;--or2:#E0761C;--bad:#FF6B6B;--bad2:#D94A4A;--pu:#A97BFF;--cr:#FFF6E5;--pp:#FFFDF7;--ink:#4A3520;--mu:#8A7256;--sh:#E8D9BE;--deep:#101A2E;--f:system-ui,'Segoe UI',Roboto,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font:700 15px/1.45 var(--f);color:var(--ink);background:var(--sky);min-height:100dvh}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+svg,canvas{display:block;max-width:100%}
+html{scrollbar-color:var(--pk) #FFE9C4;scrollbar-width:thin}
+::-webkit-scrollbar{width:13px;height:13px}::-webkit-scrollbar-track{background:#FFE9C4;border-radius:10px}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--pk),var(--pu));border-radius:10px;border:3px solid #FFE9C4}
+::-webkit-scrollbar-thumb:hover{background:var(--pk2)}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(#4FC3F7,#9FE4FF 40%,#DFF7C9)}
+#sun{position:absolute;right:5%;top:4%;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFF3A8,var(--sun));box-shadow:0 0 0 17px rgba(255,216,77,.28);animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(12px)}}
+.cl{position:absolute;background:#fff;border-radius:60px;opacity:.85}
+.cl:before,.cl:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.c1{width:150px;height:46px;top:12%;left:-180px;animation:dr 42s linear infinite}
+.c1:before{width:64px;height:64px;top:-28px;left:26px}.c1:after{width:46px;height:46px;top:-18px;left:84px}
+@keyframes dr{to{transform:translateX(124vw)}}
+#hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:30vh}
+#wrap{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:0 15px 56px}
+header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 13px;margin:0 -15px 14px;background:rgba(255,246,229,.95);border-bottom:5px solid #fff;backdrop-filter:blur(9px)}
+.mk{width:46px;height:46px;border-radius:15px;background:#fff;box-shadow:0 4px 0 var(--sh);display:grid;place-items:center;font-size:24px;flex:none;animation:bob 3.4s ease-in-out infinite}
+h1{font-size:18px;font-weight:900;color:var(--pk2);line-height:1.1}
+h1 small{display:block;font-size:10px;color:var(--mu);letter-spacing:1.1px;text-transform:uppercase;margin-top:2px}
+.spc{flex:1}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:14px;background:#fff;box-shadow:0 4px 0 var(--sh);font-size:11.5px;font-weight:900;color:var(--mu)}
+.pill.ok{background:var(--lm);color:#fff;box-shadow:0 4px 0 var(--lm2)}
+.pill.bad{background:var(--bad);color:#fff;box-shadow:0 4px 0 var(--bad2)}
+.pill.warn{background:var(--or);color:#fff;box-shadow:0 4px 0 var(--or2)}
+.ib{width:42px;height:42px;border-radius:14px;background:#fff;box-shadow:0 4px 0 var(--sh);display:grid;place-items:center;font-size:18px;flex:none}
+.ib:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sh)}
+.ib.off{opacity:.45}
+.grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(292px,.92fr);gap:13px;align-items:start}
+.pan{background:var(--pp);border:4px solid #fff;border-radius:24px;padding:14px;box-shadow:0 6px 0 rgba(180,150,110,.25)}
+h2{font-size:11.5px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:var(--mu);margin:0 0 9px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:900;font-size:13px;border-radius:16px;padding:10px 14px;min-height:44px;color:#fff;background:var(--pk);box-shadow:0 5px 0 var(--pk2)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--pk2)}
+.btn:disabled{opacity:.45}
+.bs{background:var(--s2);box-shadow:0 5px 0 var(--s3)}.bs:active{box-shadow:0 1px 0 var(--s3)}
+.bg{background:var(--lm);box-shadow:0 5px 0 var(--lm2)}.bg:active{box-shadow:0 1px 0 var(--lm2)}
+.bw{background:#fff;color:var(--mu);box-shadow:0 5px 0 var(--sh)}.bw:active{box-shadow:0 1px 0 var(--sh)}
+.sm{min-height:36px;padding:6px 11px;font-size:11.5px;border-radius:13px}.w{width:100%}.big{min-height:54px;font-size:15.5px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.verdict{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ring{width:104px;height:104px;flex:none}
+.vnum{font-size:30px;font-weight:900;line-height:1}
+.vsub{font-size:11.5px;color:var(--mu);font-weight:800;margin-top:3px}
+.counts{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.cnt{font-size:11px;font-weight:900;color:#fff;border-radius:10px;padding:4px 10px}
+.cnt.ok{background:var(--lm)}.cnt.warn{background:var(--or)}.cnt.bad{background:var(--bad)}.cnt.skip{background:#C9BBA6}
+.track{height:15px;border-radius:9px;background:#FFE9C4;border:3px solid #fff;overflow:hidden;margin:11px 0 8px;box-shadow:0 3px 0 var(--sh)}
+.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lm),var(--sun),var(--pk));transition:width .2s}
+.ctl{margin-bottom:9px}
+.ctl label{display:flex;justify-content:space-between;font-size:10.5px;font-weight:900;color:var(--mu);margin-bottom:3px}
+.ctl label b{color:var(--pk2);font-variant-numeric:tabular-nums}
+input[type=text]{width:100%;background:#fff;border:3px solid #FFE0B2;border-radius:14px;padding:9px 11px;font-size:13px;font-weight:800;outline:none}
+input:focus,textarea:focus{border-color:var(--pk)}
+input[type=range]{-webkit-appearance:none;width:100%;height:28px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:11px;border-radius:9px;background:linear-gradient(90deg,var(--lm),var(--sun),var(--pk))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-6.5px;border-radius:50%;background:#fff;border:4px solid var(--pk)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--pk)}
+.seg{display:flex;background:#FFEFD5;border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;padding:7px 4px;border-radius:11px;font-weight:900;font-size:11px;color:var(--mu);min-height:34px}
+.seg button.on{background:var(--or);color:#fff;box-shadow:0 3px 0 var(--or2)}
+.tgs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.tg{display:flex;align-items:center;gap:8px;background:#fff;border-radius:13px;padding:7px 9px;box-shadow:0 3px 0 var(--sh);font-size:10.5px;font-weight:900;color:var(--mu);min-height:38px}
+.tg input{display:none}
+.tg .t{width:38px;height:22px;border-radius:20px;background:var(--sh);position:relative;flex:none}
+.tg .t:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.18s}
+.tg input:checked+.t{background:var(--lm)}.tg input:checked+.t:after{left:19px}
+textarea{width:100%;min-height:118px;background:var(--deep);color:#CFE3FF;border:3px solid #2C3766;border-radius:16px;padding:11px;font:600 11.5px/1.5 ui-monospace,monospace;outline:none;resize:vertical;scrollbar-color:var(--pk) #1D2440;scrollbar-width:thin}
+textarea::-webkit-scrollbar{width:11px}textarea::-webkit-scrollbar-track{background:#1D2440;border-radius:9px}
+textarea::-webkit-scrollbar-thumb{background:var(--pk);border-radius:9px;border:2px solid #1D2440}
+#results{margin-top:14px}
+.rlist{display:grid;gap:7px;max-height:min(56vh,520px);overflow-y:auto;padding-right:5px;scrollbar-color:var(--pk) #FFE9C4;scrollbar-width:thin}
+.res{background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 3px 0 var(--sh);border-left:6px solid var(--lm);animation:pop .26s ease both}
+.res.warn{border-left-color:var(--or)}.res.bad{border-left-color:var(--bad)}.res.skip{border-left-color:#C9BBA6;opacity:.7}
+.res .top{display:flex;align-items:center;gap:9px}
+.res .ico{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:900;flex:none;background:var(--lm)}
+.res.warn .ico{background:var(--or)}.res.bad .ico{background:var(--bad)}.res.skip .ico{background:#C9BBA6}
+.res .nm{font-size:12.5px;font-weight:900;flex:1;min-width:0}
+.res .grp{font-size:9.5px;font-weight:900;color:var(--mu);background:#FFF3E0;border-radius:8px;padding:3px 8px}
+.res .det{font-size:11px;color:var(--mu);font-weight:800;margin-top:5px;line-height:1.45;word-break:break-word}
+.res .fix{font-size:11px;font-weight:900;color:var(--pk2);margin-top:5px;background:#FFE9F3;border-radius:10px;padding:6px 9px}
+@keyframes pop{from{opacity:0;transform:translateY(7px)}}
+.note{font-size:11px;color:var(--mu);margin-top:9px;line-height:1.45}
+#toasts{position:fixed;left:50%;bottom:15px;transform:translateX(-50%);width:min(92vw,470px);z-index:60;display:flex;flex-direction:column;gap:7px;pointer-events:none}
+.toast{pointer-events:auto;display:flex;gap:9px;align-items:center;background:#fff;border:4px solid var(--lm);border-radius:18px;padding:9px 13px;font-size:12.5px;font-weight:900;box-shadow:0 6px 0 rgba(180,150,110,.3);animation:pop .3s cubic-bezier(.2,1.7,.4,1) both}
+.toast.bad{border-color:var(--bad)}
+#fx{position:fixed;inset:0;z-index:70;pointer-events:none}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.rlist{max-height:none}}
+</style></head><body>
+<div id="bg"><div id="sun"></div><div class="cl c1"></div>
+<svg id="hills" viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 150Q150 80 320 140T650 120T950 150T1200 110V300H0Z" fill="#8FD96A"/><path d="M0 200Q200 140 420 195T800 175T1200 205V300H0Z" fill="#6FC24A"/><path d="M0 250Q250 215 520 250T1000 240T1200 260V300H0Z" fill="#4E9E2E"/></svg></div>
+<div id="wrap">
+<header><div class="mk">🧭</div><h1>Следопыты<small>диагностика сборки и файлов</small></h1>
+<div class="spc"></div><span class="pill" id="pill">готов к проверке</span><button class="ib" id="snd">🔊</button></header>
+<div class="grid">
+<div>
+<div class="pan">
+<h2>Вердикт</h2>
+<div class="verdict">
+<svg class="ring" id="ring" viewBox="0 0 120 120"></svg>
+<div><div class="vnum" id="vnum">—</div><div class="vsub" id="vsub">нажми «Прогнать проверки»</div>
+<div class="counts" id="counts"></div></div>
+</div>
+<div class="track"><i id="bar"></i></div>
+<div class="row"><button class="btn bg big" style="flex:1;min-width:170px" id="run">▶ Прогнать проверки</button>
+<button class="btn bw" id="reset">↺ Сброс</button></div>
+<div class="row" style="margin-top:8px"><button class="btn bs sm" style="flex:1" id="exp">⬇️ Отчёт .md</button>
+<button class="btn bw sm" style="flex:1" id="copy">📋 Копировать</button></div>
+<p class="note">Проверяются настоящие файлы: обрывы при копировании, синтаксис скриптов, метки модулей, манифест OTA и кэш на телефоне. Ничего не изменяется — только чтение.</p>
+</div>
+<div class="pan" id="results">
+<div class="row" style="margin-bottom:9px"><h2 style="margin:0;flex:1">Результаты</h2>
+<div class="seg" id="filter" style="max-width:290px"><button data-f="all" class="on">Все</button><button data-f="bad">Ошибки</button><button data-f="warn">Warnings</button><button data-f="ok">ОК</button></div></div>
+<div class="rlist" id="rlist"></div>
+</div>
+</div>
+<div>
+<div class="pan">
+<h2>Источник</h2>
+<div class="seg" id="src"><button data-s="repo" class="on">Репозиторий</button><button data-s="local">Рядом</button><button data-s="manual">Вставить</button></div>
+<div id="netBox" style="margin-top:9px">
+<div class="ctl"><label>Репозиторий · владелец/имя</label><input type="text" id="repo" spellcheck="false" value="restart30688-ctrl/Fotosled"></div>
+<div class="ctl"><label>Ветка</label><input type="text" id="branch" spellcheck="false" value="main"></div>
+</div>
+<div class="ctl" style="margin-top:9px"><label>Таймаут запроса <b id="oTo">8 с</b></label><input type="range" id="to" min="2" max="20" step="1" value="8"></div>
+<div class="ctl"><label>Параллельных загрузок <b id="oCc">3</b></label><input type="range" id="cc" min="1" max="6" step="1" value="3"></div>
+<div class="tgs">
+<label class="tg"><input type="checkbox" id="strict"><span class="t"></span>Warnings = ошибки</label>
+<label class="tg"><input type="checkbox" id="syntax" checked><span class="t"></span>Синтаксис скриптов</label>
+<label class="tg"><input type="checkbox" id="manif" checked><span class="t"></span>Манифест OTA</label>
+<label class="tg"><input type="checkbox" id="cache" checked><span class="t"></span>Кэш и память</label>
+<label class="tg"><input type="checkbox" id="auto" checked><span class="t"></span>Автозапуск</label>
+<label class="tg"><input type="checkbox" id="autoUpd" checked><span class="t"></span>Перечитывать при правках</label>
+</div>
+</div>
+<div class="pan" style="margin-top:13px">
+<h2>Ручная проверка куска кода</h2>
+<div class="seg" id="mkind"><button data-k="js" class="on">JS</button><button data-k="html">HTML</button></div>
+<textarea id="manual" spellcheck="false" placeholder="Вставь сюда содержимое net.js или index.html — проверю обрыв и синтаксис сразу при вводе"></textarea>
+<div class="rlist" id="mlist" style="max-height:220px;margin-top:9px"></div>
+</div>
+</div>
+</div>
+</div>
+<div id="toasts"></div><canvas id="fx"></canvas>
+<script src="brand.js"></script>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const SPECS=[
+ {p:"www/index.html",kind:"html",any:["FSOTA","FSOK"],tail:"</html>",need:"загрузчик или игра"},
+ {p:"www/game.html",kind:"html",all:["FSOK"],none:["FSOTA"],tail:"</html>",need:"игровой документ"},
+ {p:"www/net.js",kind:"js",all:["netLobby","AV2","__fsNetStop"],tail:"})();",need:"сеть, лица, OTA"},
+ {p:"www/brand.js",kind:"js",all:["__BRAND"],tail:"})();",need:"единое имя",soft:true},
+ {p:"www/icons.html",kind:"html",all:["buildSVG"],tail:"</html>",need:"студия иконки",soft:true}
+];
+const cfg={src:"repo",repo:"restart30688-ctrl/Fotosled",branch:"main",to:8,cc:3,strict:false,syntax:true,manif:true,cache:true,auto:true,autoUpd:true,mkind:"js",filter:"all",snd:true};
+try{const s=JSON.parse(localStorage.getItem("sled_diag")||"null");if(s)Object.assign(cfg,s)}
+catch(err){console.warn("[diag] настройки повреждены, взяты умолчания",err)}
+const save=()=>{try{localStorage.setItem("sled_diag",JSON.stringify(cfg))}catch(err){console.warn("[diag] не удалось сохранить настройки",err)}};
+const srcCache=new Map();let results=[],running=false;
+
+function toast(icon,msg,bad){const b=$("#toasts"),t=document.createElement("div");t.className="toast"+(bad?" bad":"");
+ t.innerHTML=`<span style="font-size:18px">${icon}</span><span>${msg}</span>`;b.appendChild(t);
+ while(b.children.length>3)b.firstChild.remove();setTimeout(()=>t.remove(),bad?6000:3200)}
+const audio={ctx:null,gain:null,broken:false};
+function beep(kind){if(!cfg.snd||audio.broken)return;
+ try{if(!audio.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)throw new Error("WebAudio недоступен");
+  audio.ctx=new C();audio.gain=audio.ctx.createGain();audio.gain.gain.value=.45;audio.gain.connect(audio.ctx.destination)}
+  if(audio.ctx.state==="suspended")audio.ctx.resume();
+  const n=kind==="ok"?[660,880,1180]:kind==="bad"?[210,150]:[880];
+  n.forEach((f,i)=>{const t=audio.ctx.currentTime+i*.07,o=audio.ctx.createOscillator(),g=audio.ctx.createGain();
+   o.type=kind==="bad"?"sawtooth":"triangle";o.frequency.setValueAtTime(f,t);
+   g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.15);
+   o.connect(g);g.connect(audio.gain);o.start(t);o.stop(t+.17)})}
+ catch(err){audio.broken=true;console.warn("[diag] звук выключен",err);toast("🔇","Звук недоступен: "+err.message,true)}}
+const fc=$("#fx"),fx=fc.getContext("2d");let bits=[],looping=false;
+function sizeFx(){const d=Math.min(2,devicePixelRatio||1);fc.width=innerWidth*d;fc.height=innerHeight*d;fx.setTransform(d,0,0,d,0,0)}
+function burst(x,y,n){const C=["#FF5FA2","#FFD84D","#8BD450","#35B6F5","#A97BFF"];
+ for(let i=0;i<n;i++){const a=Math.random()*6.28,v=3+Math.random()*8;
+  bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,r:4+Math.random()*6,c:C[i%5],ro:Math.random()*7,l:1})}
+ if(!looping){looping=true;requestAnimationFrame(step)}}
+function step(){fx.clearRect(0,0,innerWidth,innerHeight);bits=bits.filter(b=>b.l>0);
+ bits.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.vy+=.25;b.ro+=.2;b.l-=.014;fx.save();fx.globalAlpha=Math.max(0,b.l);
+  fx.translate(b.x,b.y);fx.rotate(b.ro);fx.fillStyle=b.c;fx.fillRect(-b.r/2,-b.r/2,b.r,b.r*.7);fx.restore()});
+ if(bits.length)requestAnimationFrame(step);else{looping=false;fx.clearRect(0,0,innerWidth,innerHeight)}}
+
+/* ---- чистые проверялки: одни и те же для сети и ручного ввода ---- */
+function syntaxError(code){try{new Function(code);return null}catch(err){return err.message}}
+function inlineScripts(html){
+ const doc=new DOMParser().parseFromString(html,"text/html");
+ return [...doc.querySelectorAll("script:not([src])")].map(s=>s.textContent||"").filter(t=>t.trim().length>0);
+}
+function tailOk(text,tail){return text.trimEnd().endsWith(tail)}
+function emptyCatches(text){return (text.match(/catch\s*\([^)]*\)\s*\{\s*\}/g)||[]).length}
+function checkText(spec,text){
+ const out=[];const add=(st,nm,det,fix)=>out.push({st,grp:spec.p||"вставленный код",nm,det,fix});
+ add("ok","Файл получен",`${text.length} символов · ${new Blob([text]).size} байт`);
+ if(spec.tail&&!tailOk(text,spec.tail))
+  add("bad","Файл обрезан",`Ожидался хвост «${spec.tail}», найдено «${text.trimEnd().slice(-42)}»`,"Скопируй файл целиком и вставь заново");
+ else if(spec.tail)add("ok","Хвост на месте",`Заканчивается на «${spec.tail}»`);
+ (spec.all||[]).forEach(m=>text.includes(m)?add("ok","Метка "+m,"найдена")
+  :add(spec.soft?"warn":"bad","Нет метки "+m,spec.need||"","Вставь обе части файла, если он выдавался частями"));
+ if(spec.any&&!spec.any.some(m=>text.includes(m)))
+  add("bad","Не распознан",`Нет ни одной из: ${spec.any.join(", ")}`,"Проверь, что вставляешь нужный файл");
+ (spec.none||[]).forEach(m=>{if(text.includes(m))add("bad","Лишняя метка "+m,"Этот файл содержит чужой модуль","Положи сюда правильный файл")});
+ const ec=emptyCatches(text);
+ if(ec)add("warn","Пустые catch",`${ec} шт. — ошибки глотаются молча`,"Замени на явную обработку с логом");
+ else add("ok","Пустых catch нет","ошибки не прячутся");
+ if(cfg.syntax){
+  const codes=spec.kind==="js"?[text]:inlineScripts(text);
+  if(!codes.length)add("warn","Скриптов не найдено","нечего проверять на синтаксис");
+  codes.forEach((c,i)=>{const e=syntaxError(c);
+   e?add("bad",`Синтаксис скрипта #${i+1}`,e,"Файл повреждён — обычно это обрыв при копировании")
+    :add("ok",`Синтаксис скрипта #${i+1}`,`${c.length} символов компилируются`)});
+ }
+ return out;
+}
+async function sha256(text){
+ const b=new TextEncoder().encode(text);const h=await crypto.subtle.digest("SHA-256",b);
+ return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+function baseURL(){
+ if(cfg.src==="local")return"";
+ const r=cfg.repo.trim().replace(/^\/+|\/+$/g,"");
+ return `https://raw.githubusercontent.com/${r}/${cfg.branch.trim()}/`;
+}
+async function grab(path){
+ if(srcCache.has(path))return srcCache.get(path);
+ const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),cfg.to*1000);
+ try{
+  const res=await fetch(baseURL()+path+"?t="+Date.now(),{signal:ac.signal,cache:"no-store"});
+  if(!res.ok)throw new Error("HTTP "+res.status);
+  const text=await res.text();srcCache.set(path,text);return text;
+ }finally{clearTimeout(timer)}
+}
+async function pool(items,limit,worker){
+ const out=[];let i=0;
+ await Promise.all(Array.from({length:Math.max(1,limit)},async()=>{
+  while(i<items.length){const k=i++;out[k]=await worker(items[k])}}));
+ return out;
+}
+/* кодек MQTT — тот же алгоритм, что в net.js */
+function mlen(n){const a=[];let d;do{d=n%128;n=Math.floor(n/128);if(n>0)d|=128;a.push(d)}while(n>0);return a}
+function readLen(bytes,off){let i=off,m=1,v=0,b;do{b=bytes[i++];v+=(b&127)*m;m*=128}while(b&128);return{v,next:i}}
+
+const LOCAL=[
+ {grp:"Самопроверка",nm:"Проверяльщик ловит битый JS",f(){
+  if(syntaxError("var a=1;")!==null)throw new Error("ложная ошибка на валидном коде");
+  if(syntaxError("var a=(")===null)throw new Error("битый код принят за валидный");
+  return"валидный принят, битый отклонён"}},
+ {grp:"Самопроверка",nm:"Детектор обрыва",f(){
+  if(!tailOk("x\n})();\n","})();"))throw new Error("хвост не распознан");
+  if(tailOk("x\n})();","</html>"))throw new Error("чужой хвост принят");
+  return"хвосты различаются корректно"}},
+ {grp:"Самопроверка",nm:"Детектор пустых catch",f(){
+  if(emptyCatches("try{}catch(e){}")!==1)throw new Error("пустой catch не найден");
+  if(emptyCatches("try{}catch(e){log(e)}")!==0)throw new Error("ложное срабатывание");
+  return"1 найден, 0 ложных"}},
+ {grp:"Самопроверка",nm:"Кодек MQTT: длина пакета",f(){
+  [0,1,127,128,16383,16384,2097151].forEach(n=>{
+   const enc=mlen(n),dec=readLen(enc,0);
+   if(dec.v!==n||dec.next!==enc.length)throw new Error("сбой на длине "+n)});
+  return"7 граничных длин编码ируются и читаются обратно"}},
+ {grp:"Кэш и память",nm:"localStorage пишется",f(){
+  const k="sled_diag_probe";localStorage.setItem(k,"1");
+  const v=localStorage.getItem(k);localStorage.removeItem(k);
+  if(v!=="1")throw new Error("запись не читается");
+  return"запись/чтение/удаление прошли"},need:"cache"},
+ {grp:"Кэш и память",nm:"Кэш OTA пригоден",f(){
+  const raw=localStorage.getItem("fs_ota_cache");
+  if(!raw)return{st:"warn",det:"кэша нет — игра пойдёт из APK",fix:"Это нормально для первого запуска"};
+  const c=JSON.parse(raw);
+  if(!c.game||!c.game.includes("FSOK"))throw new Error("в кэше нет игрового документа");
+  if(!c.net||!c.net.includes("netLobby")||!c.net.includes("AV2"))throw new Error("в кэше старый net.js без сети и лиц");
+  return`v${c.v} · игра ${c.game.length} · сеть ${c.net.length} символов`},need:"cache"}
+];
+
+function classify(st){return st==="warn"&&cfg.strict?"bad":st}
+function push(res){results.push(Object.assign({},res,{st:classify(res.st),raw:res.st}))}
+function setBar(v){$("#bar").style.width=Math.round(v*100)+"%"}
+
+async function runAll(refetch){
+ if(running)return;running=true;$("#run").disabled=true;results=[];render();
+ if(refetch)srcCache.clear();
+ const total=SPECS.length+(cfg.manif?1:0)+LOCAL.length;let done=0;
+ const bump=()=>{done++;setBar(done/total)};
+ $("#pill").className="pill";$("#pill").textContent="проверяю…";
+ await pool(SPECS,cfg.cc,async spec=>{
+  try{const text=await grab(spec.p);checkText(spec,text).forEach(push)}
+  catch(err){
+   const msg=err.name==="AbortError"?`таймаут ${cfg.to} с`:err.message;
+   push({st:spec.soft?"warn":"bad",grp:spec.p,nm:"Файл недоступен",det:msg,
+    fix:cfg.src==="repo"?"Проверь владельца/имя и ветку":"Положи файл рядом или открой страницу из папки www"});
+  }
+  bump();render();
+ });
+ if(cfg.manif){
+  try{
+   const raw=await grab("version.json");const m=JSON.parse(raw);
+   push({st:"ok",grp:"version.json",nm:"Манифест читается",det:`v${m.v} · ${m.note||"без описания"}`});
+   for(const [name,meta] of Object.entries(m.files||{})){
+    const text=srcCache.get("www/"+name);
+    if(!text){push({st:"warn",grp:"version.json",nm:name,det:"файл не загружен — сверка пропущена"});continue}
+    const bytes=new Blob([text]).size;
+    if(meta.bytes&&bytes!==meta.bytes)
+     push({st:"bad",grp:"version.json",nm:name+" · размер",det:`в манифесте ${meta.bytes}, реально ${bytes}`,
+      fix:"Запусти в GitHub: Actions → OTA manifest → Run workflow"});
+    else push({st:"ok",grp:"version.json",nm:name+" · размер",det:bytes+" байт совпадает"});
+    if(meta.sha256){const h=await sha256(text);
+     h===meta.sha256?push({st:"ok",grp:"version.json",nm:name+" · sha256",det:"совпадает"})
+      :push({st:"bad",grp:"version.json",nm:name+" · sha256",det:"хэш не совпал",fix:"Обнови манифест тем же workflow"})}
+   }
+  }catch(err){push({st:"warn",grp:"version.json",nm:"Манифест недоступен",det:err.message,fix:"OTA-обновления не будут работать без него"})}
+  bump();render();
+ }
+ for(const t of LOCAL){
+  if(t.need&&!cfg[t.need]){push({st:"skip",grp:t.grp,nm:t.nm,det:"выключено тумблером"});bump();continue}
+  try{const r=await t.f();
+   if(r&&typeof r==="object")push({st:r.st,grp:t.grp,nm:t.nm,det:r.det,fix:r.fix});
+   else push({st:"ok",grp:t.grp,nm:t.nm,det:String(r)});
+  }catch(err){push({st:"bad",grp:t.grp,nm:t.nm,det:err.message,fix:"Исправь до сборки APK"})}
+  bump();render();
+ }
+ const dup=["www/index.html","www/net.js"].filter(p=>{const t=srcCache.get(p);return t&&t.includes("version.json")&&t.includes("www/game.html")});
+ if(dup.length===2)push({st:"warn",grp:"Архитектура",nm:"OTA-логика продублирована",
+  det:"Загрузчик и net.js качают обновление по отдельности — они могут разойтись",fix:"Вынеси загрузку и сверку в один общий модуль"});
+ render();setBar(1);running=false;$("#run").disabled=false;
+ const bad=results.filter(r=>r.st==="bad").length,warn=results.filter(r=>r.st==="warn").length;
+ if(bad){beep("bad");$("#pill").className="pill bad";$("#pill").textContent=`${bad} ошибок`;toast("⚠️",`Найдено ${bad} ошибок — смотри красные строки`,true)}
+ else if(warn){beep("tap");$("#pill").className="pill warn";$("#pill").textContent=`${warn} предупреждений`;toast("⚠️",`Ошибок нет, но есть ${warn} предупреждений`)}
+ else{beep("ok");burst(innerWidth*.5,innerHeight*.45,90);$("#pill").className="pill ok";$("#pill").textContent="всё чисто";toast("✅","Все проверки прошли")}
+}
+
+function ring(ok,warn,bad,skip){
+ const tot=Math.max(1,ok+warn+bad+skip),C=2*Math.PI*46;let off=0;
+ const seg=(n,c)=>{if(!n)return"";const len=C*n/tot;
+  const s=`<circle cx="60" cy="60" r="46" fill="none" stroke="${c}" stroke-width="15" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`;
+  off+=len;return s};
+ $("#ring").innerHTML=`<circle cx="60" cy="60" r="46" fill="none" stroke="#FFE9C4" stroke-width="15"/>`+
+  seg(ok,"#8BD450")+seg(warn,"#FF9A3D")+seg(bad,"#FF6B6B")+seg(skip,"#C9BBA6")+
+  `<text x="60" y="66" text-anchor="middle" font-size="26" font-weight="900" fill="#4A3520">${ok+warn+bad+skip?Math.round(ok/tot*100)+"%":"—"}</text>`;
+}
+function rowHTML(r){
+ const ic=r.st==="ok"?"✓":r.st==="warn"?"!":r.st==="bad"?"✕":"·";
+ return `<div class="res ${r.st}"><div class="top"><span class="ico">${ic}</span><span class="nm">${r.nm}</span><span class="grp">${r.grp}</span></div>`+
+  (r.det?`<div class="det">${r.det}</div>`:"")+(r.fix?`<div class="fix">→ ${r.fix}</div>`:"")+`</div>`;
+}
+function render(){
+ const ok=results.filter(r=>r.st==="ok").length,warn=results.filter(r=>r.st==="warn").length,
+  bad=results.filter(r=>r.st==="bad").length,skip=results.filter(r=>r.st==="skip").length;
+ ring(ok,warn,bad,skip);
+ $("#vnum").textContent=bad?`${bad} ошибок`:warn?`${warn} замечаний`:results.length?"чисто":"—";
+ $("#vsub").textContent=results.length?`проверок: ${results.length} · источник: ${cfg.src==="repo"?"репозиторий":cfg.src==="local"?"файлы рядом":"ручной ввод"}`:"нажми «Прогнать проверки»";
+ $("#counts").innerHTML=[["ok",ok,"ОК"],["warn",warn,"warn"],["bad",bad,"ошибки"],["skip",skip,"пропущено"]]
+  .map(([c,n,l])=>`<span class="cnt ${c}">${l}: ${n}</span>`).join("");
+ const shown=cfg.filter==="all"?results:results.filter(r=>r.st===cfg.filter);
+ $("#rlist").innerHTML=shown.length?shown.map(rowHTML).join(""):`<div class="res skip"><div class="top"><span class="ico">·</span><span class="nm">Пусто в этом фильтре</span></div></div>`;
+}
+function report(){
+ const L=[`# Следопыты · отчёт диагностики`,``,`Источник: ${cfg.src} · ${baseURL()||"локально"}`,`Дата: ${new Date().toLocaleString("ru")}`,``];
+ ["bad","warn","skip","ok"].forEach(st=>{
+  const g=results.filter(r=>r.st===st);if(!g.length)return;
+  L.push(`## ${{bad:"Ошибки",warn:"Предупреждения",skip:"Пропущено",ok:"Успешно"}[st]} (${g.length})`,``);
+  g.forEach(r=>{L.push(`- **${r.grp} · ${r.nm}** — ${r.det||""}`);if(r.fix)L.push(`  - Решение: ${r.fix}`)});
+  L.push("");
+ });
+ return L.join("\n");
+}
+function bind(){
+ $("#run").onclick=()=>runAll(true).catch(err=>{running=false;$("#run").disabled=false;toast("⚠️",err.message,true);console.error("[diag] сбой прогона",err)});
+ $("#reset").onclick=()=>{results=[];srcCache.clear();setBar(0);$("#pill").className="pill";$("#pill").textContent="готов к проверке";render();beep("tap")};
+ $("#exp").onclick=()=>{const b=new Blob([report()],{type:"text/markdown;charset=utf-8"}),u=URL.createObjectURL(b),a=document.createElement("a");
+  a.href=u;a.download="sledopity-diag.md";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);beep("ok");toast("⬇️","Отчёт сохранён")};
+ $("#copy").onclick=async()=>{const t=report();
+  try{await navigator.clipboard.writeText(t);beep("ok");toast("📋","Отчёт скопирован")}
+  catch(err){console.warn("[diag] буфер недоступен",err);toast("⚠️","Буфер недоступен — скачай .md",true)}};
+ $("#src").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;
+  cfg.src=b.dataset.s;save();beep("tap");
+  [...$("#src").children].forEach(x=>x.classList.toggle("on",x===b));
+  $("#netBox").style.display=cfg.src==="repo"?"block":"none";srcCache.clear();
+  if(cfg.autoUpd&&cfg.src!=="manual")runAll(true)});
+ $("#filter").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;
+  cfg.filter=b.dataset.f;save();beep("tap");[...$("#filter").children].forEach(x=>x.classList.toggle("on",x===b));render()});
+ $("#mkind").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;
+  cfg.mkind=b.dataset.k;save();beep("tap");[...$("#mkind").children].forEach(x=>x.classList.toggle("on",x===b));manualCheck()});
+ ["repo","branch"].forEach(k=>{const el=$("#"+k);el.value=cfg[k];
+  el.addEventListener("change",()=>{cfg[k]=el.value.trim()||cfg[k];el.value=cfg[k];save();srcCache.clear();
+   if(cfg.autoUpd&&cfg.src==="repo")runAll(true)})});
+ [["to","oTo"," с"],["cc","oCc",""]].forEach(([k,out,unit])=>{const el=$("#"+k);el.value=cfg[k];$("#"+out).textContent=cfg[k]+unit;
+  el.addEventListener("input",()=>{cfg[k]=Number(el.value);$("#"+out).textContent=cfg[k]+unit;save()})});
+ ["strict","syntax","manif","cache","auto","autoUpd"].forEach(k=>{const el=$("#"+k);el.checked=cfg[k];
+  el.addEventListener("change",()=>{cfg[k]=el.checked;save();beep("tap");
+   if(k==="strict")render();else if(results.length&&cfg.autoUpd)runAll(false)})});
+ $("#snd").onclick=()=>{cfg.snd=!cfg.snd;save();$("#snd").textContent=cfg.snd?"🔊":"🔇";$("#snd").classList.toggle("off",!cfg.snd);if(cfg.snd)beep("tap")};
+ let mt=0;
+ $("#manual").addEventListener("input",()=>{clearTimeout(mt);mt=setTimeout(manualCheck,350)});
+ addEventListener("resize",sizeFx);
+}
+function manualCheck(){
+ const text=$("#manual").value;
+ if(!text.trim()){$("#mlist").innerHTML="";return}
+ const spec={p:"вставленный код",kind:cfg.mkind,tail:cfg.mkind==="js"?"})();":"</html>"};
+ const rows=checkText(spec,text).map(r=>Object.assign({},r,{st:classify(r.st)}));
+ $("#mlist").innerHTML=rows.map(rowHTML).join("");
+ const bad=rows.filter(r=>r.st==="bad").length;
+ beep(bad?"bad":"ok");
+ if(!bad)toast("✅","Вставленный код целый и компилируется");
+}
+sizeFx();bind();
+$("#snd").textContent=cfg.snd?"🔊":"🔇";$("#snd").classList.toggle("off",!cfg.snd);
+$("#netBox").style.display=cfg.src==="repo"?"block":"none";
+[...$("#src").children].forEach(x=>x.classList.toggle("on",x.dataset.s===cfg.src));
+render();
+if(cfg.auto)runAll(true);
+})();
+</script></body></html>
