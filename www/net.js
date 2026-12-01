@@ -23,6 +23,33 @@ var EC=["#6B4423","#3E9B4F","#35B6F5","#8A93B8","#A97BFF","#FF9A3D"];
 var AC=["#FF5FA2","#FFD84D","#8BD450","#35B6F5","#A97BFF","#FF9A3D"];
 var BOY=[["short","Короткая"],["crew","Полубокс"],["spike","Ёжик"],["fade","Андеркат"],["wavy","Волны"],["curl","Кудри"],["mohawk","Ирокез"],["buzz","Под машинку"]];
 var GIRL=[["bob","Каре"],["pony","Хвост"],["long","Длинные"],["wavy","Волны"],["curl","Кудри"],["bun","Пучок"],["braids","Косички"],["twin","Два хвоста"]];
+
+
+/* ---------- каркас отрисовки ---------- */
+var MO=null,moEls=[],decorBusy=false,decorRaf=0,pending=false,dead=false,guard=0;
+function typing(){var a=document.activeElement;if(!a)return false;var t=(a.tagName||"").toLowerCase();return t==="input"||t==="textarea"||a.isContentEditable===true}
+function paint(){schedule()}
+function schedule(){if(decorRaf||dead)return;decorRaf=requestAnimationFrame(function(){decorRaf=0;applyDecor()})}
+function applyDecor(){
+if(decorBusy||dead)return;
+if(typing()){pending=true;return}
+decorBusy=true;
+if(MO)MO.disconnect();
+try{brandFix();hideDecoys();faces();locks();decorateBoard();decorateLab();lobbyCount();otaMount();otaRender();
+if(typeof window.__brandPass==="function")window.__brandPass()}catch(e){}
+if(MO)moEls.forEach(function(el){if(el)try{MO.observe(el,{childList:true,subtree:true})}catch(e){}});
+decorBusy=false}
+function brandFix(){
+if(/фото/i.test(document.title||""))document.title=NAME;
+var lg=document.querySelector(".logo");
+if(lg&&/ФОТОСЛЕД/i.test(lg.textContent))lg.innerHTML='<span>🧭</span>'+NAME;
+var h1=document.querySelector("#ob h1");
+if(h1&&/ФОТОСЛЕД/i.test(h1.textContent))h1.textContent=NAME}
+function hideDecoys(){
+var lab=document.getElementById("v-lab");
+if(lab)[].forEach.call(lab.querySelectorAll("input.dec"),function(i){
+if(i.parentNode&&i.parentNode.style.display!=="none")i.parentNode.style.display="none"});
+var sq=document.getElementById("sqL");if(sq&&sq.style.display!=="none")sq.style.display="none"}
 function shade(h,k){var n=parseInt(h.slice(1),16),c=function(v){return Math.max(0,Math.min(255,Math.round(v*k)))};
 return"#"+((1<<24)+(c((n>>16)&255)<<16)+(c((n>>8)&255)<<8)+c(n&255)).toString(16).slice(1)}
 function hairSet(g){return g==="m"?BOY:GIRL}
@@ -31,6 +58,12 @@ if(set.some(function(h){return h[0]===l.hair}))return l.hair;
 var map={short:"short",spike:"spike",curl:"curl",bob:"bob",pony:"pony",long:"long"},m=map[l.hair];
 if(l.g==="m")return m&&BOY.some(function(h){return h[0]===m})?m:"short";
 return m&&GIRL.some(function(h){return h[0]===m})?m:"bob"}
+function wgMatches(wg,set){
+var cards=wg.querySelectorAll('.wc[data-k="hair"]');
+if(cards.length!==set.length)return false;
+for(var i=0;i<set.length;i++)if(cards[i].getAttribute("data-v")!==set[i][0])return false;
+return true}
+function lookSig(me,cur){return me.g+me.skin+me.hc+me.eye+me.acc+me.hat+me.gls+me.frm+cur}
 function backHair(st,c,d){
 if(st==="bob")return '<path d="M21 48Q21 13 50 13Q79 13 79 48L79 70Q72 62 69 47L31 47Q28 62 21 70Z" fill="'+c+'"/><path d="M21 48Q21 13 50 13Q79 13 79 48L79 56Q60 44 21 56Z" fill="'+d+'" opacity=".35"/>';
 if(st==="long")return '<path d="M19 48Q19 11 50 11Q81 11 81 48L85 96Q66 86 63 50L37 50Q34 86 15 96Z" fill="'+c+'"/><path d="M63 52Q68 78 78 92" stroke="'+d+'" stroke-width="2.4" fill="none" opacity=".5"/><path d="M37 52Q32 78 22 92" stroke="'+d+'" stroke-width="2.4" fill="none" opacity=".5"/>';
@@ -79,8 +112,9 @@ var hc=HC[hi],hcD=shade(hc,.72),ec=EC[ei],ac=L.acc||AC[0],acD=shade(ac,.78);
 var st=normHair(L),w=boy?25:22.5,jaw=boy?16:11.5,g="f"+(++FN);
 var head="M"+(50-w)+" 46 Q"+(50-w)+" 20 50 20 Q"+(50+w)+" 20 "+(50+w)+" 46 Q"+(50+w)+" 64 "+(50+jaw)+" 76 Q50 84.5 "+(50-jaw)+" 76 Q"+(50-w)+" 64 "+(50-w)+" 46Z";
 var ey=51,ry=boy?6.3:7.3;
-function eye(cx){
-var lash=boy?"":'<path d="M'+(cx-7.4)+' '+(ey-4.4)+'l-3.2-2.6M'+(cx-4.6)+' '+(ey-6.6)+'l-1.8-3.2M'+(cx+7.4)+' '+(ey-4.4)+'l3.2-2.6" stroke="#2A1A10" stroke-width="1.5" stroke-linecap="round"/>';
+function eye(cx,side){
+var ox=cx+side*7.0;
+var lash=boy?"":'<path d="M'+ox+' '+(ey-4.4)+'l'+(side*3.2)+' -2.4M'+(ox-side*1.4)+' '+(ey-6.4)+'l'+(side*2.4)+' -2.8M'+(ox-side*3.0)+' '+(ey-7.4)+'l'+(side*1.2)+' -3.0" stroke="#2A1A10" stroke-width="1.5" stroke-linecap="round"/>';
 return '<ellipse cx="'+cx+'" cy="'+ey+'" rx="7.2" ry="'+ry+'" fill="#FDFCFA"/>'+
 '<ellipse cx="'+cx+'" cy="'+(ey+ry*.42)+'" rx="6.6" ry="'+(ry*.5)+'" fill="#E7DED4" opacity=".45"/>'+
 '<circle cx="'+(cx+.5)+'" cy="'+(ey+.5)+'" r="4.5" fill="url(#'+g+'i)"/>'+
@@ -114,7 +148,7 @@ backHair(st,hc,hcD)+
 '<path d="M'+(50-w)+' 46Q'+(50-w)+' 62 '+(50-jaw)+' 76Q50 84.5 50 84.5Q50 78 '+(50-jaw+3)+' 70Q'+(50-w+4)+' 58 '+(50-w)+' 46Z" fill="'+skDD+'" opacity=".16"/>'+
 '<ellipse cx="50" cy="34" rx="15" ry="8" fill="#fff" opacity=".13"/>'+
 '<circle cx="31.5" cy="62" r="5.4" fill="#FF8FA3" opacity="'+(boy?.3:.46)+'"/><circle cx="68.5" cy="62" r="5.4" fill="#FF8FA3" opacity="'+(boy?.3:.46)+'"/>'+
-brow+eye(40.5)+eye(59.5)+
+brow+eye(40.5,-1)+eye(59.5,1)+
 '<path d="M50 54.5Q48.2 60.4 50.2 61.9Q51.6 62.4 52.6 61.2" fill="none" stroke="'+skDD+'" stroke-width="1.4" stroke-linecap="round" opacity=".75"/>'+
 '<circle cx="48.4" cy="61.6" r=".8" fill="'+skDD+'" opacity=".6"/><circle cx="52.2" cy="61.4" r=".8" fill="'+skDD+'" opacity=".6"/>'+
 mouth+'<path d="M46 75.4Q50 77 54 75.4" stroke="'+skDD+'" stroke-width="1" fill="none" opacity=".4"/>'+
@@ -154,11 +188,12 @@ var p=DB.players[i];if(p)put(row.querySelector(".av"),p.look,34,DB.leaderId===p.
 var ped=Q("#agL .ped");if(ped)putSvg(ped,me.look,sz(ped,160));
 var wg=Q("#wg"),wt=Q("#wt .chip.on");
 if(wg&&wt&&wt.dataset.t==="hair"){
-var set=hairSet(me.g),cur2=normHair(me.look);
-if(wg.dataset.hs!==me.g+cur2){wg.dataset.hs=me.g+cur2;
+var set=hairSet(me.g),cur2=normHair(me.look),sig=lookSig(me,cur2);
+if(!wgMatches(wg,set)||wg.dataset.sig!==sig){wg.dataset.sig=sig;
 wg.innerHTML=set.map(function(h){var o=Object.assign({},me.look,{hair:h[0],hat:"none"});
 return '<button class="wc'+(cur2===h[0]?" on":"")+'" data-act="look" data-k="hair" data-v="'+h[0]+'">'+AV2(o,52)+'<span class="wn">'+h[1]+'</span></button>'}).join("")}
-}else if(wg){wg.dataset.hs="";
+else[].forEach.call(wg.querySelectorAll('.wc[data-k="hair"]'),function(b){b.classList.toggle("on",b.getAttribute("data-v")===cur2)});
+}else if(wg){wg.dataset.sig="";
 [].forEach.call(wg.querySelectorAll(".wc"),function(c){
 var k=c.dataset.k,v=c.dataset.v;if(!k)return;
 var o=Object.assign({},me.look);o[k]=(k==="skin"||k==="eye"||k==="hc")?+v:v;
@@ -178,33 +213,6 @@ putSvg(pa,o3,sz(pa,96))}
 [].forEach.call(document.querySelectorAll("#mc .pk"),function(pk){
 var pid=pk.dataset.p||pk.dataset.id,p=pid?F.BY(pid):null;
 if(p)put(pk.querySelector(".av"),p.look,sz(pk,38),DB.leaderId===p.id)})}
-
-/* ---------- каркас отрисовки ---------- */
-var MO=null,moEls=[],decorBusy=false,decorRaf=0,pending=false,dead=false,guard=0;
-function typing(){var a=document.activeElement;if(!a)return false;var t=(a.tagName||"").toLowerCase();return t==="input"||t==="textarea"||a.isContentEditable===true}
-function paint(){schedule()}
-function schedule(){if(decorRaf||dead)return;decorRaf=requestAnimationFrame(function(){decorRaf=0;applyDecor()})}
-function applyDecor(){
-if(decorBusy||dead)return;
-if(typing()){pending=true;return}
-decorBusy=true;
-if(MO)MO.disconnect();
-try{brandFix();hideDecoys();faces();locks();decorateBoard();decorateLab();lobbyCount();otaMount();otaRender();
-if(typeof window.__brandPass==="function")window.__brandPass()}catch(e){}
-if(MO)moEls.forEach(function(el){if(el)try{MO.observe(el,{childList:true,subtree:true})}catch(e){}});
-decorBusy=false}
-function brandFix(){
-if(/фото/i.test(document.title||""))document.title=NAME;
-var lg=document.querySelector(".logo");
-if(lg&&/ФОТОСЛЕД/i.test(lg.textContent))lg.innerHTML='<span>🧭</span>'+NAME;
-var h1=document.querySelector("#ob h1");
-if(h1&&/ФОТОСЛЕД/i.test(h1.textContent))h1.textContent=NAME}
-function hideDecoys(){
-var lab=document.getElementById("v-lab");
-if(lab)[].forEach.call(lab.querySelectorAll("input.dec"),function(i){
-if(i.parentNode&&i.parentNode.style.display!=="none")i.parentNode.style.display="none"});
-var sq=document.getElementById("sqL");if(sq&&sq.style.display!=="none")sq.style.display="none"}
-
 /* ---------- сеть ---------- */
 var TE=new TextEncoder(),TD=new TextDecoder();
 var BROKERS=["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt","wss://test.mosquitto.org:8081/mqtt"];
