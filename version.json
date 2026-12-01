@@ -1,15 +1,15 @@
 {
-  "v": 79,
+  "v": 81,
   "note": "Update net.js",
-  "at": "2026-12-01T14:03:43.284Z",
+  "at": "2026-12-01T14:18:28.724Z",
   "files": {
     "game.html": {
       "bytes": 107985,
       "sha256": "3e8b7d7384ee0d73772c72d9deb7e3cd05cb51c47f777a85b7c14e538902713f"
     },
     "net.js": {
-      "bytes": 86037,
-      "sha256": "8af615cd056292721eba9bc4784067c88c49565185c41b79fd2204ed743f28a7"
+      "bytes": 86047,
+      "sha256": "725fb1a623002cbb5ecca4805826b06594801faf49e08ee09f448ddcf3a257b2"
     }
   }
 }
