@@ -188,7 +188,7 @@ var p=DB.players[i];if(p)put(row.querySelector(".av"),p.look,34,DB.leaderId===p.
 var ped=Q("#agL .ped");if(ped)putSvg(ped,me.look,sz(ped,160));
 var wg=Q("#wg"),wt=Q("#wt .chip.on");
 if(wg&&wt&&wt.dataset.t==="hair"){
-var set=hairSet(me.g),cur2=normHair(me.look),sig=lookSig(me,cur2);
+var set=hairSet(me.look.g),cur2=normHair(me.look),sig=lookSig(me.look,cur2);
 if(!wgMatches(wg,set)||wg.dataset.sig!==sig){wg.dataset.sig=sig;
 wg.innerHTML=set.map(function(h){var o=Object.assign({},me.look,{hair:h[0],hat:"none"});
 return '<button class="wc'+(cur2===h[0]?" on":"")+'" data-act="look" data-k="hair" data-v="'+h[0]+'">'+AV2(o,52)+'<span class="wn">'+h[1]+'</span></button>'}).join("")}
