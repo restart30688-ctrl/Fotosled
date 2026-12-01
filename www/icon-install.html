@@ -1,0 +1,561 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7FD4FF"><title>Следопыты · установка иконки</title>
+<style>
+:root{--sky:#7FD4FF;--s2:#35B6F5;--s3:#1E90CE;--sun:#FFD84D;--pk:#FF5FA2;--pk2:#E03C82;--lm:#8BD450;--lm2:#5FA832;--or:#FF9A3D;--or2:#E0761C;--bad:#FF6B6B;--bad2:#D94A4A;--pu:#A97BFF;--cr:#FFF6E5;--pp:#FFFDF7;--ink:#4A3520;--mu:#8A7256;--sh:#E8D9BE;--deep:#101A2E;--f:system-ui,'Segoe UI',Roboto,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font:700 15px/1.45 var(--f);color:var(--ink);background:var(--sky);min-height:100dvh}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,textarea,select{font:inherit;color:inherit}
+svg,canvas,img{display:block;max-width:100%}
+html{scrollbar-color:var(--pk) #FFE9C4;scrollbar-width:thin}
+::-webkit-scrollbar{width:13px;height:13px}
+::-webkit-scrollbar-track{background:#FFE9C4;border-radius:10px}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--pk),var(--pu));border-radius:10px;border:3px solid #FFE9C4}
+::-webkit-scrollbar-thumb:hover{background:var(--pk2)}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(#4FC3F7,#9FE4FF 40%,#DFF7C9)}
+#sun{position:absolute;right:5%;top:3%;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFF3A8,var(--sun));box-shadow:0 0 0 18px rgba(255,216,77,.26);animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(12px)}}
+.cl{position:absolute;background:#fff;border-radius:60px;opacity:.85}
+.cl:before,.cl:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.c1{width:152px;height:46px;top:11%;left:-180px;animation:dr 41s linear infinite}
+.c1:before{width:64px;height:64px;top:-28px;left:26px}.c1:after{width:46px;height:46px;top:-18px;left:86px}
+.c2{width:108px;height:34px;top:34%;left:-140px;animation:dr 58s linear infinite 10s}
+.c2:before{width:46px;height:46px;top:-19px;left:19px}.c2:after{width:33px;height:33px;top:-12px;left:60px}
+@keyframes dr{to{transform:translateX(123vw)}}
+#hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:28vh}
+#wrap{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:0 15px 64px}
+header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 13px;margin:0 -15px 15px;background:rgba(255,246,229,.95);border-bottom:5px solid #fff;backdrop-filter:blur(9px)}
+.mk{width:46px;height:46px;border-radius:15px;overflow:hidden;flex:none;box-shadow:0 4px 0 var(--sh);background:#fff}
+h1{font-size:18px;font-weight:900;color:var(--pk2);line-height:1.1}
+h1 small{display:block;font-size:10px;color:var(--mu);letter-spacing:1.1px;text-transform:uppercase;margin-top:2px}
+.spc{flex:1}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:14px;background:#fff;box-shadow:0 4px 0 var(--sh);font-size:11.5px;font-weight:900;color:var(--mu)}
+.pill.ok{background:var(--lm);color:#fff;box-shadow:0 4px 0 var(--lm2)}
+.pill.bad{background:var(--bad);color:#fff;box-shadow:0 4px 0 var(--bad2)}
+.ib{width:42px;height:42px;border-radius:14px;background:#fff;box-shadow:0 4px 0 var(--sh);display:grid;place-items:center;font-size:18px;flex:none}
+.ib:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sh)}
+.ib.off{opacity:.45}
+h2{font-size:11.5px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:var(--mu);margin:0 0 9px}
+.pan{background:var(--pp);border:4px solid #fff;border-radius:24px;padding:14px;box-shadow:0 6px 0 rgba(180,150,110,.25)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:900;font-size:13px;border-radius:16px;padding:10px 14px;min-height:44px;color:#fff;background:var(--pk);box-shadow:0 5px 0 var(--pk2)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--pk2)}
+.btn:disabled{opacity:.45}
+.bs{background:var(--s2);box-shadow:0 5px 0 var(--s3)}.bs:active{box-shadow:0 1px 0 var(--s3)}
+.bg{background:var(--lm);box-shadow:0 5px 0 var(--lm2)}.bg:active{box-shadow:0 1px 0 var(--lm2)}
+.bo{background:var(--or);box-shadow:0 5px 0 var(--or2)}.bo:active{box-shadow:0 1px 0 var(--or2)}
+.bw{background:#fff;color:var(--mu);box-shadow:0 5px 0 var(--sh)}.bw:active{box-shadow:0 1px 0 var(--sh)}
+.sm{min-height:36px;padding:6px 11px;font-size:11.5px;border-radius:13px}.w{width:100%}.big{min-height:54px;font-size:15.5px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:14px;align-items:start}
+.stage{border-radius:20px;padding:22px;display:grid;place-items:center;background:linear-gradient(135deg,#2A3566,#141B36);border:4px solid #fff;box-shadow:0 6px 0 rgba(180,150,110,.25);position:relative;overflow:hidden}
+.stage:before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(rgba(255,255,255,.05) 0% 25%,transparent 0% 50%) 0 0/26px 26px}
+#big{position:relative;width:min(100%,286px);filter:drop-shadow(0 18px 26px rgba(0,0,0,.45))}
+.ladder{display:flex;gap:13px;align-items:flex-end;flex-wrap:wrap;margin-top:12px}
+.lad{display:flex;flex-direction:column;align-items:center;gap:5px}
+.lad span{font-size:9.5px;font-weight:900;color:var(--mu)}
+.masks{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.mask{display:flex;flex-direction:column;align-items:center;gap:5px}
+.mask i{width:64px;height:64px;display:block;overflow:hidden;background:#fff;box-shadow:0 4px 0 var(--sh)}
+.mask span{font-size:9.5px;font-weight:900;color:var(--mu)}
+.phone{width:160px;border-radius:22px;padding:12px 10px;background:linear-gradient(160deg,#3A4A86,#222B52);border:4px solid #fff;box-shadow:0 6px 0 rgba(180,150,110,.25)}
+.phone .apps{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.phone .app{display:flex;flex-direction:column;align-items:center;gap:4px}
+.phone .app i{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.16);display:block;overflow:hidden}
+.phone .app u{font-size:7px;color:#C6D4FF;text-decoration:none;font-weight:800}
+.ctl{margin-bottom:9px}
+.ctl label{display:flex;justify-content:space-between;font-size:10.5px;font-weight:900;color:var(--mu);margin-bottom:3px}
+.ctl label b{color:var(--pk2);font-variant-numeric:tabular-nums}
+input[type=text]{width:100%;background:#fff;border:3px solid #FFE0B2;border-radius:14px;padding:9px 11px;font-size:13px;font-weight:800;outline:none}
+input:focus,textarea:focus{border-color:var(--pk)}
+input[type=range]{-webkit-appearance:none;width:100%;height:28px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:11px;border-radius:9px;background:linear-gradient(90deg,var(--lm),var(--sun),var(--pk))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-6.5px;border-radius:50%;background:#fff;border:4px solid var(--pk)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--pk)}
+input[type=color]{width:44px;height:34px;border:3px solid #fff;border-radius:12px;background:none;box-shadow:0 3px 0 var(--sh);padding:0}
+.seg{display:flex;background:#FFEFD5;border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;padding:7px 4px;border-radius:11px;font-weight:900;font-size:11px;color:var(--mu);min-height:34px}
+.seg button.on{background:var(--or);color:#fff;box-shadow:0 3px 0 var(--or2)}
+.tgs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.tg{display:flex;align-items:center;gap:8px;background:#fff;border-radius:13px;padding:7px 9px;box-shadow:0 3px 0 var(--sh);font-size:10.5px;font-weight:900;color:var(--mu);min-height:38px}
+.tg input{display:none}
+.tg .t{width:38px;height:22px;border-radius:20px;background:var(--sh);position:relative;flex:none}
+.tg .t:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.18s}
+.tg input:checked+.t{background:var(--lm)}.tg input:checked+.t:after{left:19px}
+.dens{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:6px;margin-top:8px}
+textarea{width:100%;min-height:130px;background:var(--deep);color:#CFE3FF;border:3px solid #2C3766;border-radius:16px;padding:11px;font:600 11.5px/1.5 ui-monospace,monospace;outline:none;resize:vertical;scrollbar-color:var(--pk) #1D2440;scrollbar-width:thin}
+textarea::-webkit-scrollbar{width:11px}textarea::-webkit-scrollbar-track{background:#1D2440;border-radius:9px}
+textarea::-webkit-scrollbar-thumb{background:var(--pk);border-radius:9px;border:2px solid #1D2440}
+.checks{display:grid;gap:6px;max-height:230px;overflow-y:auto;padding-right:4px;scrollbar-color:var(--pk) #FFE9C4;scrollbar-width:thin}
+.ck{display:flex;gap:9px;align-items:flex-start;background:#fff;border-radius:14px;padding:8px 10px;box-shadow:0 3px 0 var(--sh);font-size:11.5px;font-weight:800;border-left:5px solid var(--lm);animation:pop .25s ease both}
+.ck.warn{border-left-color:var(--or)}.ck.bad{border-left-color:var(--bad)}
+.ck i{font-style:normal;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:10px;background:var(--lm);flex:none}
+.ck.warn i{background:var(--or)}.ck.bad i{background:var(--bad)}
+.ck em{font-style:normal;display:block;color:var(--mu);font-size:10.5px;margin-top:2px}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.steps{display:grid;gap:9px}
+.step{display:flex;gap:11px;background:#fff;border-radius:18px;padding:11px 12px;box-shadow:0 4px 0 var(--sh)}
+.step b{width:28px;height:28px;border-radius:50%;background:var(--pk);color:#fff;font-size:13px;display:grid;place-items:center;flex:none}
+.step .bd{flex:1;min-width:0}
+.step h3{font-size:13px;font-weight:900;margin-bottom:3px}
+.step p{font-size:11.5px;color:var(--mu);font-weight:800;line-height:1.5}
+.code{display:flex;gap:7px;align-items:center;background:var(--deep);border-radius:12px;padding:7px 9px;margin-top:7px}
+.code code{flex:1;min-width:0;font:700 11px/1.4 ui-monospace,monospace;color:#FFD84D;word-break:break-all}
+.code button{font-size:10.5px;font-weight:900;color:#fff;background:var(--s2);border-radius:9px;padding:5px 9px;flex:none}
+.files{display:grid;gap:6px;margin-top:9px}
+.file{display:flex;gap:9px;align-items:center;background:#fff;border-radius:14px;padding:8px 10px;box-shadow:0 3px 0 var(--sh)}
+.file .nm{flex:1;min-width:0;font:700 11px/1.35 ui-monospace,monospace;color:var(--ink);word-break:break-all}
+.file .sz{font-size:10px;color:var(--mu);font-weight:900;flex:none}
+.pbar{height:13px;border-radius:8px;background:#FFE9C4;border:3px solid #fff;overflow:hidden;margin-top:10px;box-shadow:0 3px 0 var(--sh)}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lm),var(--sun),var(--pk));transition:width .2s}
+.note{font-size:11px;color:var(--mu);margin-top:9px;line-height:1.5}
+.warnbox{background:#FFF0C9;border-radius:16px;padding:10px 12px;font-size:11.5px;font-weight:800;line-height:1.5;margin-top:10px}
+#toasts{position:fixed;left:50%;bottom:15px;transform:translateX(-50%);width:min(92vw,470px);z-index:60;display:flex;flex-direction:column;gap:7px;pointer-events:none}
+.toast{pointer-events:auto;display:flex;gap:9px;align-items:center;background:#fff;border:4px solid var(--lm);border-radius:18px;padding:9px 13px;font-size:12.5px;font-weight:900;box-shadow:0 6px 0 rgba(180,150,110,.3);animation:pop .3s cubic-bezier(.2,1.7,.4,1) both}
+.toast.bad{border-color:var(--bad)}
+#fx{position:fixed;inset:0;z-index:70;pointer-events:none}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.checks{max-height:none}}
+</style></head><body>
+<div id="bg"><div id="sun"></div><div class="cl c1"></div><div class="cl c2"></div>
+<svg id="hills" viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 150Q150 80 320 140T650 120T950 150T1200 110V300H0Z" fill="#8FD96A"/><path d="M0 200Q200 140 420 195T800 175T1200 205V300H0Z" fill="#6FC24A"/><path d="M0 250Q250 215 520 250T1000 240T1200 260V300H0Z" fill="#4E9E2E"/></svg></div>
+<div id="wrap">
+<header><div class="mk" id="hMark"></div><h1>Следопыты<small>установка иконки приложения</small></h1>
+<div class="spc"></div><span class="pill" id="pill">загрузи знак</span><button class="ib" id="snd" title="Звук">🔊</button></header>
+
+<div class="grid">
+<div>
+<div class="stage"><div id="big"></div></div>
+<div class="pan" style="margin-top:13px">
+<h2>Как это выглядит на телефоне</h2>
+<div class="ladder" id="ladder"></div>
+<div class="masks" id="masks"></div>
+<div class="row" style="margin-top:12px;align-items:flex-start">
+<div class="phone"><div class="apps" id="apps"></div></div>
+<div style="flex:1;min-width:170px"><h2 style="margin-bottom:5px">Проверка силуэта</h2><p class="note" id="hint"></p></div>
+</div>
+</div>
+<div class="pan" style="margin-top:13px">
+<h2>Проверка знака</h2>
+<div class="checks" id="checks"></div>
+</div>
+</div>
+
+<div>
+<div class="pan">
+<h2>Откуда берём знак</h2>
+<div class="seg" id="src"><button data-s="repo" class="on">Из репозитория</button><button data-s="paste">Вставить</button><button data-s="file">Файл</button></div>
+<div id="repoBox" style="margin-top:9px">
+<div class="ctl"><label>Репозиторий · владелец/имя</label><input type="text" id="repo" spellcheck="false" value="restart30688-ctrl/Fotosled"></div>
+<div class="ctl"><label>Ветка</label><input type="text" id="branch" spellcheck="false" value="main"></div>
+<button class="btn bs sm w" id="pull">⬇️ Загрузить assets/icon.svg</button>
+</div>
+<div id="pasteBox" style="display:none;margin-top:9px">
+<textarea id="paste" spellcheck="false" placeholder="Вставь сюда полный текст SVG — от &lt;svg до &lt;/svg&gt;"></textarea>
+</div>
+<div id="fileBox" style="display:none;margin-top:9px">
+<button class="btn bs sm w" id="pick">📂 Выбрать .svg с телефона</button>
+<p class="note">Файл читается локально, никуда не отправляется.</p>
+</div>
+</div>
+
+<div class="pan" style="margin-top:13px">
+<div class="row" style="margin-bottom:9px"><h2 style="margin:0;flex:1">Подгонка под Android</h2>
+<button class="btn bw sm" id="reset">↺ Сброс</button></div>
+<div class="ctl"><label>Маска лаунчера</label><div class="seg" id="shape"><button data-v="squircle" class="on">Сквиркл</button><button data-v="circle">Круг</button><button data-v="square">Квадрат</button><button data-v="none">Без маски</button></div></div>
+<div class="ctl"><label>Скругление <b id="oRad">112</b></label><input type="range" id="rad" min="0" max="256" step="2" value="112"></div>
+<div class="ctl"><label>Отступ знака <b id="oPad">0%</b></label><input type="range" id="pad" min="0" max="26" step="1" value="0"></div>
+<div class="ctl"><label>Поворот <b id="oRot">0°</b></label><input type="range" id="rot" min="-30" max="30" step="1" value="0"></div>
+<div class="ctl"><label>Размер PNG <b id="oSize">512 px</b></label><input type="range" id="size" min="64" max="1024" step="64" value="512"></div>
+<div class="row"><label class="tg" style="flex:1"><input type="checkbox" id="bgOn"><span class="t"></span>Залить фон</label><input type="color" id="bgCol" value="#7FD4FF"></div>
+<div class="tgs">
+<label class="tg"><input type="checkbox" id="mono"><span class="t"></span>Монохром</label>
+<label class="tg"><input type="checkbox" id="round" checked><span class="t"></span>Круглые PNG</label>
+</div>
+<h2 style="margin-top:12px">Плотности Android</h2>
+<div class="dens" id="dens"></div>
+<div class="row" style="margin-top:11px">
+<button class="btn bg big" style="flex:1;min-width:150px" id="dSvg">⬇️ icon.svg</button>
+<button class="btn bs big" id="cSvg">📋 Копировать</button>
+</div>
+<div class="row" style="margin-top:8px">
+<button class="btn sm g2" id="dPng" style="flex:1">⬇️ PNG размера</button>
+<button class="btn bo sm g2" id="dPack" style="flex:1">📦 Все плотности</button>
+</div>
+<div class="pbar"><i id="pFill"></i></div>
+<p class="note">Главный файл — <b>assets/icon.svg</b>. Остальное сборка нарежет сама. PNG здесь нужны только если хочешь залить их вручную.</p>
+</div>
+</div>
+</div>
+
+<div class="pan" style="margin-top:14px">
+<h2>Как заменить иконку · по шагам</h2>
+<div class="steps" id="steps"></div>
+<div class="warnbox">Иконка на рабочем столе может остаться старой из-за кэша лаунчера Android. После установки нового APK помогает переустановка приложения или перезагрузка телефона — сам APK тут ни при чём.</div>
+</div>
+
+<div class="pan" style="margin-top:14px">
+<div class="row" style="margin-bottom:9px"><h2 style="margin:0;flex:1">Что уже лежит в репозитории</h2>
+<button class="btn bs sm" id="diag">↻ Проверить</button></div>
+<div class="checks" id="repoChecks"></div>
+</div>
+
+<div class="pan" style="margin-top:14px">
+<h2>Файлы для ручной заливки</h2>
+<div class="files" id="files"></div>
+<p class="note">Каждая кнопка скачивает готовый файл с правильным именем. Пути в репозитории показаны слева — загружай через GitHub → Add file → Upload files в нужную папку.</p>
+</div>
+
+<div class="pan" style="margin-top:14px">
+<div class="row" style="margin-bottom:9px"><h2 style="margin:0;flex:1">Самопроверка страницы</h2>
+<button class="btn bs sm" id="tRun">▶ Прогнать</button></div>
+<div class="checks" id="tests"></div>
+</div>
+</div>
+<div id="toasts"></div><canvas id="fx"></canvas>
+<script src="brand.js"></script>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const DENS=[["mdpi",48],["hdpi",72],["xhdpi",96],["xxhdpi",144],["xxxhdpi",192]];
+const LADDER=[96,64,48,32,16];
+const SHAPES=["squircle","circle","square","none"];
+const DEF={src:"repo",repo:"restart30688-ctrl/Fotosled",branch:"main",shape:"squircle",rad:112,pad:0,rot:0,size:512,bgOn:false,bgCol:"#7FD4FF",mono:false,round:true,snd:true,dens:DENS.map(d=>d[0])};
+const cfg=Object.assign({},DEF);
+try{const s=JSON.parse(localStorage.getItem("sled_icon_install")||"null");if(s)Object.assign(cfg,s)}
+catch(err){console.warn("[icon] настройки повреждены, взяты умолчания",err)}
+function save(){try{localStorage.setItem("sled_icon_install",JSON.stringify(cfg))}catch(err){console.warn("[icon] настройки не сохранены",err)}}
+const state={raw:"",doc:null,name:"icon.svg",busy:false};
+
+function toast(ic,msg,bad){const b=$("#toasts"),t=document.createElement("div");t.className="toast"+(bad?" bad":"");
+ t.innerHTML=`<span style="font-size:18px">${ic}</span><span>${msg}</span>`;b.appendChild(t);
+ while(b.children.length>3)b.firstChild.remove();setTimeout(()=>t.remove(),bad?6000:3200)}
+const audio={ctx:null,gain:null,broken:false};
+function beep(kind){if(!cfg.snd||audio.broken)return;
+ try{if(!audio.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)throw new Error("WebAudio недоступен");
+  audio.ctx=new C();audio.gain=audio.ctx.createGain();audio.gain.gain.value=.45;audio.gain.connect(audio.ctx.destination)}
+  if(audio.ctx.state==="suspended")audio.ctx.resume();
+  const n=kind==="ok"?[660,880,1180]:kind==="bad"?[210,150]:[880];
+  n.forEach((f,i)=>{const t=audio.ctx.currentTime+i*.07,o=audio.ctx.createOscillator(),g=audio.ctx.createGain();
+   o.type=kind==="bad"?"sawtooth":"triangle";o.frequency.setValueAtTime(f,t);
+   g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.15);
+   o.connect(g);g.connect(audio.gain);o.start(t);o.stop(t+.17)})}
+ catch(err){audio.broken=true;console.warn("[icon] звук выключен",err);toast("🔇","Звук недоступен",true)}}
+const fc=$("#fx"),fx=fc.getContext("2d");let bits=[],loop=false;
+function sizeFx(){const d=Math.min(2,devicePixelRatio||1);fc.width=innerWidth*d;fc.height=innerHeight*d;fx.setTransform(d,0,0,d,0,0)}
+function burst(x,y,n){const C=["#FF5FA2","#FFD84D","#8BD450","#35B6F5","#A97BFF"];
+ for(let i=0;i<n;i++){const a=Math.random()*6.28,v=3+Math.random()*8;
+  bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,r:4+Math.random()*6,c:C[i%5],ro:Math.random()*7,l:1})}
+ if(!loop){loop=true;requestAnimationFrame(step)}}
+function step(){fx.clearRect(0,0,innerWidth,innerHeight);bits=bits.filter(b=>b.l>0);
+ bits.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.vy+=.25;b.ro+=.2;b.l-=.014;fx.save();fx.globalAlpha=Math.max(0,b.l);
+  fx.translate(b.x,b.y);fx.rotate(b.ro);fx.fillStyle=b.c;fx.fillRect(-b.r/2,-b.r/2,b.r,b.r*.7);fx.restore()});
+ if(bits.length)requestAnimationFrame(step);else{loop=false;fx.clearRect(0,0,innerWidth,innerHeight)}}
+
+/* ---------- разбор и проверка исходника ---------- */
+function parseSource(text){
+ if(!text||!text.trim())return{doc:null,err:"пусто"};
+ const doc=new DOMParser().parseFromString(text,"image/svg+xml");
+ if(doc.querySelector("parsererror"))return{doc:null,err:"XML не разбирается: "+doc.querySelector("parsererror").textContent.slice(0,90)};
+ const root=doc.documentElement;
+ if(!root||root.tagName.toLowerCase()!=="svg")return{doc:null,err:"корень не <svg>"};
+ return{doc,err:null};
+}
+function viewBoxOf(doc){
+ const r=doc.documentElement,vb=(r.getAttribute("viewBox")||"").trim().split(/[\s,]+/).map(Number);
+ if(vb.length===4&&vb.every(Number.isFinite)&&vb[2]>0&&vb[3]>0)return{x:vb[0],y:vb[1],w:vb[2],h:vb[3]};
+ const w=parseFloat(r.getAttribute("width")),h=parseFloat(r.getAttribute("height"));
+ if(w>0&&h>0)return{x:0,y:0,w,h};
+ return{x:0,y:0,w:512,h:512};
+}
+function inspect(text,doc){
+ const out=[];const add=(st,nm,det)=>out.push({st,nm,det});
+ if(!doc){add("bad","Знак не загружен",text?"не удалось разобрать SVG":"вставь SVG или загрузи из репозитория");return out}
+ add("ok","SVG разбирается",new Blob([text]).size+" байт");
+ const r=doc.documentElement,vb=viewBoxOf(doc);
+ add(r.getAttribute("viewBox")?"ok":"warn","viewBox",r.getAttribute("viewBox")?`${vb.w}×${vb.h}`:"нет атрибута — взят по width/height");
+ Math.abs(vb.w-vb.h)<1?add("ok","Квадратные пропорции",`${vb.w}×${vb.h}`):add("warn","Не квадрат",`${vb.w}×${vb.h} — иконка растянется, лучше 512×512`);
+ const scripts=doc.querySelectorAll("script").length;
+ scripts?add("bad","Внутри есть script",`${scripts} шт. — Android такое не отрисует`):add("ok","Скриптов нет","безопасно для лаунчера");
+ const ext=[...doc.querySelectorAll("image")].filter(n=>{const h=n.getAttribute("href")||n.getAttribute("xlink:href")||"";return h&&!h.startsWith("data:")}).length;
+ ext?add("bad","Внешние картинки",`${ext} шт. — при сборке они не подтянутся`):add("ok","Всё векторное","нет внешних ссылок");
+ const shapes=doc.querySelectorAll("path,rect,circle,ellipse,polygon,polyline,line,g").length;
+ shapes?add("ok","Есть геометрия",`${shapes} элементов`):add("bad","Пустой знак","внутри нет фигур");
+ const bytes=new Blob([text]).size;
+ bytes>200000?add("warn","Тяжёлый файл",`${Math.round(bytes/1024)} КБ — лаунчеры любят проще`):add("ok","Разумный вес",Math.round(bytes/1024)+" КБ");
+ return out;
+}
+/* ---------- сборка итогового SVG: одна функция на все превью и экспорт ---------- */
+let uid=0;
+function buildSVG(size,shapeOverride){
+ if(!state.doc)return "";
+ const shape=shapeOverride||cfg.shape;
+ const src=state.doc.documentElement.cloneNode(true);
+ src.querySelectorAll("script").forEach(n=>n.remove());
+ if(cfg.mono){
+  src.querySelectorAll("*").forEach(n=>{
+   ["fill","stroke"].forEach(a=>{const v=n.getAttribute(a);if(v&&v!=="none")n.setAttribute(a,"#FFFFFF")});
+   const st=n.getAttribute("style");
+   if(st)n.setAttribute("style",st.replace(/(fill|stroke)\s*:\s*(?!none)[^;]+/gi,"$1:#FFFFFF"));
+  });
+ }
+ const inner=new XMLSerializer().serializeToString(src).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"");
+ const vb=viewBoxOf(state.doc);
+ const id="k"+(++uid);
+ const k=1-cfg.pad/100;
+ const cx=vb.x+vb.w/2,cy=vb.y+vb.h/2;
+ const scale=(512/Math.max(vb.w,vb.h))*k;
+ const tx=256-cx*scale,ty=256-cy*scale;
+ const radius=cfg.shape==="square"?0:cfg.rad;
+ const mask=shape==="none"?"":shape==="circle"
+  ?`<clipPath id="${id}m"><circle cx="256" cy="256" r="256"/></clipPath>`
+  :`<clipPath id="${id}m"><rect width="512" height="512" rx="${shape==="square"?0:radius}"/></clipPath>`;
+ const bg=cfg.bgOn?`<rect width="512" height="512" fill="${cfg.bgCol}"/>`:"";
+ const body=`${bg}<g transform="translate(${tx.toFixed(3)} ${ty.toFixed(3)}) scale(${scale.toFixed(5)}) rotate(${cfg.rot} ${cx} ${cy})">${inner}</g>`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" width="${size}" height="${size}">`+
+  (mask?`<defs>${mask}</defs><g clip-path="url(#${id}m)">${body}</g>`:body)+`</svg>`;
+}
+function rasterize(svg,size){
+ return new Promise((res,rej)=>{
+  const url=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml;charset=utf-8"})),img=new Image();
+  img.onload=()=>{const c=document.createElement("canvas");c.width=c.height=size;
+   const x=c.getContext("2d");if(!x){URL.revokeObjectURL(url);rej(new Error("canvas 2d недоступен"));return}
+   x.drawImage(img,0,0,size,size);URL.revokeObjectURL(url);
+   c.toBlob(b=>b?res(b):rej(new Error("toBlob вернул null")),"image/png")};
+  img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error("браузер не отрисовал SVG"))};
+  img.src=url;
+ });
+}
+function download(name,blob){
+ const u=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(u),4000);
+}
+  function clampCfg(){
+const num=(v,a,b,st)=>{let n=Number(v);if(!Number.isFinite(n))n=a;n=Math.min(b,Math.max(a,n));return st>1?Math.round(n/st)*st:Math.round(n)};
+cfg.rad=num(cfg.rad,0,256,2);cfg.pad=num(cfg.pad,0,26,1);cfg.rot=num(cfg.rot,-30,30,1);cfg.size=num(cfg.size,64,1024,64);
+if(!SHAPES.includes(cfg.shape))cfg.shape="squircle";
+if(!["repo","paste","file"].includes(cfg.src))cfg.src="repo";
+if(!/^#[0-9a-f]{6}$/i.test(cfg.bgCol))cfg.bgCol="#7FD4FF";
+if(!Array.isArray(cfg.dens)||!cfg.dens.length)cfg.dens=DENS.map(d=>d[0]);
+cfg.dens=cfg.dens.filter(d=>DENS.some(x=>x[0]===d));
+if(!cfg.dens.length)cfg.dens=DENS.map(d=>d[0]);
+cfg.bgOn=!!cfg.bgOn;cfg.mono=!!cfg.mono;cfg.round=!!cfg.round;cfg.snd=!!cfg.snd;
+}
+function loadSource(text,name){
+const r=parseSource(text);
+state.raw=text||"";state.doc=r.doc;state.name=name||"icon.svg";
+if(r.err){beep("bad");toast("⚠️",r.err,true)}
+render();
+return !r.err;
+}
+function render(){
+const ready=!!state.doc;
+$("#pill").className="pill "+(ready?"ok":"bad");
+$("#pill").textContent=ready?"знак готов":"нет знака";
+["dSvg","cSvg","dPng","dPack"].forEach(id=>{$("#"+id).disabled=!ready});
+const svg=ready?buildSVG(286):"";
+$("#big").innerHTML=svg||`<div style="color:#9FB2E8;font-size:12px;text-align:center;padding:40px 10px">Загрузи знак слева —<br>здесь появится превью</div>`;
+$("#hMark").innerHTML=ready?buildSVG(46):"";
+$("#ladder").innerHTML=ready?LADDER.map(n=>`<div class="lad">${buildSVG(n)}<span>${n}</span></div>`).join(""):"";
+$("#masks").innerHTML=ready?SHAPES.map(s=>{
+const r=s==="circle"?"50%":s==="squircle"?"22%":"0";
+return `<div class="mask"><i style="border-radius:${r}">${buildSVG(64,s)}</i><span>${{squircle:"сквиркл",circle:"круг",square:"квадрат",none:"без маски"}[s]}</span></div>`}).join(""):"";
+const names=["Камера","Карты","Чат","Следопыты","Погода","Музыка"];
+$("#apps").innerHTML=names.map((n,i)=>`<div class="app"><i>${ready&&i===3?buildSVG(38):""}</i><u>${n}</u></div>`).join("");
+const rows=inspect(state.raw,state.doc);
+$("#checks").innerHTML=rows.map(r=>`<div class="ck ${r.st}"><i>${r.st==="ok"?"✓":r.st==="warn"?"!":"✕"}</i><span>${r.nm}<em>${r.det}</em></span></div>`).join("");
+const bad=rows.filter(r=>r.st==="bad").length,warn=rows.filter(r=>r.st==="warn").length;
+$("#hint").textContent=!ready?"Знак ещё не загружен.":bad?`Есть ${bad} проблем — исправь их до сборки.`:warn?`Замечаний: ${warn}. Силуэт читается, но лучше поправить.`:"Силуэт читается на 16 px — можно ставить в приложение.";
+$("#oRad").textContent=cfg.rad;$("#oPad").textContent=cfg.pad+"%";$("#oRot").textContent=cfg.rot+"°";$("#oSize").textContent=cfg.size+" px";
+$("#rad").value=cfg.rad;$("#pad").value=cfg.pad;$("#rot").value=cfg.rot;$("#size").value=cfg.size;
+$("#bgOn").checked=cfg.bgOn;$("#bgCol").value=cfg.bgCol;$("#mono").checked=cfg.mono;$("#round").checked=cfg.round;
+[...$("#shape").children].forEach(b=>b.classList.toggle("on",b.dataset.v===cfg.shape));
+[...$("#src").children].forEach(b=>b.classList.toggle("on",b.dataset.s===cfg.src));
+$("#repoBox").style.display=cfg.src==="repo"?"block":"none";
+$("#pasteBox").style.display=cfg.src==="paste"?"block":"none";
+$("#fileBox").style.display=cfg.src==="file"?"block":"none";
+$("#dens").innerHTML=DENS.map(([n,s])=>`<label class="tg"><input type="checkbox" data-d="${n}"${cfg.dens.includes(n)?" checked":""}><span class="t"></span>${n} ${s}</label>`).join("");
+renderFiles();
+}
+function filePlan(){
+const plan=[{path:"assets/icon.svg",kind:"svg",size:512},{path:"www/favicon-32.png",kind:"png",size:32},{path:"www/apple-touch-icon.png",kind:"png",size:180},{path:"www/icon-192.png",kind:"png",size:192},{path:"www/icon-512.png",kind:"png",size:512}];
+DENS.filter(d=>cfg.dens.includes(d[0])).forEach(([n,s])=>{
+plan.push({path:`android/app/src/main/res/mipmap-${n}/ic_launcher.png`,kind:"png",size:s});
+if(cfg.round)plan.push({path:`android/app/src/main/res/mipmap-${n}/ic_launcher_round.png`,kind:"png",size:s,shape:"circle"});
+});
+return plan;
+}
+function renderFiles(){
+const plan=filePlan();
+$("#files").innerHTML=plan.map((f,i)=>`<div class="file"><span class="nm">${f.path}</span><span class="sz">${f.kind==="svg"?"SVG":f.size+"px"}</span><button class="btn bw sm" data-file="${i}">⬇️</button></div>`).join("");
+}
+async function grabFile(f){
+if(f.kind==="svg")return new Blob([buildSVG(512)],{type:"image/svg+xml;charset=utf-8"});
+return rasterize(buildSVG(f.size,f.shape),f.size);
+}
+function baseName(p){return p.split("/").pop()}
+function rawBase(){return `https://raw.githubusercontent.com/${cfg.repo.trim().replace(/^\/+|\/+$/g,"")}/${cfg.branch.trim()}/`}
+async function fetchText(url,ms){
+const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms||9000);
+try{const r=await fetch(url,{signal:ac.signal,cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);return await r.text()}
+finally{clearTimeout(t)}
+}
+async function pullRepo(){
+const b=$("#pull");b.disabled=true;
+try{const text=await fetchText(rawBase()+"assets/icon.svg?t="+Date.now());
+if(loadSource(text,"icon.svg")){beep("ok");toast("✅","assets/icon.svg загружен")}}
+catch(err){const m=err.name==="AbortError"?"таймаут":err.message;beep("bad");toast("⚠️","Не удалось: "+m,true);
+loadSource("","icon.svg")}
+finally{b.disabled=false}
+}
+async function exportPack(){
+if(!state.doc)return;
+const plan=filePlan().filter(f=>f.kind==="png");
+const b=$("#dPack");b.disabled=true;$("#pFill").style.width="0%";
+try{
+for(let i=0;i<plan.length;i++){
+const blob=await grabFile(plan[i]);
+download(baseName(plan[i].path),blob);
+$("#pFill").style.width=Math.round((i+1)/plan.length*100)+"%";
+await new Promise(r=>setTimeout(r,280));
+}
+beep("ok");burst(innerWidth*.5,innerHeight*.7,90);toast("📦",`Готово: ${plan.length} файлов`);
+}catch(err){beep("bad");toast("⚠️","Экспорт прерван: "+err.message,true);console.error("[icon] пакет",err)}
+finally{b.disabled=false;setTimeout(()=>{$("#pFill").style.width="0%"},1400)}
+}
+const STEPS=[
+{t:"Выбери знак и проверь силуэт",p:"Загрузи текущий assets/icon.svg или вставь свой. Смотри линейку 96→16 px: на 16 px знак должен узнаваться.",c:""},
+{t:"Скачай новый исходник",p:"Кнопка «⬇️ icon.svg» отдаёт ровно то, что на превью — с маской, отступом и поворотом.",c:"assets/icon.svg"},
+{t:"Замени файл в репозитории",p:"GitHub → папка assets → icon.svg → карандаш → выделить всё → вставить текст SVG → Commit changes. Это единственный файл, который обязательно менять.",c:"assets/icon.svg"},
+{t:"Убедись, что сборка режет иконки",p:"В workflow должен быть шаг нарезки сразу после создания Android-проекта. Кнопка «Проверить» ниже покажет, есть ли он.",c:"node scripts/make-icons.mjs"},
+{t:"Запусти сборку APK",p:"Actions → Build Sledopity APK → Run workflow. Или просто сделай любой commit в main — сборка стартует сама.",c:".github/workflows/build-apk.yml"},
+{t:"Скачай и поставь APK",p:"В готовом прогоне внизу артефакт Sledopity-APK. Если лаунчер показывает старую картинку — переустанови приложение или перезагрузи телефон.",c:"Sledopity-APK"},
+{t:"Запасной путь без sharp",p:"Если в логе сборки «sharp недоступен», залей PNG вручную: кнопка «📦 Все плотности» скачает файлы с нужными именами, дальше GitHub → Add file → Upload files в папку mipmap.",c:"android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png"}
+];
+function renderSteps(){
+$("#steps").innerHTML=STEPS.map((s,i)=>`<div class="step"><b>${i+1}</b><div class="bd"><h3>${s.t}</h3><p>${s.p}</p>${s.c?`<div class="code"><code>${s.c}</code><button data-copy="${s.c}">копировать</button></div>`:""}</div></div>`).join("");
+}
+async function diagnose(){
+const b=$("#diag");b.disabled=true;
+const box=$("#repoChecks");box.innerHTML=`<div class="ck warn"><i>…</i><span>Проверяю репозиторий<em>${rawBase()}</em></span></div>`;
+const targets=[
+{p:"assets/icon.svg",need:null,label:"Исходник иконки"},
+{p:"scripts/make-icons.mjs",need:null,label:"Нарезка иконок при сборке"},
+{p:".github/workflows/build-apk.yml",need:"make-icons",label:"Шаг нарезки в workflow"},
+{p:"android-res/mipmap-anydpi-v26/ic_launcher.xml",need:"adaptive-icon",label:"Адаптивная иконка Android 8+"}
+];
+const rows=[];
+for(const t of targets){
+try{const text=await fetchText(rawBase()+t.p+"?t="+Date.now(),8000);
+if(t.need&&!text.includes(t.need))rows.push({st:"bad",nm:t.label,det:`${t.p} есть, но нет «${t.need}»`});
+else rows.push({st:"ok",nm:t.label,det:`${t.p} · ${new Blob([text]).size} байт`});
+}catch(err){rows.push({st:t.p.startsWith("android-res")?"warn":"bad",nm:t.label,det:`${t.p} — ${err.name==="AbortError"?"таймаут":err.message}`})}
+box.innerHTML=rows.map(r=>`<div class="ck ${r.st}"><i>${r.st==="ok"?"✓":r.st==="warn"?"!":"✕"}</i><span>${r.nm}<em>${r.det}</em></span></div>`).join("");
+}
+b.disabled=false;
+const bad=rows.filter(r=>r.st==="bad").length;
+bad?beep("bad"):beep("ok");
+toast(bad?"⚠️":"✅",bad?`Проблем в репозитории: ${bad}`:"Репозиторий готов к смене иконки",!!bad);
+}
+function assert(c,m){if(!c)throw new Error(m)}
+const SAMPLE='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#123456"/><circle cx="256" cy="256" r="120" fill="#FF5FA2"/></svg>';
+const TESTS=[
+{n:"Разбор принимает годный SVG",f(){const r=parseSource(SAMPLE);assert(!r.err,"годный SVG отклонён");assert(r.doc,"нет документа")}},
+{n:"Разбор ловит мусор и чужой корень",f(){assert(parseSource("привет").err,"мусор принят");assert(parseSource("<html></html>").err,"не-svg принят");assert(parseSource("").err,"пусто принято")}},
+{n:"viewBox читается и есть запасной путь",f(){const d=parseSource(SAMPLE).doc;const v=viewBoxOf(d);assert(v.w===512&&v.h===512,"viewBox не прочитан");
+const d2=parseSource('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200"/></svg>').doc;
+assert(viewBoxOf(d2).w===200,"запасной путь по width не сработал")}},
+{n:"Проверка ловит script и внешние картинки",f(){
+const bad='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><script>x</script><image href="https://x/y.png"/><rect width="512" height="512"/></svg>';
+const rows=inspect(bad,parseSource(bad).doc);
+assert(rows.some(r=>r.st==="bad"&&r.nm.includes("script")),"script не пойман");
+assert(rows.some(r=>r.st==="bad"&&r.nm.includes("Внешние")),"внешняя картинка не поймана")}},
+{n:"Клампинг настроек",f(){const keep=Object.assign({},cfg);
+Object.assign(cfg,{rad:9999,pad:-4,rot:400,size:100,shape:"ромб",bgCol:"красный",dens:[]});clampCfg();
+assert(cfg.rad===256&&cfg.pad===0&&cfg.rot===30,"числа не ограничены");
+assert(cfg.size===128,"size не выровнен по 64");
+assert(cfg.shape==="squircle"&&cfg.bgCol==="#7FD4FF","мусорные значения приняты");
+assert(cfg.dens.length===DENS.length,"пустой список плотностей не восстановлен");
+Object.assign(cfg,keep)}},
+{n:"Маска попадает в SVG",f(){const keep=state.doc;state.doc=parseSource(SAMPLE).doc;
+assert(buildSVG(64,"circle").includes("<circle cx=\"256\" cy=\"256\" r=\"256\"/>"),"круглой маски нет");
+assert(!buildSVG(64,"none").includes("clip-path"),"маска none не отключилась");
+state.doc=keep}},
+{n:"Отступ реально уменьшает знак",f(){const keep=state.doc,kp=cfg.pad;state.doc=parseSource(SAMPLE).doc;
+const sc=s=>Number((s.match(/scale\(([\d.]+)\)/)||[])[1]);
+cfg.pad=0;const a=sc(buildSVG(64));cfg.pad=20;const b=sc(buildSVG(64));
+assert(b<a,"отступ не уменьшил масштаб");cfg.pad=kp;state.doc=keep}},
+{n:"Монохром перекрашивает заливки",f(){const keep=state.doc,km=cfg.mono;state.doc=parseSource(SAMPLE).doc;
+cfg.mono=true;const s=buildSVG(64);assert(s.includes("#FFFFFF")&&!s.includes("#123456"),"монохром не сработал");
+cfg.mono=km;state.doc=keep}},
+{n:"Размер проставляется в SVG",f(){const keep=state.doc;state.doc=parseSource(SAMPLE).doc;
+[32,192,512].forEach(s=>assert(buildSVG(s).includes(`width="${s}"`),"размер "+s+" не проставлен"));state.doc=keep}},
+{n:"PNG растеризуется нужного размера",async f(){const keep=state.doc;state.doc=parseSource(SAMPLE).doc;
+const blob=await rasterize(buildSVG(128),128);state.doc=keep;
+assert(blob&&blob.type==="image/png","не PNG");assert(blob.size>0,"пустой PNG");
+if(typeof createImageBitmap==="function"){const bmp=await createImageBitmap(blob);
+assert(bmp.width===128&&bmp.height===128,`растр ${bmp.width}×${bmp.height}`);bmp.close()}}}
+];
+async function runTests(){
+const box=$("#tests");box.innerHTML="";let pass=0;
+for(const t of TESTS){
+const row=document.createElement("div");row.className="ck";
+try{await t.f();pass++;row.innerHTML=`<i>✓</i><span>${t.n}</span>`}
+catch(err){row.classList.add("bad");row.innerHTML=`<i>✕</i><span>${t.n}<em>${err.message}</em></span>`;console.error("[icon:test] "+t.n,err)}
+box.appendChild(row);
+}
+pass===TESTS.length?(beep("ok"),toast("✅",`Все ${TESTS.length} проверок прошли`)):(beep("bad"),toast("⚠️",`Провалено ${TESTS.length-pass}`,true));
+}
+function bind(){
+$("#src").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;cfg.src=b.dataset.s;save();beep("tap");render()});
+$("#repo").value=cfg.repo;$("#branch").value=cfg.branch;
+$("#repo").addEventListener("change",e=>{cfg.repo=e.target.value.trim()||cfg.repo;e.target.value=cfg.repo;save()});
+$("#branch").addEventListener("change",e=>{cfg.branch=e.target.value.trim()||"main";e.target.value=cfg.branch;save()});
+$("#pull").onclick=pullRepo;
+let pt=0;$("#paste").addEventListener("input",e=>{clearTimeout(pt);const v=e.target.value;pt=setTimeout(()=>loadSource(v,"вставленный.svg"),350)});
+$("#pick").onclick=()=>{const i=document.createElement("input");i.type="file";i.accept=".svg,image/svg+xml";
+i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();
+r.onload=()=>{loadSource(String(r.result),f.name);beep("ok")};
+r.onerror=()=>{beep("bad");toast("⚠️","Файл не прочитан",true)};r.readAsText(f)};i.click()};
+$("#reset").onclick=()=>{Object.assign(cfg,DEF,{repo:cfg.repo,branch:cfg.branch,src:cfg.src});save();beep("tap");render();toast("↺","Подгонка сброшена")};
+$("#shape").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;cfg.shape=b.dataset.v;save();beep("tap");render()});
+[["rad","oRad",""],["pad","oPad","%"],["rot","oRot","°"],["size","oSize"," px"]].forEach(([k,out,u])=>{
+$("#"+k).addEventListener("input",e=>{cfg[k]=Number(e.target.value);$("#"+out).textContent=cfg[k]+u;save();render()})});
+["bgOn","mono","round"].forEach(k=>{$("#"+k).addEventListener("change",e=>{cfg[k]=e.target.checked;save();beep("tap");render()})});
+$("#bgCol").addEventListener("input",e=>{cfg.bgCol=e.target.value;save();render()});
+$("#dens").addEventListener("change",e=>{const c=e.target.closest("[data-d]");if(!c)return;
+const n=c.dataset.d;cfg.dens=c.checked?cfg.dens.concat([n]):cfg.dens.filter(x=>x!==n);
+if(!cfg.dens.length)cfg.dens=[n];save();render()});
+$("#dSvg").onclick=()=>{download("icon.svg",new Blob([buildSVG(512)],{type:"image/svg+xml;charset=utf-8"}));beep("ok");burst(innerWidth*.5,innerHeight*.6,60);toast("⬇️","icon.svg — клади в assets/")};
+$("#cSvg").onclick=async()=>{const t=buildSVG(512);
+try{await navigator.clipboard.writeText(t);beep("ok");toast("📋","SVG скопирован")}
+catch(err){console.warn("[icon] буфер недоступен",err);beep("bad");toast("⚠️","Буфер недоступен — скачай файл",true)}};
+$("#dPng").onclick=async()=>{const b=$("#dPng");b.disabled=true;
+try{download(`icon-${cfg.size}.png`,await rasterize(buildSVG(cfg.size),cfg.size));beep("ok");toast("⬇️",`PNG ${cfg.size} px`)}
+catch(err){beep("bad");toast("⚠️",err.message,true);console.error("[icon] png",err)}
+finally{b.disabled=false}};
+$("#dPack").onclick=exportPack;
+$("#files").addEventListener("click",async e=>{const b=e.target.closest("[data-file]");if(!b)return;
+const f=filePlan()[Number(b.dataset.file)];b.disabled=true;
+try{download(baseName(f.path),await grabFile(f));beep("ok");toast("⬇️",baseName(f.path))}
+catch(err){beep("bad");toast("⚠️",err.message,true);console.error("[icon] файл",err)}
+finally{b.disabled=false}});
+$("#steps").addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;
+try{await navigator.clipboard.writeText(b.dataset.copy);beep("tap");toast("📋","Скопировано")}
+catch(err){console.warn("[icon] буфер",err);toast("⚠️","Выдели текст вручную",true)}});
+$("#diag").onclick=diagnose;
+$("#tRun").onclick=runTests;
+$("#snd").onclick=()=>{cfg.snd=!cfg.snd;save();$("#snd").textContent=cfg.snd?"🔊":"🔇";$("#snd").classList.toggle("off",!cfg.snd);if(cfg.snd)beep("tap")};
+addEventListener("resize",sizeFx);
+}
+function boot(){
+clampCfg();sizeFx();bind();renderSteps();render();
+$("#snd").textContent=cfg.snd?"🔊":"🔇";$("#snd").classList.toggle("off",!cfg.snd);
+$("#repo").value=cfg.repo;$("#branch").value=cfg.branch;
+runTests();
+if(cfg.src==="repo")pullRepo();
+}
+boot();
+})();
+</script></body></html>
