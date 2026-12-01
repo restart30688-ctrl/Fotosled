@@ -1,4 +1,6 @@
-name: Build FotoSled APK
+# appId в capacitor.config.json сохранён намеренно:
+# смена appId сделает APK другим приложением и сотрёт прогресс на телефонах.
+name: Build Sledopity APK
 
 on:
   push:
@@ -40,7 +42,6 @@ jobs:
           SDKM="$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | sort -V | tail -n1)"
           if [ -z "$SDKM" ]; then SDKM="$(command -v sdkmanager || true)"; fi
           if [ -z "$SDKM" ]; then echo "::error::sdkmanager не найден"; exit 1; fi
-          echo "sdkmanager: $SDKM"
           yes | "$SDKM" --licenses > /dev/null 2>&1 || true
           "$SDKM" "platform-tools" "platforms;android-34" "build-tools;34.0.0" | tail -n 3
 
@@ -62,30 +63,31 @@ jobs:
           test -f www/index.html || { echo "::error::Нет www/index.html"; exit 1; }
           test -f www/net.js     || { echo "::error::Нет www/net.js"; exit 1; }
 
+          if [ ! -f www/brand.js ]; then
+            echo "::warning::Нет www/brand.js — название останется старым"
+          fi
+
           if [ ! -f www/game.html ]; then
             if grep -q 'FSOK' www/index.html; then
               cp www/index.html www/game.html
-              echo "::warning::www/game.html отсутствовал — создана копия index.html. OTA-загрузчик не установлен, игра работает из APK."
+              echo "::warning::www/game.html отсутствовал — создана копия index.html"
             else
-              echo "::error::Нет www/game.html. Переименуй игровой index.html в game.html, а загрузчик положи как index.html."
+              echo "::error::Нет www/game.html. Игровой файл должен лежать как game.html."
               exit 1
             fi
           fi
 
           if ! tail -c 400 www/game.html | grep -q '</html>'; then
-            echo "::error::www/game.html обрезан — в конце нет </html>. Скопируй файл целиком."
+            echo "::error::www/game.html обрезан — в конце нет </html>"
             exit 1
           fi
-          grep -q 'FSOK' www/game.html || { echo "::error::www/game.html повреждён — нет метки FSOK"; exit 1; }
-          grep -q '__FSNET' www/net.js || { echo "::error::www/net.js повреждён — нет метки __FSNET"; exit 1; }
+          grep -q 'FSOK' www/game.html || { echo "::error::www/game.html повреждён"; exit 1; }
+          grep -q '__FSNET' www/net.js || grep -q 'netLobby' www/net.js || { echo "::error::www/net.js повреждён"; exit 1; }
 
-          if [ ! -f assets/icon.svg ]; then
-            echo "::warning::Нет assets/icon.svg — иконка останется стандартной"
-          fi
-
-          echo "### 📂 Файлы игры" >> "$GITHUB_STEP_SUMMARY"
+          echo "### 📂 Файлы «Следопыты»" >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           ls -l www/index.html www/game.html www/net.js >> "$GITHUB_STEP_SUMMARY"
+          if [ -f www/brand.js ]; then ls -l www/brand.js >> "$GITHUB_STEP_SUMMARY"; fi
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Generate Android project
@@ -137,43 +139,40 @@ jobs:
             if ./gradlew assembleDebug --no-daemon --stacktrace --warning-mode=all > ../build.log 2>&1; then
               OK=1; break
             fi
-            echo "Попытка $i не удалась. Последние строки:"
             tail -n 60 ../build.log
             sleep 20
           done
           cd ..
-          echo "── Хвост журнала ──"
           tail -n 120 build.log
           if [ "$OK" != "1" ]; then
             echo "::error::Gradle не собрал APK за 3 попытки. Смотри артефакт build-log."
             exit 1
           fi
           test -f android/app/build/outputs/apk/debug/app-debug.apk || { echo "::error::APK не найден"; exit 1; }
-          cp android/app/build/outputs/apk/debug/app-debug.apk FotoSled.apk
-          ls -lh FotoSled.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk Sledopity.apk
+          ls -lh Sledopity.apk
 
       - name: Summary
         if: success()
         shell: bash
         run: |
           {
-            echo "### ✅ APK собран"
+            echo "### ✅ «Следопыты» — APK собран"
             echo '```'
-            ls -lh FotoSled.apk
+            ls -lh Sledopity.apk
             echo '```'
             if [ -f android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png ]; then
-              echo "🎨 Иконка: PNG сгенерированы из assets/icon.svg"
+              echo "🎨 Иконка: PNG из assets/icon.svg"
             else
-              echo "🎨 Иконка: только векторная (sharp недоступен)"
+              echo "🎨 Иконка: векторная"
             fi
-            if [ -f www/icon-512.png ]; then echo "🌐 Favicon: подключён"; fi
           } >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: FotoSled-APK
-          path: FotoSled.apk
+          name: Sledopity-APK
+          path: Sledopity.apk
           retention-days: 30
 
       - uses: actions/upload-artifact@v4
