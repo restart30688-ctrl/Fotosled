@@ -1,12 +1,7 @@
 {
   "appId": "ru.fotosled.game",
-  "appName": "ФОТОСЛЕД",
+  "appName": "Следопыты",
   "webDir": "www",
-  "server": {
-    "androidScheme": "https"
-  },
-  "android": {
-    "allowMixedContent": false,
-    "backgroundColor": "#0A0F22"
-  }
+  "server": { "androidScheme": "https" },
+  "android": { "allowMixedContent": false, "backgroundColor": "#7FD4FF" }
 }
