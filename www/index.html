@@ -5,40 +5,40 @@
 <meta name="apple-mobile-web-app-title" content="Следопыты">
 <title>Следопыты</title>
 <style>
-:root{--sky:#7FD4FF;--s2:#35B6F5;--sun:#FFD84D;--pk:#FF5FA2;--pk2:#E03C82;--lm:#8BD450;--lm2:#5FA832;--or:#FF9A3D;--or2:#E0761C;--pu:#A97BFF;--cr:#FFF6E5;--pp:#FFFDF7;--ink:#4A3520;--mu:#8A7256;--sh:#E8D9BE;--bad:#FF6B6B;--f:system-ui,'Segoe UI',Roboto,sans-serif}
+:root{--sky:#7FD4FF;--s2:#35B6F5;--s3:#1E90CE;--sun:#FFD84D;--pk:#FF5FA2;--pk2:#E03C82;--lm:#8BD450;--lm2:#5FA832;--or:#FF9A3D;--or2:#E0761C;--bad:#FF6B6B;--bad2:#D94A4A;--pu:#A97BFF;--cr:#FFF6E5;--pp:#FFFDF7;--ink:#4A3520;--mu:#8A7256;--sh:#E8D9BE;--deep:#101A2E;--f:system-ui,'Segoe UI',Roboto,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{position:fixed;inset:0;overscroll-behavior:none}
 body{font:700 15px/1.45 var(--f);color:var(--ink);background:var(--sky);overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 input{font:inherit;color:inherit}
 svg,canvas{display:block;max-width:100%}
+html{scrollbar-color:var(--pk) #FFE9C4;scrollbar-width:thin}
 ::-webkit-scrollbar{width:12px;height:12px}
 ::-webkit-scrollbar-track{background:#FFE9C4;border-radius:10px}
 ::-webkit-scrollbar-thumb{background:linear-gradient(var(--pk),var(--pu));border-radius:10px;border:3px solid #FFE9C4}
 ::-webkit-scrollbar-thumb:hover{background:var(--pk2)}
-html{scrollbar-color:var(--pk) #FFE9C4;scrollbar-width:thin}
-#bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(#5EC8FA,#9FE4FF 45%,#DFF7C9)}
-#sun{position:absolute;right:6%;top:5%;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFF3A8,var(--sun));box-shadow:0 0 0 16px rgba(255,216,77,.3);animation:bob 5s ease-in-out infinite}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(#4FC3F7,#9FE4FF 44%,#DFF7C9)}
+#sun{position:absolute;right:6%;top:5%;width:98px;height:98px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFF3A8,var(--sun));box-shadow:0 0 0 16px rgba(255,216,77,.3);animation:bob 5s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(11px)}}
 .cl{position:absolute;background:#fff;border-radius:50px;opacity:.9}
 .cl:before,.cl:after{content:"";position:absolute;background:#fff;border-radius:50%}
-.c1{width:130px;height:40px;top:13%;left:-160px;animation:dr 36s linear infinite}
-.c1:before{width:56px;height:56px;top:-24px;left:22px}.c1:after{width:40px;height:40px;top:-15px;left:72px}
-.c2{width:96px;height:32px;top:34%;left:-130px;animation:dr 52s linear infinite 7s}
-.c2:before{width:42px;height:42px;top:-18px;left:17px}.c2:after{width:31px;height:31px;top:-12px;left:54px}
-@keyframes dr{to{transform:translateX(120vw)}}
-#hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:34vh}
-#wrap{position:relative;z-index:2;height:100%;overflow-y:auto;padding:14px 15px calc(24px + env(safe-area-inset-bottom))}
-.in{max-width:940px;margin:0 auto}
+.c1{width:132px;height:42px;top:13%;left:-165px;animation:dr 37s linear infinite}
+.c1:before{width:58px;height:58px;top:-25px;left:23px}.c1:after{width:41px;height:41px;top:-16px;left:74px}
+.c2{width:98px;height:33px;top:35%;left:-135px;animation:dr 53s linear infinite 8s}
+.c2:before{width:43px;height:43px;top:-18px;left:18px}.c2:after{width:32px;height:32px;top:-12px;left:55px}
+@keyframes dr{to{transform:translateX(121vw)}}
+#hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:33vh}
+#wrap{position:relative;z-index:2;height:100%;overflow-y:auto;padding:13px 15px calc(24px + env(safe-area-inset-bottom))}
+.in{max-width:960px;margin:0 auto}
 header{display:flex;align-items:center;gap:11px;margin-bottom:13px}
-.mk{width:54px;height:54px;border-radius:18px;background:#fff;box-shadow:0 5px 0 var(--sh);display:grid;place-items:center;font-size:28px;flex:none;animation:bob 3s ease-in-out infinite}
-h1{font-size:21px;font-weight:900;color:var(--pk2);line-height:1.05;letter-spacing:.3px}
+.mk{width:52px;height:52px;border-radius:17px;background:#fff;box-shadow:0 5px 0 var(--sh);display:grid;place-items:center;font-size:27px;flex:none;animation:bob 3s ease-in-out infinite}
+h1{font-size:21px;font-weight:900;color:var(--pk2);line-height:1.05}
 h1 small{display:block;font-size:10.5px;color:var(--mu);letter-spacing:1.2px;text-transform:uppercase;font-weight:800;margin-top:2px}
 .spc{flex:1}
 .ib{width:42px;height:42px;border-radius:14px;background:#fff;box-shadow:0 4px 0 var(--sh);display:grid;place-items:center;font-size:18px;flex:none}
 .ib:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sh)}
 .ib.off{opacity:.45}
-.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);gap:13px;align-items:start}
+.grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(284px,.94fr);gap:13px;align-items:start}
 .pan{background:var(--pp);border:4px solid #fff;border-radius:24px;padding:14px;box-shadow:0 6px 0 rgba(180,150,110,.25)}
 .st{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:900}
 .dot{width:13px;height:13px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px #FFF0C9;flex:none;animation:pl 1.4s ease-in-out infinite}
@@ -46,20 +46,23 @@ h1 small{display:block;font-size:10.5px;color:var(--mu);letter-spacing:1.2px;tex
 .dot.bad{background:var(--bad);box-shadow:0 0 0 4px #FFE0E0;animation:none}
 .dot.dl{background:var(--s2);box-shadow:0 0 0 4px #DCF2FF}
 @keyframes pl{50%{box-shadow:0 0 0 9px rgba(255,216,77,.25)}}
-.track{height:16px;border-radius:10px;background:#FFE9C4;border:3px solid #fff;overflow:hidden;margin:11px 0 7px;box-shadow:0 3px 0 var(--sh)}
+.track{height:16px;border-radius:10px;background:#FFE9C4;border:3px solid #fff;overflow:hidden;margin:11px 0 8px;box-shadow:0 3px 0 var(--sh)}
 .bar{height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--lm),var(--sun),var(--pk));transition:width .2s}
-.meta{display:flex;gap:7px;flex-wrap:wrap;font-size:10.5px;font-weight:900;color:var(--mu)}
-.tag{background:#fff;border-radius:10px;padding:4px 9px;box-shadow:0 3px 0 var(--sh)}
-.tag.hi{background:var(--lm);color:#fff;box-shadow:0 3px 0 var(--lm2)}
-.tag.nw{background:var(--pk);color:#fff;box-shadow:0 3px 0 var(--pk2)}
+.files{display:grid;gap:6px;margin-bottom:10px}
+.fr{display:flex;align-items:center;gap:9px;background:#fff;border-radius:14px;padding:7px 10px;box-shadow:0 3px 0 var(--sh);border-left:6px solid #C9BBA6}
+.fr.ok{border-left-color:var(--lm)}.fr.bad{border-left-color:var(--bad)}.fr.warn{border-left-color:var(--or)}
+.fr b{font-size:12px;font-weight:900;flex:none;min-width:86px}
+.fr span{font-size:10.5px;color:var(--mu);font-weight:800;flex:1;min-width:0;word-break:break-word}
+.fr i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:900;background:#C9BBA6;flex:none}
+.fr.ok i{background:var(--lm)}.fr.bad i{background:var(--bad)}.fr.warn i{background:var(--or)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:900;font-size:13.5px;border-radius:17px;padding:11px 15px;min-height:46px;color:#fff;background:var(--pk);box-shadow:0 5px 0 var(--pk2)}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--pk2)}
 .btn:disabled{opacity:.45}
-.bs{background:var(--s2);box-shadow:0 5px 0 #1E90CE}.bs:active{box-shadow:0 1px 0 #1E90CE}
+.bs{background:var(--s2);box-shadow:0 5px 0 var(--s3)}.bs:active{box-shadow:0 1px 0 var(--s3)}
 .bg{background:var(--lm);box-shadow:0 5px 0 var(--lm2)}.bg:active{box-shadow:0 1px 0 var(--lm2)}
 .bw{background:#fff;color:var(--mu);box-shadow:0 5px 0 var(--sh)}.bw:active{box-shadow:0 1px 0 var(--sh)}
-.sm{min-height:38px;padding:7px 11px;font-size:12px;border-radius:14px}.w{width:100%}.big{min-height:56px;font-size:16px}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sm{min-height:38px;padding:7px 11px;font-size:12px;border-radius:14px}.big{min-height:56px;font-size:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
 .g2{flex:1;min-width:0}
 .note{font-size:11px;color:var(--mu);margin-top:10px;line-height:1.45}
 h2{font-size:11px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:var(--mu);margin:0 0 8px}
@@ -67,155 +70,307 @@ h2{font-size:11px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;
 .fld label{display:block;font-size:10.5px;font-weight:900;color:var(--mu);margin-bottom:3px}
 input[type=text]{width:100%;background:#fff;border:3px solid #FFE0B2;border-radius:14px;padding:9px 11px;font-size:13px;font-weight:800;outline:none}
 input:focus{border-color:var(--pk)}
+.ctl label{display:flex;justify-content:space-between;font-size:10.5px;font-weight:900;color:var(--mu);margin-bottom:3px}
+.ctl label b{color:var(--pk2)}
+input[type=range]{-webkit-appearance:none;width:100%;height:28px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:11px;border-radius:9px;background:linear-gradient(90deg,var(--lm),var(--sun),var(--pk))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-6.5px;border-radius:50%;background:#fff;border:4px solid var(--pk)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--pk)}
 .tgs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0}
-.tg{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:7px 9px;box-shadow:0 3px 0 var(--sh);font-size:11px;font-weight:900;color:var(--mu);min-height:40px}
+.tg{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:7px 9px;box-shadow:0 3px 0 var(--sh);font-size:10.5px;font-weight:900;color:var(--mu);min-height:40px}
 .tg input{display:none}
-.tg .t{width:40px;height:23px;border-radius:20px;background:var(--sh);position:relative;flex:none}
-.tg .t:after{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:.18s}
-.tg input:checked+.t{background:var(--lm)}.tg input:checked+.t:after{left:20px}
-#log{max-height:150px;overflow-y:auto;background:#FFF3E0;border-radius:16px;padding:9px 10px;font-size:11px;line-height:1.6;color:var(--mu);scrollbar-color:var(--pk) #FFE9C4;scrollbar-width:thin}
-#log b{color:var(--ink)}
+.tg .t{width:38px;height:22px;border-radius:20px;background:var(--sh);position:relative;flex:none}
+.tg .t:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.18s}
+.tg input:checked+.t{background:var(--lm)}.tg input:checked+.t:after{left:19px}
+#log{max-height:158px;overflow-y:auto;background:var(--deep);border-radius:16px;padding:9px 11px;font:600 11px/1.6 ui-monospace,monospace;color:#B9CBFF;scrollbar-color:var(--pk) #1D2440;scrollbar-width:thin}
+#log::-webkit-scrollbar{width:10px}#log::-webkit-scrollbar-track{background:#1D2440;border-radius:8px}
+#log::-webkit-scrollbar-thumb{background:var(--pk);border-radius:8px;border:2px solid #1D2440}
+#log::-webkit-scrollbar-thumb:hover{background:var(--pk2)}
+#log b{color:var(--sun)}#log .e{color:#FF9EB5}#log .g{color:#A8E86A}
 #fx{position:fixed;inset:0;z-index:60;pointer-events:none}
-@media(max-width:760px){.grid{grid-template-columns:1fr}#log{max-height:110px}}
+@media(max-width:780px){.grid{grid-template-columns:1fr}#log{max-height:120px}}
 </style></head><body>
 <div id="bg"><div id="sun"></div><div class="cl c1"></div><div class="cl c2"></div>
 <svg id="hills" viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 150Q150 80 320 140T650 120T950 150T1200 110V300H0Z" fill="#8FD96A"/><path d="M0 200Q200 140 420 195T800 175T1200 205V300H0Z" fill="#6FC24A"/><path d="M0 250Q250 215 520 250T1000 240T1200 260V300H0Z" fill="#4E9E2E"/><g><rect x="150" y="185" width="10" height="55" fill="#8A5A32"/><circle cx="155" cy="175" r="34" fill="#5FB83C"/><circle cx="132" cy="188" r="22" fill="#6FC24A"/><circle cx="178" cy="188" r="22" fill="#6FC24A"/></g><g><rect x="1040" y="195" width="10" height="55" fill="#8A5A32"/><circle cx="1045" cy="185" r="30" fill="#5FB83C"/><circle cx="1024" cy="196" r="20" fill="#6FC24A"/><circle cx="1066" cy="196" r="20" fill="#6FC24A"/></g></svg></div>
 <div id="wrap"><div class="in">
-<header><div class="mk">🧭</div><h1>Следопыты<small>уличный фото-детектив</small></h1><div class="spc"></div><button class="ib" id="sndB">🔊</button></header>
+<header><div class="mk">🧭</div><h1>Следопыты<small>запуск и обновления по воздуху</small></h1>
+<div class="spc"></div><button class="ib" id="sndB" title="Звук">🔊</button></header>
 <div class="grid">
 <div class="pan">
 <div class="st"><span class="dot" id="dot"></span><span id="st">Готовлю запуск…</span></div>
 <div class="track"><div class="bar" id="bar"></div></div>
-<div class="meta"><span class="tag" id="tCur">версия —</span><span class="tag" id="tNew">проверка…</span><span class="tag" id="tSrc">источник —</span><span class="tag" id="tSize">— КБ</span></div>
+<h2>Файлы перед запуском</h2>
+<div class="files" id="files"></div>
 <div class="row"><button class="btn bg big g2" id="play" disabled>▶ Играть</button><button class="btn bs big" id="chk">↻ Проверить</button></div>
-<div class="row"><button class="btn sm g2" id="upd">⬇️ Обновить сейчас</button><button class="btn bw sm g2" id="off">📴 Офлайн-версия</button><button class="btn bw sm" id="clr">🗑 Кэш</button></div>
-<p class="note">Игра хранится в памяти телефона и запускается мгновенно. Обновления приходят из репозитория при старте — переустанавливать APK не нужно. Прогресс, отряд и XP не трогаются.</p>
+<div class="row"><button class="btn sm g2" id="upd">⬇️ Обновить</button><button class="btn bw sm g2" id="off">📴 Из APK</button><button class="btn bw sm" id="clr">🗑 Кэш</button></div>
+<div class="row" id="soloRow" style="display:none"><button class="btn bo sm w" id="solo" style="background:var(--or);box-shadow:0 5px 0 var(--or2);color:#fff">▶ Играть без сетевого модуля</button></div>
+<p class="note">Модули подключаются как элементы script, а не вставляются текстом в HTML — поэтому обрыв файла больше не роняет запуск, а показывает точную причину.</p>
 </div>
 <div class="pan">
 <h2>Источник обновлений</h2>
-<div class="fld"><label>Репозиторий · можно «владелец/имя»</label><input type="text" id="repo" spellcheck="false" autocomplete="off"></div>
+<div class="fld"><label>Репозиторий · владелец/имя</label><input type="text" id="repo" spellcheck="false" autocomplete="off"></div>
 <div class="fld"><label>Ветка (канал)</label><input type="text" id="br" spellcheck="false" autocomplete="off"></div>
+<div class="ctl"><label>Таймаут запроса <b id="oTo">9 с</b></label><input type="range" id="to" min="3" max="25" step="1" value="9"></div>
 <div class="tgs">
 <label class="tg"><input type="checkbox" id="auto"><span class="t"></span>Автообновление</label>
 <label class="tg"><input type="checkbox" id="go"><span class="t"></span>Автозапуск</label>
+<label class="tg"><input type="checkbox" id="verify"><span class="t"></span>Проверять код</label>
+<label class="tg"><input type="checkbox" id="keep"><span class="t"></span>Кэшировать</label>
 </div>
 <h2>Журнал</h2><div id="log"></div>
 </div>
 </div>
 </div></div>
 <canvas id="fx"></canvas>
-<script src="brand.js"></script>
 <script>
 (function(){
 "use strict";
-var Q=function(s){return document.querySelector(s)};
-var CK="fs_ota_cache",GK="fs_ota_cfg",DEF_OWN="restart30688-ctrl";
-var cfg={own:DEF_OWN,repo:"Fotosled",br:"main",auto:true,go:true,snd:true};
-try{var c=JSON.parse(localStorage.getItem(GK));if(c)Object.assign(cfg,c)}catch(e){}
-var cache=null;try{var k=JSON.parse(localStorage.getItem(CK));if(k&&k.game)cache=k}catch(e){}
-var busy=false,ready=false,remote=null,brandSrc="";
-function saveCfg(){try{localStorage.setItem(GK,JSON.stringify(cfg))}catch(e){}}
-function log(ic,m){var b=Q("#log"),d=document.createElement("div");d.innerHTML=ic+" "+m;b.appendChild(d);while(b.children.length>40)b.firstChild.remove();b.scrollTop=b.scrollHeight}
-function st(t,k){Q("#st").textContent=t;Q("#dot").className="dot"+(k?" "+k:"")}
-function bar(a,b){Q("#bar").style.width=(b?Math.min(100,Math.round(a/b*100)):0)+"%"}
+const $=s=>document.querySelector(s);
+const CK="fs_ota_cache",GK="fs_ota_cfg";
+const cfg={repo:"restart30688-ctrl/Fotosled",br:"main",to:9,auto:true,go:true,verify:true,keep:true,snd:true};
+try{const s=JSON.parse(localStorage.getItem(GK)||"null");if(s)Object.assign(cfg,s)}
+catch(err){console.warn("[boot] настройки повреждены, взяты умолчания",err)}
+function saveCfg(){try{localStorage.setItem(GK,JSON.stringify(cfg))}catch(err){log("⚠️","настройки не сохранены: "+err.message,"e")}}
+
+const mods={game:null,net:null,brand:null};
+const state={busy:false,cache:null,manifest:null};
+try{const c=JSON.parse(localStorage.getItem(CK)||"null");if(c&&c.game)state.cache=c}
+catch(err){console.warn("[boot] кэш повреждён, игнорирую",err)}
+
+function log(ic,msg,cls){
+ const b=$("#log"),d=document.createElement("div");
+ d.innerHTML=ic+" "+(cls?`<span class="${cls}">${msg}</span>`:msg);
+ b.appendChild(d);while(b.children.length>60)b.firstChild.remove();b.scrollTop=b.scrollHeight;
+}
+function st(t,k){$("#st").textContent=t;$("#dot").className="dot"+(k?" "+k:"")}
+function bar(v){$("#bar").style.width=Math.round(Math.max(0,Math.min(1,v))*100)+"%"}
 function kb(n){return Math.round(n/1024)+" КБ"}
-var AC=null,AG=null;
-function beep(k){if(!cfg.snd)return;try{if(!AC){var C=window.AudioContext||window.webkitAudioContext;AC=new C();AG=AC.createGain();AG.gain.value=.5;AG.connect(AC.destination)}if(AC.state==="suspended")AC.resume();
-var F=k==="ok"?[660,880,1180]:k==="bad"?[220,160]:k==="dl"?[880,1320]:[760];
-F.forEach(function(f,i){var t=AC.currentTime+i*.08,o=AC.createOscillator(),g=AC.createGain();o.type=k==="bad"?"sawtooth":"triangle";o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.13,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g);g.connect(AG);o.start(t);o.stop(t+.18)})}catch(e){}}
-var fc=Q("#fx"),fx=fc.getContext("2d"),ps=[],run=false;
-function sz(){var d=Math.min(2,devicePixelRatio||1);fc.width=innerWidth*d;fc.height=innerHeight*d;fx.setTransform(d,0,0,d,0,0)}
-function burst(x,y,n){var C=["#FF5FA2","#FFD84D","#8BD450","#35B6F5","#A97BFF"];for(var i=0;i<n;i++){var a=Math.random()*6.28,v=3+Math.random()*8;ps.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,r:4+Math.random()*6,c:C[i%5],ro:Math.random()*7,l:1})}if(!run){run=true;requestAnimationFrame(lp)}}
-function lp(){fx.clearRect(0,0,innerWidth,innerHeight);ps=ps.filter(function(p){return p.l>0});ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.25;p.ro+=.2;p.l-=.014;fx.save();fx.globalAlpha=Math.max(0,p.l);fx.translate(p.x,p.y);fx.rotate(p.ro);fx.fillStyle=p.c;fx.fillRect(-p.r/2,-p.r/2,p.r,p.r*.7);fx.restore()});if(ps.length)requestAnimationFrame(lp);else{run=false;fx.clearRect(0,0,innerWidth,innerHeight)}}
-function base(){var r=String(cfg.repo).trim();
-if(r.indexOf("/")>0){var a=r.split("/");return"https://raw.githubusercontent.com/"+a[0].trim()+"/"+a.slice(1).join("/").trim()+"/"+cfg.br.trim()+"/"}
-return"https://raw.githubusercontent.com/"+cfg.own.trim()+"/"+r+"/"+cfg.br.trim()+"/"}
-function get(u,ms){var ac=new AbortController(),t=setTimeout(function(){ac.abort()},ms||8000);
-return fetch(u,{signal:ac.signal,cache:"no-store"}).then(function(r){clearTimeout(t);return r},function(e){clearTimeout(t);throw e})}
-function pull(u,expect,onp){
-return get(u,30000).then(function(r){
-if(!r.ok)throw new Error("HTTP "+r.status);
-var total=expect||+r.headers.get("content-length")||0;
-if(!r.body||!r.body.getReader)return r.text().then(function(t){onp(t.length,t.length);return t});
-var rd=r.body.getReader(),ch=[],got=0;
-function step(){return rd.read().then(function(s){if(s.done){var b=new Uint8Array(got),o=0;ch.forEach(function(x){b.set(x,o);o+=x.length});return new TextDecoder().decode(b)}
-ch.push(s.value);got+=s.value.length;onp(got,total);return step()})}
-return step()})}
-function sane(h){return typeof h==="string"&&h.indexOf("FSOK")>=0&&h.indexOf("FSOTA")<0&&/<\/html>\s*$/.test(h)}
-function mark(){Q("#tCur").textContent="версия "+(cache?cache.v:"встроенная");Q("#tCur").className="tag"+(cache?" hi":"");
-Q("#tSrc").textContent="источник "+(cache?"кэш":"встроенная");Q("#tSize").textContent=cache?kb(cache.game.length+(cache.net||"").length):"—"}
-function enable(){ready=!!cache;Q("#play").disabled=!ready}
-function inject(html,src){
-if(!src)return html;
-return html.replace("</body>","<scr"+"ipt>"+src+"<\/scr"+"ipt></body>")}
-function launch(game,net){
-var html=game;
-if(net){var re=/<script[^>]*src=["']net\.js["'][^>]*>\s*<\/script>/i;
-html=re.test(html)?html.replace(re,"<scr"+"ipt>"+net+"<\/scr"+"ipt>"):inject(html,net)}
-html=inject(html,brandSrc);
-log("🚀","Запуск «Следопыты»");
-document.open();document.write(html);document.close()}
-function loadBrand(){return pull("brand.js",0,function(){}).catch(function(){return""})}
-function bundled(){
-return Promise.all([pull("game.html",0,function(){}),pull("net.js",0,function(){}).catch(function(){return""}),loadBrand()])
-.then(function(a){if(!sane(a[0]))throw new Error("Переименуй старый index.html в game.html");
-brandSrc=a[2]||brandSrc;return{v:0,game:a[0],net:a[1]}})}
-function best(){
-if(cache)return loadBrand().then(function(b){brandSrc=b||brandSrc;return cache});
-st("Загружаю встроенную версию…");return bundled().then(function(b){Q("#tSrc").textContent="источник встроенная";Q("#tSize").textContent=kb(b.game.length);return b})}
-function playNow(){best().then(function(b){launch(b.game,b.net)},function(e){st("Нет игры: "+e.message,"bad");beep("bad");log("⚠️",e.message)})}
-function check(force){
-if(busy)return Promise.resolve();busy=true;Q("#chk").disabled=true;Q("#upd").disabled=true;
-st("Проверяю обновления…");Q("#tNew").textContent="проверка…";Q("#tNew").className="tag";bar(0,1);
-log("🔎",base()+"version.json");
-return get(base()+"version.json?t="+Date.now(),7000).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
-.then(function(m){
-remote=m;Q("#tNew").textContent="в сети v"+m.v;Q("#tNew").className="tag"+(cache&&m.v>cache.v?" nw":"");
-if(cache&&m.v<=cache.v&&!force){st("Установлена свежая версия","ok");bar(1,1);log("✅","Обновлений нет · v"+cache.v);beep("ok");enable();return}
-st("Скачиваю v"+m.v+"…","dl");log("⬇️","Обновление до v"+m.v+(m.note?" · "+m.note:""));
-var fg=(m.files&&m.files["game.html"])||{},fn=(m.files&&m.files["net.js"])||{},g=null,n="";
-return pull(base()+"www/game.html?t="+Date.now(),fg.bytes,function(a,b){bar(a,b||fg.bytes||1);Q("#tSize").textContent=kb(a)})
-.then(function(t){g=t;if(fg.bytes&&g.length!==fg.bytes)throw new Error("Файл пришёл обрезанным ("+g.length+" из "+fg.bytes+")");
-if(!sane(g))throw new Error("Файл игры повреждён");return pull(base()+"www/net.js?t="+Date.now(),fn.bytes,function(){}).catch(function(){return""})})
-.then(function(t){n=t;return loadBrand()})
-.then(function(b){brandSrc=b||brandSrc;
-cache={v:m.v,game:g,net:n,at:Date.now()};
-try{localStorage.setItem(CK,JSON.stringify(cache))}catch(e){throw new Error("Не хватило памяти для кэша")}
-bar(1,1);st("Обновлено до v"+m.v,"ok");beep("dl");burst(innerWidth/2,innerHeight*.45,90);
-log("✅","Установлено v"+m.v+" · "+kb(g.length+n.length));mark();enable()})})
-.catch(function(e){
-var msg=e.name==="AbortError"?"сеть не ответила":e.message;
-if(cache){st("Офлайн · играю из кэша","ok");log("📴",msg+" — запускаю сохранённую версию")}
-else{st("Нет сети и кэша","bad");log("⚠️",msg);beep("bad")}
-Q("#tNew").textContent="нет связи";enable()})
-.then(function(){busy=false;Q("#chk").disabled=false;Q("#upd").disabled=false})}
-Q("#play").onclick=function(){beep("ok");playNow()};
-Q("#chk").onclick=function(){beep("tap");check(false)};
-Q("#upd").onclick=function(){beep("tap");check(true)};
-Q("#off").onclick=function(){beep("tap");st("Встроенная версия","ok");log("📴","Запуск версии из APK");
-bundled().then(function(b){launch(b.game,b.net)},function(e){st(e.message,"bad");beep("bad")})};
-Q("#clr").onclick=function(){localStorage.removeItem(CK);cache=null;mark();enable();bar(0,1);st("Кэш очищен","bad");log("🗑","Кэш удалён, прогресс игры сохранён");beep("bad")};
-Q("#sndB").onclick=function(){cfg.snd=!cfg.snd;saveCfg();Q("#sndB").textContent=cfg.snd?"🔊":"🔇";Q("#sndB").classList.toggle("off",!cfg.snd);if(cfg.snd)beep("tap")};
-Q("#repo").value=cfg.own===DEF_OWN?cfg.repo:cfg.own+"/"+cfg.repo;
-Q("#repo").addEventListener("change",function(e){
-var v=e.target.value.trim().replace(/^\/+|\/+$/g,"");
-if(v.indexOf("/")>0){var a=v.split("/");cfg.own=a[0].trim()||DEF_OWN;cfg.repo=a.slice(1).join("/").trim()||cfg.repo}
-else if(v)cfg.repo=v;
-e.target.value=cfg.own===DEF_OWN?cfg.repo:cfg.own+"/"+cfg.repo;
-saveCfg();log("⚙️","Источник: "+base())});
-Q("#br").value=cfg.br;
-Q("#br").addEventListener("change",function(e){cfg.br=e.target.value.trim()||"main";e.target.value=cfg.br;saveCfg();log("⚙️","Ветка: "+cfg.br)});
-[["auto","Автообновление"],["go","Автозапуск"]].forEach(function(p){var el=Q("#"+p[0]);el.checked=cfg[p[0]];
-el.addEventListener("change",function(){cfg[p[0]]=el.checked;saveCfg();log("⚙️",p[1]+": "+(el.checked?"вкл":"выкл"));beep("tap")})});
-Q("#sndB").textContent=cfg.snd?"🔊":"🔇";Q("#sndB").classList.toggle("off",!cfg.snd);
-addEventListener("resize",sz);sz();mark();enable();
-log("🧭","Следопыты · загрузчик готов");
-log("🔗",base());
-if(cache)log("💾","В кэше v"+cache.v+" · "+kb(cache.game.length));
-var start=cfg.auto?check(false):(st(cache?"Готово · кэш v"+cache.v:"Нажми «Проверить»","ok"),Promise.resolve());
-start.then(function(){
-if(cfg.go){enable();if(ready||!cache){setTimeout(function(){if(!document.hidden)playNow()},cache?650:200)}
-else{best().then(function(){enable();setTimeout(playNow,400)},function(){})}}
-else{st(cache?"Готово · нажми «Играть»":"Проверь обновления","ok");enable()}});
+
+const audio={ctx:null,gain:null,broken:false};
+function beep(kind){
+ if(!cfg.snd||audio.broken)return;
+ try{
+  if(!audio.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)throw new Error("WebAudio недоступен");
+   audio.ctx=new C();audio.gain=audio.ctx.createGain();audio.gain.gain.value=.45;audio.gain.connect(audio.ctx.destination)}
+  if(audio.ctx.state==="suspended")audio.ctx.resume();
+  const n=kind==="ok"?[660,880,1180]:kind==="bad"?[210,150]:kind==="dl"?[880,1320]:[760];
+  n.forEach((f,i)=>{const t=audio.ctx.currentTime+i*.075,o=audio.ctx.createOscillator(),g=audio.ctx.createGain();
+   o.type=kind==="bad"?"sawtooth":"triangle";o.frequency.setValueAtTime(f,t);
+   g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);
+   o.connect(g);g.connect(audio.gain);o.start(t);o.stop(t+.18)});
+ }catch(err){audio.broken=true;console.warn("[boot] звук выключен",err);log("🔇","звук недоступен: "+err.message,"e")}
+}
+const fc=$("#fx"),fx=fc.getContext("2d");let bits=[],looping=false;
+function sizeFx(){const d=Math.min(2,devicePixelRatio||1);fc.width=innerWidth*d;fc.height=innerHeight*d;fx.setTransform(d,0,0,d,0,0)}
+function burst(x,y,n){const C=["#FF5FA2","#FFD84D","#8BD450","#35B6F5","#A97BFF"];
+ for(let i=0;i<n;i++){const a=Math.random()*6.28,v=3+Math.random()*8;
+  bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,r:4+Math.random()*6,c:C[i%5],ro:Math.random()*7,l:1})}
+ if(!looping){looping=true;requestAnimationFrame(step)}}
+function step(){fx.clearRect(0,0,innerWidth,innerHeight);bits=bits.filter(b=>b.l>0);
+ bits.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.vy+=.25;b.ro+=.2;b.l-=.014;fx.save();fx.globalAlpha=Math.max(0,b.l);
+  fx.translate(b.x,b.y);fx.rotate(b.ro);fx.fillStyle=b.c;fx.fillRect(-b.r/2,-b.r/2,b.r,b.r*.7);fx.restore()});
+ if(bits.length)requestAnimationFrame(step);else{looping=false;fx.clearRect(0,0,innerWidth,innerHeight)}}
+
+/* ---------- проверка кода ДО запуска: корень прежнего падения ---------- */
+function compile(code){try{new Function(code);return null}catch(err){return err.message}}
+function inlineScripts(html){
+ const doc=new DOMParser().parseFromString(html,"text/html");
+ return [...doc.querySelectorAll("script:not([src])")].map(s=>s.textContent||"").filter(t=>t.trim());
+}
+function inspect(name,text,spec){
+ const res={name,ok:false,bytes:text?new Blob([text]).size:0,detail:"нет файла",level:"bad"};
+ if(!text)return res;
+ if(spec.tail&&!text.trimEnd().endsWith(spec.tail)){res.detail=`обрыв: нет «${spec.tail}» в конце`;return res}
+ const miss=(spec.marks||[]).filter(m=>!text.includes(m));
+ if(miss.length){res.detail="нет меток: "+miss.join(", ");return res}
+ if(spec.forbid&&spec.forbid.some(m=>text.includes(m))){res.detail="внутри чужой модуль";return res}
+ if(cfg.verify){
+  const codes=spec.html?inlineScripts(text):[text];
+  if(!codes.length&&spec.html){res.detail="в HTML нет скриптов";return res}
+  for(let i=0;i<codes.length;i++){
+   const e=compile(codes[i]);
+   if(e){res.detail=`скрипт #${i+1}: ${e}`;return res}
+  }
+ }
+ res.ok=true;res.level="ok";res.detail=kb(res.bytes)+(cfg.verify?" · код компилируется":" · без проверки кода");
+ return res;
+}
+const SPEC={
+ game:{tail:"</html>",marks:["FSOK"],forbid:["FSOTA"],html:true},
+ net:{tail:"})();",marks:["netLobby","AV2","__fsNetStop"]},
+ brand:{tail:"})();",marks:["__BRAND"],soft:true}
+};
+function paintFiles(list){
+ $("#files").innerHTML=list.map(r=>
+  `<div class="fr ${r.level}"><i>${r.ok?"✓":r.level==="warn"?"!":"✕"}</i><b>${r.name}</b><span>${r.detail}</span></div>`).join("");
+}
+
+/* ---------- загрузка ---------- */
+function baseURL(){
+ if(cfg.remote===false)return"";
+ const r=String(cfg.repo).trim().replace(/^\/+|\/+$/g,"");
+ return `https://raw.githubusercontent.com/${r}/${String(cfg.br).trim()}/`;
+}
+async function fetchText(url){
+ const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),cfg.to*1000);
+ try{
+  const res=await fetch(url,{signal:ac.signal,cache:"no-store"});
+  if(!res.ok)throw new Error("HTTP "+res.status);
+  return await res.text();
+ }finally{clearTimeout(timer)}
+}
+async function loadSet(base,remote){
+ const path=p=>remote?base+"www/"+p+"?t="+Date.now():p;
+ const out={};
+ const jobs=[["game","game.html"],["net","net.js"],["brand","brand.js"]];
+ for(const [key,file] of jobs){
+  try{out[key]=await fetchText(path(file))}
+  catch(err){
+   out[key]=null;
+   const m=err.name==="AbortError"?`таймаут ${cfg.to} с`:err.message;
+   log(key==="brand"?"ℹ️":"⚠️",`${file}: ${m}`,key==="brand"?null:"e");
+  }
+  bar((jobs.findIndex(j=>j[0]===key)+1)/jobs.length*.8);
+ }
+ return out;
+}
+function evaluate(set){
+ const rows=[inspect("game.html",set.game,SPEC.game),inspect("net.js",set.net,SPEC.net),inspect("brand.js",set.brand,SPEC.brand)];
+ if(!set.brand)rows[2]={name:"brand.js",ok:false,level:"warn",detail:"нет файла — имя останется старым",bytes:0};
+ if(!set.net)rows[1]={name:"net.js",ok:false,level:"warn",detail:"нет модуля — игра пойдёт без сети",bytes:0};
+ paintFiles(rows);
+ return rows;
+}
+
+/* ---------- запуск: модули исполняются как элементы, а не как текст ---------- */
+function stripModuleTags(html){
+ return html.replace(/<script[^>]*src=["'](?:net|brand)\.js["'][^>]*>\s*<\/script>/gi,"");
+}
+function launch(set,withNet){
+ const rows=evaluate(set);
+ if(!rows[0].ok){st("Игра не запустится: "+rows[0].detail,"bad");beep("bad");log("⛔","game.html: "+rows[0].detail,"e");return}
+ const useNet=withNet&&rows[1].ok;
+ if(withNet&&!rows[1].ok)log("⚠️","net.js не прошёл проверку — запускаю без сети","e");
+ log("🚀","Запуск игры"+(useNet?" + сеть":" (без сети)"),"g");
+ let failed=null;
+ const onErr=e=>{failed=e.message||String(e.error||"ошибка модуля")};
+ window.addEventListener("error",onErr,true);
+ try{
+  document.open();document.write(stripModuleTags(set.game));document.close();
+ }catch(err){
+  window.removeEventListener("error",onErr,true);
+  console.error("[boot] document.write",err);
+  alert("Не удалось открыть игру: "+err.message);
+  return;
+ }
+ const order=[];
+ if(set.brand&&rows[2].ok)order.push(["brand.js",set.brand]);
+ if(useNet)order.push(["net.js",set.net]);
+ for(const [name,code] of order){
+  const s=document.createElement("script");
+  s.dataset.mod=name;
+  s.textContent=code;
+  document.body.appendChild(s);
+  if(failed){console.error("[boot] модуль "+name,failed);break}
+ }
+ window.removeEventListener("error",onErr,true);
+}
+
+/* ---------- сценарии ---------- */
+async function fromAPK(){
+ st("Читаю файлы из APK…","dl");bar(.05);cfg.remote=false;
+ const set=await loadSet("",false);
+ mods.game=set.game;mods.net=set.net;mods.brand=set.brand;
+ const rows=evaluate(set);
+ $("#play").disabled=!rows[0].ok;
+ $("#soloRow").style.display=rows[0].ok&&!rows[1].ok?"flex":"none";
+ bar(1);
+ st(rows[0].ok?"Готово · версия из APK":"Файл игры повреждён",rows[0].ok?"ok":"bad");
+ return set;
+}
+async function check(force){
+ if(state.busy)return null;
+ state.busy=true;$("#chk").disabled=true;$("#upd").disabled=true;cfg.remote=true;
+ st("Проверяю обновления…","dl");bar(.02);
+ log("🔎",baseURL()+"version.json");
+ let manifest=null;
+ try{manifest=JSON.parse(await fetchText(baseURL()+"version.json?t="+Date.now()));state.manifest=manifest;log("📄","манифест v"+manifest.v)}
+ catch(err){log("⚠️","манифест недоступен: "+(err.name==="AbortError"?"таймаут":err.message),"e")}
+ const cached=state.cache;
+ if(cached&&manifest&&manifest.v<=cached.v&&!force){
+  mods.game=cached.game;mods.net=cached.net;mods.brand=cached.brand||null;
+  const rows=evaluate(mods);
+  $("#play").disabled=!rows[0].ok;$("#soloRow").style.display=rows[0].ok&&!rows[1].ok?"flex":"none";
+  bar(1);st("Актуальная версия v"+cached.v,rows[0].ok?"ok":"bad");
+  state.busy=false;$("#chk").disabled=false;$("#upd").disabled=false;
+  return mods;
+ }
+ const set=await loadSet(baseURL(),true);
+ const rows=evaluate(set);
+ if(!rows[0].ok){
+  log("⛔","обновление отклонено: game.html "+rows[0].detail,"e");
+  if(cached){mods.game=cached.game;mods.net=cached.net;mods.brand=cached.brand||null;evaluate(mods);
+   st("Обновление битое · играю из кэша","bad");$("#play").disabled=false}
+  else{st("Нет рабочей копии — жми «Из APK»","bad");$("#play").disabled=true}
+  beep("bad");bar(1);state.busy=false;$("#chk").disabled=false;$("#upd").disabled=false;
+  return null;
+ }
+ mods.game=set.game;mods.net=set.net;mods.brand=set.brand;
+ const v=manifest?manifest.v:Date.now();
+ if(cfg.keep){
+  try{localStorage.setItem(CK,JSON.stringify({v,game:set.game,net:set.net||"",brand:set.brand||"",at:Date.now()}));
+   state.cache={v,game:set.game,net:set.net,brand:set.brand};log("💾","сохранено в кэш v"+v,"g")}
+  catch(err){log("⚠️","кэш не сохранён: "+err.message,"e")}
+ }
+ bar(1);beep("dl");burst(innerWidth/2,innerHeight*.42,80);
+ st("Готово к запуску · v"+v,"ok");
+ $("#play").disabled=false;$("#soloRow").style.display=rows[1].ok?"none":"flex";
+ state.busy=false;$("#chk").disabled=false;$("#upd").disabled=false;
+ return mods;
+}
+function play(withNet){
+ if(!mods.game){st("Сначала загрузи файлы","bad");beep("bad");return}
+ beep("ok");launch(mods,withNet!==false);
+}
+
+/* ---------- управление ---------- */
+function bind(){
+ $("#play").onclick=()=>play(true);
+ $("#solo").onclick=()=>play(false);
+ $("#chk").onclick=()=>{beep("tap");check(false)};
+ $("#upd").onclick=()=>{beep("tap");check(true)};
+ $("#off").onclick=()=>{beep("tap");fromAPK()};
+ $("#clr").onclick=()=>{
+  try{localStorage.removeItem(CK)}catch(err){log("⚠️","кэш не удалён: "+err.message,"e");return}
+  state.cache=null;mods.game=mods.net=mods.brand=null;
+  paintFiles([]);bar(0);$("#play").disabled=true;$("#soloRow").style.display="none";
+  st("Кэш очищен · прогресс игры цел","bad");log("🗑","кэш удалён");beep("bad");
+ };
+ $("#sndB").onclick=()=>{cfg.snd=!cfg.snd;saveCfg();$("#sndB").textContent=cfg.snd?"🔊":"🔇";$("#sndB").classList.toggle("off",!cfg.snd);if(cfg.snd)beep("tap")};
+ $("#repo").value=cfg.repo;$("#br").value=cfg.br;$("#to").value=cfg.to;$("#oTo").textContent=cfg.to+" с";
+ $("#repo").addEventListener("change",e=>{cfg.repo=e.target.value.trim()||cfg.repo;e.target.value=cfg.repo;saveCfg();log("⚙️","источник: "+baseURL())});
+ $("#br").addEventListener("change",e=>{cfg.br=e.target.value.trim()||"main";e.target.value=cfg.br;saveCfg();log("⚙️","ветка: "+cfg.br)});
+ $("#to").addEventListener("input",e=>{cfg.to=Number(e.target.value);$("#oTo").textContent=cfg.to+" с";saveCfg()});
+ [["auto","автообновление"],["go","автозапуск"],["verify","проверка кода"],["keep","кэширование"]].forEach(([k,label])=>{
+  const el=$("#"+k);el.checked=cfg[k];
+  el.addEventListener("change",()=>{cfg[k]=el.checked;saveCfg();beep("tap");log("⚙️",label+": "+(el.checked?"вкл":"выкл"));
+   if(k==="verify"&&mods.game)evaluate(mods)});
+ });
+ addEventListener("resize",sizeFx);
+}
+async function boot(){
+ sizeFx();bind();paintFiles([]);
+ $("#sndB").textContent=cfg.snd?"🔊":"🔇";$("#sndB").classList.toggle("off",!cfg.snd);
+ log("🧭","Следопыты · загрузчик готов","g");
+ if(state.cache)log("💾","в кэше v"+state.cache.v+" · "+kb(state.cache.game.length));
+ let set=null;
+ if(cfg.auto)set=await check(false);
+ if(!set||!mods.game)set=await fromAPK();
+ if(cfg.go&&mods.game){
+  const rows=evaluate(mods);
+  if(rows[0].ok)setTimeout(()=>play(true),420);
+ }
+}
+boot().catch(err=>{console.error("[boot]",err);st("Сбой запуска: "+err.message,"bad");log("⛔",err.message,"e");beep("bad")});
 })();
 </script></body></html>
