@@ -1,55 +1,26 @@
-/* Следопыты · сеть, фото-охота, лица, обновления */
 window.__FSNET=1;
+/* Следопыты · сеть, фото-охота, лица, обновления */
 (function(){
 "use strict";
-try{if(typeof window.__fsNetStop==="function")window.__fsNetStop()}catch(e){}
+try{if(typeof window.__fsNetStop==="function")window.__fsNetStop()}catch(e){console.warn("[net:restart]",e&&e.message)}
 ["netLobby","otaCard","fsSeek","fsLead","fsHelp","labGps","fsNetStyle"].forEach(function(id){
 var el=document.getElementById(id);if(el&&el.parentNode)el.parentNode.removeChild(el)});
+function warn(w,e){console.warn("[net:"+w+"]",e&&e.message?e.message:e)}
 function fatal(t){var e=document.getElementById("err");if(e){e.style.display="block";var m=document.getElementById("errMsg");if(m)m.textContent="net.js: "+t}}
 var F=window.FS;
 if(!F){fatal("в index.html нет строки-моста window.FS");return}
 var DB=F.D,Q=function(s){return document.querySelector(s)};
 if(!DB.subs)DB.subs=[];
 var NAME="Следопыты";
-
 var css=document.createElement("style");css.id="fsNetStyle";
 css.textContent='#v-squad.on{display:grid;grid-template-columns:minmax(272px,1fr) minmax(272px,1fr);gap:13px;align-items:start}#v-squad .two{grid-template-columns:1fr}#sqL{display:none!important}.dr,[data-act="decdice"],[data-act="addp"],[data-act="allin"],[data-act="nonein"],[data-act="switch"],[data-act="delp"],#play .quiz,#play .fa,#play .opt{display:none!important}#netLobby .ncode{font-size:34px;font-weight:900;letter-spacing:10px;color:var(--pk2);text-align:center;background:#fff;border-radius:16px;padding:9px 6px;box-shadow:0 4px 0 var(--sh);margin:9px 0}#netLobby .nstat{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:900;color:var(--mu)}#netLobby .ndot{width:11px;height:11px;border-radius:50%;background:var(--lm);box-shadow:0 0 0 3px #E9F9D8;flex:none;animation:npulse 1.8s ease-in-out infinite}#netLobby .ndot.wait{background:var(--sun);box-shadow:0 0 0 3px #FFF0C9}#netLobby .ndot.off{background:#C9BBA6;box-shadow:0 0 0 3px #F0E6D4;animation:none}@keyframes npulse{50%{box-shadow:0 0 0 6px rgba(139,212,80,.28)}}#netLobby .ncnt{margin-left:auto;font-size:11px;font-weight:900;color:#fff;background:var(--lm);border-radius:10px;padding:3px 9px}#netRoster{max-height:34vh;overflow-y:auto;padding-right:4px;scrollbar-color:var(--pk) #FFE9C4;scrollbar-width:thin}#netRoster::-webkit-scrollbar{width:11px}#netRoster::-webkit-scrollbar-track{background:#FFE9C4;border-radius:9px}#netRoster::-webkit-scrollbar-thumb{background:var(--pk);border-radius:9px;border:2px solid #FFE9C4}#netRoster::-webkit-scrollbar-thumb:hover{background:var(--pk2)}#netLobby .nrow{display:flex;gap:8px;flex-wrap:wrap}#netLobby .njoin{display:flex;gap:8px;margin-top:10px;align-items:stretch}#netCode{flex:1;min-width:0;text-align:center;font-size:26px!important;font-weight:900!important;letter-spacing:9px;padding:12px 8px!important;color:var(--pk2)}#netCode::placeholder{font-size:13px;letter-spacing:0;font-weight:800}#netLobby .np{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:16px;background:#fff;box-shadow:0 3px 0 var(--sh);margin-bottom:6px}#netLobby .np.me{background:#FFE9F3;box-shadow:0 3px 0 var(--pk)}#netLobby .np.ld{background:#FFF0C9;box-shadow:0 3px 0 var(--sun)}#netLobby .np.off{opacity:.5}#netLobby .np .nm{font-weight:900;font-size:12.5px}#netLobby .np .s{font-size:9.5px;color:var(--mu)}#labGps{display:flex;align-items:center;gap:8px;background:#FFF0C9;border-radius:16px;padding:9px 11px;margin-top:10px;font-size:11.5px;font-weight:900;color:var(--mu)}#fsSeek,#fsLead,#fsHelp{position:fixed;inset:0;z-index:78;display:none;background:linear-gradient(#9FE4FF,#DFF7C9)}#fsSeek.on,#fsLead.on{display:block}#fsHelp.on{display:flex;align-items:center;justify-content:center;background:rgba(74,53,32,.55);padding:14px;z-index:84}.fsIn{height:100%;overflow-y:auto;padding:12px 15px calc(26px + env(safe-area-inset-bottom));scrollbar-color:var(--pk) #FFE9C4;scrollbar-width:thin}.fsIn::-webkit-scrollbar{width:13px}.fsIn::-webkit-scrollbar-track{background:#FFE9C4;border-radius:10px}.fsIn::-webkit-scrollbar-thumb{background:linear-gradient(var(--pk),var(--pu));border-radius:10px;border:3px solid #FFE9C4}.fsIn::-webkit-scrollbar-thumb:hover{background:var(--pk2)}.fsWrap{max-width:1240px;margin:0 auto}.fsHead{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:11px}.fsT{font-size:16px;font-weight:900;color:var(--pk2)}.fsT small{display:block;font-size:10.5px;color:var(--mu);font-weight:800}.fsCols{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(292px,.92fr);gap:13px;align-items:start}.fsPhoto{border:6px solid #fff;border-radius:24px;overflow:hidden;background:#BFE9FF;box-shadow:0 8px 0 rgba(180,150,110,.28);position:relative}.fsPhoto img{width:100%;display:block}.fsPhoto .cap{position:absolute;left:10px;bottom:10px;background:rgba(74,53,32,.72);color:#fff;font-size:10.5px;font-weight:900;padding:5px 10px;border-radius:12px}.fsPair{display:grid;grid-template-columns:1fr 1fr;gap:9px}.fsPair .fsPhoto{border-width:4px;border-radius:18px}.fsLab{text-align:center;font-size:10px;font-weight:900;color:var(--mu);margin-top:5px;text-transform:uppercase;letter-spacing:.8px}.radar{position:relative;display:grid;place-items:center;background:linear-gradient(135deg,#123A32,#0B2620);border:5px solid #fff;border-radius:24px;padding:12px;box-shadow:0 8px 0 rgba(180,150,110,.28)}#fsRadar{width:min(100%,300px);aspect-ratio:1;border-radius:50%;touch-action:none}.radar .off{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:18px;background:rgba(11,38,32,.86);border-radius:20px;color:#DFF7C9}.radar .off b{display:block;font-size:15px;margin-bottom:6px}.radar .off p{font-size:11.5px;opacity:.85;margin-bottom:11px;line-height:1.45}.fsDist{display:flex;align-items:baseline;gap:8px;justify-content:center;margin-top:9px;color:#DFF7C9}.fsDist b{font-size:30px;font-weight:900;color:#8BE83C}.fsDist span{font-size:11px;font-weight:800;opacity:.8}.fsHeat{text-align:center;font-size:13px;font-weight:900;color:#FFD84D;margin-top:3px}.fsHeat.hot{color:#8BE83C}.fsStat{background:#FFF3E0;border-radius:18px;padding:11px;font-size:12px;font-weight:800;line-height:1.5;box-shadow:0 4px 0 rgba(180,150,110,.2)}.fsStat.ok{background:#E9F9D8}.fsStat.no{background:#FFE0E0}.fsStat.wait{background:#FFF0C9}.fsStat b{color:var(--pk2)}.fsSub{background:var(--pp);border:4px solid #fff;border-radius:22px;padding:12px;box-shadow:0 6px 0 rgba(180,150,110,.25);margin-bottom:12px}.fsSub.ok{border-color:var(--lm)}.fsSub.no{border-color:#FF6B6B;opacity:.75}.fsWho{display:flex;align-items:center;gap:9px;margin-bottom:9px}.fsWho .nm{font-size:13px;font-weight:900}.fsWho .s{font-size:10px;color:var(--mu);font-weight:800}.fsBadge{margin-left:auto;font-size:10px;font-weight:900;color:#fff;background:var(--sun);border-radius:10px;padding:4px 9px}.fsBadge.ok{background:var(--lm)}.fsBadge.no{background:#FF6B6B}.fsEmpty{text-align:center;padding:34px 16px;color:var(--mu)}.fsEmpty div{font-size:46px;margin-bottom:8px}.fsHelpCard{width:min(96vw,780px);max-height:92dvh;overflow-y:auto;background:var(--pp);border:5px solid #fff;border-radius:26px;padding:16px;box-shadow:0 12px 0 rgba(180,150,110,.35);scrollbar-color:var(--pk) #FFE9C4;scrollbar-width:thin}.fsHelpCard::-webkit-scrollbar{width:12px}.fsHelpCard::-webkit-scrollbar-track{background:#FFE9C4;border-radius:10px}.fsHelpCard::-webkit-scrollbar-thumb{background:linear-gradient(var(--pk),var(--pu));border-radius:10px;border:3px solid #FFE9C4}.fsHelpCard h3{font-size:17px;font-weight:900;color:var(--pk2);display:flex;align-items:center;gap:9px;margin-bottom:6px}.fsHelpCard h4{font-size:11px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:var(--mu);margin:14px 0 8px}.fsHelpCard p{font-size:12.5px;line-height:1.5;color:var(--mu)}.hhSteps{display:grid;gap:7px}.hhStep{display:flex;gap:10px;align-items:flex-start;background:#FFF3E0;border-radius:16px;padding:9px 11px}.hhStep b{width:26px;height:26px;border-radius:50%;background:var(--pk);color:#fff;font-size:12px;display:grid;place-items:center;flex:none}.hhStep span{font-size:12px;font-weight:800;line-height:1.4}.hhGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}.hhM{background:#fff;border-radius:16px;padding:9px 11px;box-shadow:0 3px 0 var(--sh)}.hhM b{display:block;font-size:12px;font-weight:900;color:var(--pk2)}.hhM em{font-style:normal;font-size:10.5px;color:var(--mu);font-weight:800;display:block;margin-top:3px;line-height:1.35}.nb{position:relative}.navdot{position:absolute;top:5px;right:7px;width:9px;height:9px;border-radius:50%;background:var(--pk);box-shadow:0 0 0 3px #FFE9F3;animation:npulse 1.6s ease-in-out infinite}#otaCard .ov{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}#otaCard .ov span{font-size:10px;font-weight:900;color:#fff;background:var(--pu);border-radius:9px;padding:3px 8px}#otaCard .ov span.cur{background:var(--lm)}#otaCard .ov span.new{background:var(--pk)}#otaCard .ov span.off{background:#C9BBA6}#otaSt{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:900;color:var(--mu)}#otaDot{width:11px;height:11px;border-radius:50%;background:#C9BBA6;box-shadow:0 0 0 3px #F0E6D4;flex:none}#otaDot.check{background:var(--sun);box-shadow:0 0 0 3px #FFF0C9;animation:npulse 1.6s ease-in-out infinite}#otaDot.dl{background:var(--s2);box-shadow:0 0 0 3px #DCF2FF;animation:npulse 1.2s ease-in-out infinite}#otaDot.ok{background:var(--lm);box-shadow:0 0 0 3px #E9F9D8}#otaDot.bad{background:#FF6B6B;box-shadow:0 0 0 3px #FFE0E0}#otaTrack{height:14px;border-radius:9px;background:#FFE9C4;border:3px solid #fff;overflow:hidden;margin:9px 0 7px;box-shadow:0 3px 0 var(--sh)}#otaBar{height:100%;width:0;border-radius:7px;background:linear-gradient(90deg,var(--lm),var(--sun),var(--pk));transition:width .18s}#otaNote{font-size:11px;color:var(--mu);font-weight:800;line-height:1.45}#otaCard .orow{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}#otaCard .of{margin-top:8px}#otaCard .of label{display:block;font-size:10px;font-weight:900;color:var(--mu);margin-bottom:3px}#otaLog{max-height:106px;overflow-y:auto;background:#FFF3E0;border-radius:14px;padding:8px 10px;font-size:10.5px;line-height:1.6;color:var(--mu);font-weight:800;margin-top:10px;scrollbar-color:var(--pk) #FFE9C4;scrollbar-width:thin}#otaLog::-webkit-scrollbar{width:10px}#otaLog::-webkit-scrollbar-track{background:#FFE9C4;border-radius:8px}#otaLog::-webkit-scrollbar-thumb{background:var(--pk);border-radius:8px;border:2px solid #FFE9C4}#otaLog::-webkit-scrollbar-thumb:hover{background:var(--pk2)}#otaLog b{color:var(--ink)}@media(max-width:860px){.fsCols{grid-template-columns:1fr}#v-squad.on{grid-template-columns:1fr}#netRoster{max-height:none}}';
 document.head.appendChild(css);
-
-/* ---------- лица ---------- */
 var SK=["#FFE0BD","#F8C99B","#E0A878","#C08552","#96603A","#6E4429"];
 var HC=["#3A2418","#7A4A22","#C98A3C","#FFD84D","#FF5FA2","#35B6F5"];
 var EC=["#6B4423","#3E9B4F","#35B6F5","#8A93B8","#A97BFF","#FF9A3D"];
 var AC=["#FF5FA2","#FFD84D","#8BD450","#35B6F5","#A97BFF","#FF9A3D"];
 var BOY=[["short","Короткая"],["crew","Полубокс"],["spike","Ёжик"],["fade","Андеркат"],["wavy","Волны"],["curl","Кудри"],["mohawk","Ирокез"],["buzz","Под машинку"]];
 var GIRL=[["bob","Каре"],["pony","Хвост"],["long","Длинные"],["wavy","Волны"],["curl","Кудри"],["bun","Пучок"],["braids","Косички"],["twin","Два хвоста"]];
-
-
-/* ---------- каркас отрисовки ---------- */
-var MO=null,moEls=[],decorBusy=false,decorRaf=0,pending=false,dead=false,guard=0;
-function typing(){var a=document.activeElement;if(!a)return false;var t=(a.tagName||"").toLowerCase();return t==="input"||t==="textarea"||a.isContentEditable===true}
-function paint(){schedule()}
-function schedule(){if(decorRaf||dead)return;decorRaf=requestAnimationFrame(function(){decorRaf=0;applyDecor()})}
-function applyDecor(){
-if(decorBusy||dead)return;
-if(typing()){pending=true;return}
-decorBusy=true;
-if(MO)MO.disconnect();
-try{brandFix();hideDecoys();faces();locks();decorateBoard();decorateLab();lobbyCount();otaMount();otaRender();
-if(typeof window.__brandPass==="function")window.__brandPass()}catch(e){}
-if(MO)moEls.forEach(function(el){if(el)try{MO.observe(el,{childList:true,subtree:true})}catch(e){}});
-decorBusy=false}
-function brandFix(){
-if(/фото/i.test(document.title||""))document.title=NAME;
-var lg=document.querySelector(".logo");
-if(lg&&/ФОТОСЛЕД/i.test(lg.textContent))lg.innerHTML='<span>🧭</span>'+NAME;
-var h1=document.querySelector("#ob h1");
-if(h1&&/ФОТОСЛЕД/i.test(h1.textContent))h1.textContent=NAME}
-function hideDecoys(){
-var lab=document.getElementById("v-lab");
-if(lab)[].forEach.call(lab.querySelectorAll("input.dec"),function(i){
-if(i.parentNode&&i.parentNode.style.display!=="none")i.parentNode.style.display="none"});
-var sq=document.getElementById("sqL");if(sq&&sq.style.display!=="none")sq.style.display="none"}
 function shade(h,k){var n=parseInt(h.slice(1),16),c=function(v){return Math.max(0,Math.min(255,Math.round(v*k)))};
 return"#"+((1<<24)+(c((n>>16)&255)<<16)+(c((n>>8)&255)<<8)+c(n&255)).toString(16).slice(1)}
 function hairSet(g){return g==="m"?BOY:GIRL}
@@ -58,14 +29,12 @@ if(set.some(function(h){return h[0]===l.hair}))return l.hair;
 var map={short:"short",spike:"spike",curl:"curl",bob:"bob",pony:"pony",long:"long"},m=map[l.hair];
 if(l.g==="m")return m&&BOY.some(function(h){return h[0]===m})?m:"short";
 return m&&GIRL.some(function(h){return h[0]===m})?m:"bob"}
-function wgMatches(wg,set){
-var cards=wg.querySelectorAll('.wc[data-k="hair"]');
+function wgMatches(wg,set){var cards=wg.querySelectorAll('.wc[data-k="hair"]');
 if(cards.length!==set.length)return false;
 for(var i=0;i<set.length;i++)if(cards[i].getAttribute("data-v")!==set[i][0])return false;
 return true}
-function lookSig(me,cur){return me.g+me.skin+me.hc+me.eye+me.acc+me.hat+me.gls+me.frm+cur}
-function mirrored(d,fill,op){
-return '<path d="'+d+'" fill="'+fill+'" opacity="'+op+'"/><path d="'+d+'" fill="'+fill+'" opacity="'+op+'" transform="translate(100,0) scale(-1,1)"/>'}
+function lookSig(l,cur){return l.g+l.skin+l.hc+l.eye+l.acc+l.hat+l.gls+l.frm+cur}
+function mirrored(d,fill,op){return '<path d="'+d+'" fill="'+fill+'" opacity="'+op+'"/><path d="'+d+'" fill="'+fill+'" opacity="'+op+'" transform="translate(100,0) scale(-1,1)"/>'}
 function backHair(st,c,d,boy){
 if(boy){
 if(st==="mohawk")return "";
@@ -86,14 +55,11 @@ function frontHair(st,c,d,boy){
 if(boy){switch(st){
 case"crew":return '<path d="M28 38L28 28Q28 24 32 23L68 23Q72 24 72 28L72 38Q66 31 50 30Q34 31 28 38Z" fill="'+c+'"/><path d="M32 26Q50 22 68 26" stroke="'+d+'" stroke-width="2.2" fill="none" opacity=".45"/>';
 case"spike":return '<path d="M25 43L28 20L35 33L42 15L49 31L56 15L63 33L70 20L75 43Q68 29 50 27Q32 29 25 43Z" fill="'+c+'"/><path d="M42 20L45 30M56 20L54 30" stroke="'+d+'" stroke-width="1.8" opacity=".5"/>';
-case"fade":return mirrored("M26 44Q26 34 30 30L32 41Q29 42 26 46Z",c,.3)+
-'<path d="M28 34Q31 18 52 17Q72 17 74 31Q66 23 50 25Q36 26 28 34Z" fill="'+c+'"/><path d="M38 24Q56 18 70 27" stroke="'+d+'" stroke-width="2" fill="none" opacity=".45"/>';
+case"fade":return mirrored("M26 44Q26 34 30 30L32 41Q29 42 26 46Z",c,.3)+'<path d="M28 34Q31 18 52 17Q72 17 74 31Q66 23 50 25Q36 26 28 34Z" fill="'+c+'"/><path d="M38 24Q56 18 70 27" stroke="'+d+'" stroke-width="2" fill="none" opacity=".45"/>';
 case"wavy":return '<path d="M26 42Q26 17 50 17Q74 17 74 42Q69 33 63 35Q57 27 50 32Q43 27 37 35Q31 33 26 42Z" fill="'+c+'"/><path d="M34 30Q42 25 49 31Q57 25 65 31" stroke="'+d+'" stroke-width="1.9" fill="none" opacity=".5"/>';
 case"curl":return '<g fill="'+c+'"><circle cx="34" cy="27" r="8"/><circle cx="44" cy="21" r="8.5"/><circle cx="56" cy="21" r="8.5"/><circle cx="66" cy="27" r="8"/><circle cx="28" cy="35" r="5.5"/><circle cx="72" cy="35" r="5.5"/></g><g fill="'+d+'" opacity=".28"><circle cx="41" cy="24" r="3"/><circle cx="59" cy="24" r="3"/></g>';
-case"mohawk":return mirrored("M27 43Q28 26 39 22L40 31Q33 34 27 43Z",c,.22)+
-'<path d="M43 30Q45 4 50 1Q55 4 57 30Q53 24 50 24Q47 24 43 30Z" fill="'+c+'"/><path d="M48 7L48 26M52 7L52 26" stroke="'+d+'" stroke-width="1.5" opacity=".4"/>';
-case"buzz":return mirrored("M27 44Q27 36 30 33L31 41Z",c,.25)+
-'<path d="M28 40Q29 22 50 22Q71 22 72 40Q66 33 50 32Q34 33 28 40Z" fill="'+c+'" opacity=".9"/><path d="M32 34Q50 29 68 34" stroke="'+d+'" stroke-width="1.3" fill="none" opacity=".4"/>';
+case"mohawk":return mirrored("M27 43Q28 26 39 22L40 31Q33 34 27 43Z",c,.22)+'<path d="M43 30Q45 4 50 1Q55 4 57 30Q53 24 50 24Q47 24 43 30Z" fill="'+c+'"/><path d="M48 7L48 26M52 7L52 26" stroke="'+d+'" stroke-width="1.5" opacity=".4"/>';
+case"buzz":return mirrored("M27 44Q27 36 30 33L31 41Z",c,.25)+'<path d="M28 40Q29 22 50 22Q71 22 72 40Q66 33 50 32Q34 33 28 40Z" fill="'+c+'" opacity=".9"/><path d="M32 34Q50 29 68 34" stroke="'+d+'" stroke-width="1.3" fill="none" opacity=".4"/>';
 default:return '<path d="M26 43Q27 19 50 19Q73 19 74 43Q68 30 50 28Q32 30 26 43Z" fill="'+c+'"/><path d="M32 29Q44 23 58 27" stroke="'+d+'" stroke-width="2" fill="none" opacity=".45"/>'}}
 switch(st){
 case"bob":return '<path d="M24 44Q24 14 50 14Q76 14 76 44Q70 28 50 26Q30 28 24 44Z" fill="'+c+'"/><path d="M30 28Q44 22 60 27" stroke="'+d+'" stroke-width="2" fill="none" opacity=".45"/>';
@@ -170,12 +136,10 @@ mouth+'<path d="M46 75.4Q50 77 54 75.4" stroke="'+skDD+'" stroke-width="1" fill=
 frontHair(st,hc,hcD,boy)+(HAT[L.hat]?HAT[L.hat](ac):"")+(GLS[L.gls]||"")+
 '</g>'+(FRM[L.frm]||"")+'</svg>'}
 function sigOf(l,s){return s+"|"+l.g+l.skin+l.hair+l.hc+l.eye+l.acc+l.hat+l.gls+l.frm}
-function put(el,look,size,crown){
-if(!el)return;var sg=sigOf(look,size)+(crown?"|c":"");
+function put(el,look,size,crown){if(!el)return;var sg=sigOf(look,size)+(crown?"|c":"");
 if(el.dataset.face===sg)return;el.dataset.face=sg;
 el.innerHTML=AV2(look,size)+(crown?'<span class="crown">👑</span>':"")}
-function putSvg(box,look,size){
-if(!box)return;var sg=sigOf(look,size);
+function putSvg(box,look,size){if(!box)return;var sg=sigOf(look,size);
 if(box.dataset.face===sg)return;box.dataset.face=sg;
 var t=document.createElement("div");t.innerHTML=AV2(look,size);
 var nw=t.firstChild,old=box.querySelector("svg");
@@ -228,43 +192,71 @@ putSvg(pa,o3,sz(pa,96))}
 [].forEach.call(document.querySelectorAll("#mc .pk"),function(pk){
 var pid=pk.dataset.p||pk.dataset.id,p=pid?F.BY(pid):null;
 if(p)put(pk.querySelector(".av"),p.look,sz(pk,38),DB.leaderId===p.id)})}
-/* ---------- сеть ---------- */
+  var MO=null,moEls=[],decorBusy=false,decorRaf=0,pending=false,dead=false,guard=0;
+function typing(){var a=document.activeElement;if(!a)return false;var t=(a.tagName||"").toLowerCase();return t==="input"||t==="textarea"||a.isContentEditable===true}
+function paint(){schedule()}
+function schedule(){if(decorRaf||dead)return;decorRaf=requestAnimationFrame(function(){decorRaf=0;applyDecor()})}
+function applyDecor(){
+if(decorBusy||dead)return;
+if(typing()){pending=true;return}
+decorBusy=true;
+if(MO)MO.disconnect();
+try{brandFix();hideDecoys();faces();locks();decorateBoard();decorateLab();lobbyCount();otaMount();otaRender();
+if(typeof window.__brandPass==="function")window.__brandPass()}catch(err){warn("decor",err)}
+if(MO)moEls.forEach(function(el){if(el)try{MO.observe(el,{childList:true,subtree:true})}catch(err){warn("observe",err)}});
+decorBusy=false}
+function brandFix(){
+if(/фото/i.test(document.title||""))document.title=NAME;
+var lg=document.querySelector(".logo");
+if(lg&&/ФОТОСЛЕД/i.test(lg.textContent))lg.innerHTML='<span>🧭</span>'+NAME;
+var h1=document.querySelector("#ob h1");
+if(h1&&/ФОТОСЛЕД/i.test(h1.textContent))h1.textContent=NAME}
+function hideDecoys(){
+var lab=document.getElementById("v-lab");
+if(lab)[].forEach.call(lab.querySelectorAll("input.dec"),function(i){
+if(i.parentNode&&i.parentNode.style.display!=="none")i.parentNode.style.display="none"});
+var sq=document.getElementById("sqL");if(sq&&sq.style.display!=="none")sq.style.display="none"}
 var TE=new TextEncoder(),TD=new TextDecoder();
 var BROKERS=["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt","wss://test.mosquitto.org:8081/mqtt"];
-var N={ws:null,state:"off",room:"",host:false,me:"",buf:new Uint8Array(0),broker:0,t1:0,t2:0,t3:0,last:0,msg:"",dead:false};
-var DEL={},sentSub={},lastPos=null;
+var N={ws:null,state:"off",room:"",host:false,me:"",buf:new Uint8Array(0),broker:0,t1:0,t2:0,t3:0,last:0,msg:"",dead:false,err:"",tries:0,stale:false};
+var DEL={},sentSub={},lastPos=null,gpsDone=false,gpsPending=false,hadPhoto=false;
 function mstr(s){var b=TE.encode(s),a=[b.length>>8,b.length&255],i;for(i=0;i<b.length;i++)a.push(b[i]);return a}
 function mlen(n){var a=[],d;do{d=n%128;n=Math.floor(n/128);if(n>0)d|=128;a.push(d)}while(n>0);return a}
 function mpk(t,b){var h=[t].concat(mlen(b.length)),u=new Uint8Array(h.length+b.length),i;u.set(h,0);for(i=0;i<b.length;i++)u[h.length+i]=b[i];return u}
-function topic(s){return"fs21/r/"+N.room+"/"+s}
+function topic(s){return"fs22/r/"+N.room+"/"+s}
 function pub(s,o,ret){if(N.dead||!N.ws||N.state!=="on")return false;
-try{var p=TE.encode(JSON.stringify(o)),b=mstr(topic(s)),i;for(i=0;i<p.length;i++)b.push(p[i]);N.ws.send(mpk(ret?0x31:0x30,b));return true}catch(e){return false}}
+try{var p=TE.encode(JSON.stringify(o)),b=mstr(topic(s)),i;for(i=0;i<p.length;i++)b.push(p[i]);N.ws.send(mpk(ret?0x31:0x30,b));return true}
+catch(err){warn("publish",err);N.err="отправка не удалась";return false}}
 function prof(){var p=F.BY(N.me)||F.ME();return{id:p.id,name:p.name,look:p.look,xp:p.xp,solved:p.solved,created:p.created,led:p.led,best:p.best}}
 function stop(){clearInterval(N.t1);clearInterval(N.t2);clearInterval(N.t3);N.t1=N.t2=N.t3=0;
-if(N.ws){try{N.ws.onclose=null;N.ws.close()}catch(e){}}N.ws=null;N.buf=new Uint8Array(0)}
+if(N.ws){try{N.ws.onclose=null;N.ws.close()}catch(err){warn("close",err)}}N.ws=null;N.buf=new Uint8Array(0)}
 function solo(){var m=F.ME();if(!m)return;DB.players=[m];DB.inGame=[m.id];
 if(DB.leaderId&&DB.leaderId!==m.id)DB.leaderId=null;F.SAVE()}
 function start(code,asHost){code=String(code||"").replace(/\D/g,"");
 if(code.length!==4){F.TS("🔑","Код — 4 цифры");return}
-stop();N.room=code;N.host=!!asHost;N.me=DB.activeId;
+stop();N.room=code;N.host=!!asHost;N.me=DB.activeId;N.tries=0;N.err="";N.stale=false;
 if(asHost){solo();DB.missions=DB.missions.filter(function(m){return!!m.scene});DB.subs=[]}
 DB.net={room:code,me:N.me,host:N.host};F.SAVE();open()}
-function open(){if(N.dead)return;N.state="conn";N.msg="Подключаюсь…";lobby();schedule();
-var ws;try{ws=new WebSocket(BROKERS[N.broker%BROKERS.length],"mqtt")}catch(e){N.state="off";N.msg="Нет сети";lobby();schedule();return}
+function open(){if(N.dead)return;
+var url=BROKERS[N.broker%BROKERS.length];
+N.state="conn";N.msg="Подключаюсь · "+url.split("/")[2];lobby();schedule();
+var ws;try{ws=new WebSocket(url,"mqtt")}catch(err){warn("ws-create",err);N.state="off";N.err=err.message;N.msg="WebSocket не создан";lobby();schedule();return}
 N.ws=ws;ws.binaryType="arraybuffer";
 ws.onopen=function(){ws.send(mpk(0x10,mstr("MQTT").concat([4,2,0,60],mstr("fs"+N.me+F.U()))))};
-ws.onmessage=function(ev){feed(new Uint8Array(ev.data))};ws.onerror=function(){};
-ws.onclose=function(){if(N.dead||!N.room)return;N.state="recon";N.msg="Переподключаюсь…";lobby();schedule();
-clearInterval(N.t1);clearInterval(N.t2);clearInterval(N.t3);N.broker++;
-setTimeout(function(){if(!N.dead&&N.room)open()},1800)}}
-function ready(){N.state="on";N.msg="В сети";N.last=Date.now();
+ws.onmessage=function(ev){feed(new Uint8Array(ev.data))};
+ws.onerror=function(){N.err="соединение оборвано сетью";warn("ws","error на "+url);lobby()};
+ws.onclose=function(ev){if(N.dead||!N.room)return;
+N.tries++;N.broker++;N.state="recon";
+N.msg="Обрыв"+(ev&&ev.code?" код "+ev.code:"")+" · попытка "+N.tries;
+lobby();schedule();clearInterval(N.t1);clearInterval(N.t2);clearInterval(N.t3);
+setTimeout(function(){if(!N.dead&&N.room)open()},Math.min(12000,1000*N.tries))}}
+function ready(){N.state="on";N.msg="В сети";N.last=Date.now();N.err="";N.tries=0;N.stale=false;
 N.ws.send(mpk(0x82,[0,1].concat(mstr(topic("#")),[0])));
 clearInterval(N.t1);clearInterval(N.t2);clearInterval(N.t3);
-N.t1=setInterval(function(){if(N.ws&&N.state==="on"){try{N.ws.send(new Uint8Array([192,0]))}catch(e){}}},25000);
+N.t1=setInterval(function(){if(N.ws&&N.state==="on"){try{N.ws.send(new Uint8Array([192,0]))}catch(err){warn("ping",err)}}},25000);
 N.t2=setInterval(function(){if(N.host){prune();broadcast()}else pub("a",{t:"hb",from:N.me,p:prof()});push()},5000);
-N.t3=setInterval(function(){if(N.host||!N.last)return;
-if(Date.now()-N.last>26000){var o=DB.players.filter(function(p){return p.id!==N.me&&Date.now()-(p.seen||0)<45000});
-if(!o.length){N.host=true;DB.net.host=true;F.TS("👑","Хост пропал — ты теперь хост");broadcast()}}},9000);
+N.t3=setInterval(function(){if(N.host||!N.last)return;var silent=Date.now()-N.last,was=N.stale;N.stale=silent>30000;
+if(N.stale!==was){lobby();if(N.stale)F.TS("📡","Хост молчит "+Math.round(silent/1000)+" с")}},9000);
 if(N.host)broadcast();else pub("a",{t:"join",from:N.me,p:prof()});
 push(true);lobby();F.TOP();if(!typing())F.DRAW();schedule();F.S.p("ok");F.TS("🌐","Игра "+N.room+" — на связи")}
 function feed(ch){var m=new Uint8Array(N.buf.length+ch.length);m.set(N.buf);m.set(ch,N.buf.length);N.buf=m;
@@ -272,9 +264,12 @@ for(;;){if(N.buf.length<2)return;var i=1,mu=1,len=0,b;
 for(;;){if(i>=N.buf.length)return;b=N.buf[i++];len+=(b&127)*mu;mu*=128;if(!(b&128))break}
 if(N.buf.length<i+len)return;
 var t=N.buf[0]>>4,body=N.buf.subarray(i,i+len);N.buf=N.buf.slice(i+len);
-if(t===2)ready();
+if(t===2){var rc=body.length>1?body[1]:0;
+if(rc!==0){N.err="брокер отказал, код "+rc;N.state="off";lobby();schedule();warn("connack",rc);
+try{N.ws.close()}catch(err){warn("close",err)}return}
+ready()}
 else if(t===3){var tl=(body[0]<<8)|body[1],tp=TD.decode(body.subarray(2,2+tl)),tx=TD.decode(body.subarray(2+tl));if(tx)handle(tp,tx)}}}
-function handle(tp,tx){var p=tp.split("/"),k=p[3],o;try{o=JSON.parse(tx)}catch(e){return}
+function handle(tp,tx){var p=tp.split("/"),k=p[3],o;try{o=JSON.parse(tx)}catch(err){warn("json",err);return}
 if(k==="s"){if(N.host&&o.host!==N.me&&o.ts>(DB.nts||0)){N.host=false;DB.net.host=false}if(!N.host)apply(o)}
 else if(k==="m")addMission(o);
 else if(k==="p")gotSub(o);
@@ -334,16 +329,15 @@ if(!N.host)pub("a",{t:"sub",from:N.me,s:{id:s.id,mid:s.mid,from:s.from,at:s.at}}
 if(ch){F.S.p("ok");F.BU(innerWidth*.5,innerHeight*.5,60)}schedule()}
 function leave(){if(N.state==="on"){pub("a",{t:"leave",from:N.me});if(N.host)pub("s","",true)}
 stop();N.room="";N.host=false;N.state="off";DB.net=null;DEL={};solo();F.SAVE();lobby();F.TOP();F.DRAW();schedule()}
-/* ---------- хранилище кадров ---------- */
-function idx(){try{return JSON.parse(localStorage.getItem("fs_img_idx")||"[]")}catch(e){return[]}}
-function getImg(id){try{return localStorage.getItem("fs_img_"+id)||""}catch(e){return""}}
+function idx(){try{return JSON.parse(localStorage.getItem("fs_img_idx")||"[]")}catch(err){warn("img-idx",err);return[]}}
+function getImg(id){try{return localStorage.getItem("fs_img_"+id)||""}catch(err){warn("img-get",err);return""}}
 function putImg(id,data){var l=idx();
 try{localStorage.setItem("fs_img_"+id,data);l.push(id);
 while(l.length>14){var old=l.shift();localStorage.removeItem("fs_img_"+old)}
-localStorage.setItem("fs_img_idx",JSON.stringify(l))}catch(e){
-while(l.length>2){var o=l.shift();try{localStorage.removeItem("fs_img_"+o)}catch(x){}}
+localStorage.setItem("fs_img_idx",JSON.stringify(l))}catch(err){warn("img-put",err);
+while(l.length>2){var o=l.shift();try{localStorage.removeItem("fs_img_"+o)}catch(e2){warn("img-trim",e2)}}
 try{localStorage.setItem("fs_img_"+id,data);l.push(id);localStorage.setItem("fs_img_idx",JSON.stringify(l))}
-catch(x){F.TS("💾","Мало памяти — фото не сохранено")}}}
+catch(e3){warn("img-retry",e3);F.TS("💾","Мало памяти — фото не сохранено")}}}
 function indexSub(s){if(!s||!s.id)return false;if(DB.subs.some(function(x){return x.id===s.id}))return false;
 DB.subs.push({id:s.id,mid:s.mid,from:s.from,at:s.at,st:"wait",by:"",vt:0});F.SAVE();
 var m=DB.missions.filter(function(x){return x.id===s.mid})[0];
@@ -367,83 +361,62 @@ else{F.S.p("no");F.TS("↩️","Ведущий: не то место или ра
 if(SEEK&&SEEK.m.id===m.id){SEEK.phase="no";renderSeek()}}
 F.SAVE();F.TOP();if(!typing())F.DRAW();
 if(N.host)broadcast();else pub("a",{t:"hb",from:N.me,p:prof()})}
-
-/* ---------- гео ---------- */
 function dist(a,b,c,d){var r=function(v){return v*Math.PI/180},x=r(c-a),y=r(d-b);
 var h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(r(a))*Math.cos(r(c))*Math.sin(y/2)*Math.sin(y/2);
 return 12742000*Math.asin(Math.sqrt(h))}
 function bear(a,b,c,d){var r=function(v){return v*Math.PI/180},y=Math.sin(r(d-b))*Math.cos(r(c));
 var x=Math.cos(r(a))*Math.sin(r(c))-Math.sin(r(a))*Math.cos(r(c))*Math.cos(r(d-b));
 return(Math.atan2(y,x)*180/Math.PI+360)%360}
-function grab(cb){if(!navigator.geolocation){F.TS("📍","GPS недоступен");return}
+function grab(cb,eb){if(!navigator.geolocation){F.TS("📍","GPS недоступен");if(eb)eb(new Error("нет геолокации"));return}
 navigator.geolocation.getCurrentPosition(function(p){
 lastPos={lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6),acc:Math.round(p.coords.accuracy)};
-if(cb)cb(lastPos)},function(){F.TS("📍","GPS не ответил")},{enableHighAccuracy:true,timeout:9000})}
-
-/* ---------- искатель ---------- */
-var SEEK=null;
+if(cb)cb(lastPos)},function(err){warn("gps",err);F.TS("📍","GPS не ответил");
+if(eb)eb(err||new Error("gps"))},{enableHighAccuracy:true,timeout:9000})}
+  var SEEK=null;
 function srcOf(m){if(m.img)return m.img;var el=document.querySelector('[data-th="'+m.id+'"] img');return el?el.src:""}
-function openSeek(m){
-if(SEEK)closeSeek();
+function openSeek(m){if(SEEK)closeSeek();
 var s=DB.subs.filter(function(x){return x.mid===m.id&&x.from===N.me}).sort(function(a,b){return b.at-a.at})[0];
-SEEK={m:m,sub:s||null,phase:s?(s.st==="ok"?"ok":s.st==="no"?"no":"wait"):"look",
-radar:false,watch:0,raf:0,pos:null,d:null,brg:0,range:100,shot:"",near:false};
+SEEK={m:m,sub:s||null,phase:s?(s.st==="ok"?"ok":s.st==="no"?"no":"wait"):"look",radar:false,watch:0,raf:0,pos:null,d:null,brg:0,range:100,shot:"",near:false};
 Q("#fsSeek").classList.add("on");renderSeek();F.S.p("tap")}
 function closeSeek(){if(!SEEK)return;stopRadar();SEEK=null;
 Q("#fsSeek").classList.remove("on");Q("#fsSeek").innerHTML="";F.TOP();if(!typing())F.DRAW();schedule()}
 function stopRadar(){if(!SEEK)return;
-if(SEEK.watch){try{navigator.geolocation.clearWatch(SEEK.watch)}catch(e){}SEEK.watch=0}
+if(SEEK.watch){try{navigator.geolocation.clearWatch(SEEK.watch)}catch(err){warn("watch",err)}SEEK.watch=0}
 if(SEEK.raf){cancelAnimationFrame(SEEK.raf);SEEK.raf=0}}
-function renderSeek(){
-if(!SEEK)return;var m=SEEK.m,src=srcOf(m),ph=SEEK.phase,r=F.BX2(m);
+function renderSeek(){if(!SEEK)return;var m=SEEK.m,src=srcOf(m),ph=SEEK.phase,r=F.BX2(m);
 var head='<div class="fsHead"><button class="bk" data-fs="close">←</button><div class="fsT">МЕСТО '+F.CN(m)+
 '<small>загадал '+F.E(m.author.name)+' · награда '+r+' XP</small></div><button class="ib" data-fs="help" style="margin-left:auto">❓</button></div>';
-var left='<div class="fsPhoto">'+(src?'<img src="'+src+'">':'<div style="padding:40px;text-align:center">🖼</div>')+
-'<div class="cap">Сними с этого же ракурса</div></div>';
+var left='<div class="fsPhoto">'+(src?'<img src="'+src+'">':'<div style="padding:40px;text-align:center">🖼</div>')+'<div class="cap">Сними с этого же ракурса</div></div>';
 var right="";
-if(ph==="look")right='<div class="fsStat"><b>Как играть.</b> Узнай место по фото. Дойди до него, встань там же и сними так, чтобы кадр совпал. Отправь фото ведущему — он подтвердит.</div>'+
-'<div class="row" style="margin-top:10px"><button class="btn bg big w" data-fs="shot">📸 Я на месте — снять фото</button></div>'+
-'<div class="row" style="margin-top:8px"><button class="btn bs w" data-fs="radar">'+(m.gps?"🛰 Не узнаю место — включить радар":"🛰 Радар недоступен: нет точки")+'</button></div>'+
-(m.gps?'<p class="note">Радар покажет мигающую точку снимка и расстояние до неё в реальном времени.</p>':"");
-else if(ph==="shot")right='<div class="fsStat wait"><b>Проверь кадр.</b> Слева загаданное место, справа твой снимок. Совпадают ракурс и детали?</div>'+
-'<div class="row" style="margin-top:10px"><button class="btn big w" data-fs="send">📤 Отправить ведущему</button></div>'+
-'<div class="row" style="margin-top:8px"><button class="btn bw sm g2" data-fs="shot">↺ Переснять</button><button class="btn bw sm g2" data-fs="look">← Назад</button></div>';
-else if(ph==="wait")right='<div class="fsStat wait"><b>⏳ У ведущего на проверке.</b> Отправлено '+
-new Date(SEEK.sub.at).toLocaleTimeString("ru",{hour:"2-digit",minute:"2-digit"})+'. Как только он посмотрит — придёт ответ.</div>'+
-'<div class="row" style="margin-top:10px"><button class="btn bw w" data-fs="close">Искать другие места</button></div>';
-else if(ph==="ok")right='<div class="fsStat ok"><b>🏆 Подтверждено!</b> «'+F.E(m.ans)+'» засчитано, +'+r+' XP.</div>'+
-'<div class="row" style="margin-top:10px"><button class="btn bg big w" data-fs="close">К другим местам →</button></div>';
-else right='<div class="fsStat no"><b>↩️ Ведущий не принял кадр.</b> Скорее всего другой ракурс или не то место. Подойди ближе и сними ещё раз.</div>'+
-'<div class="row" style="margin-top:10px"><button class="btn big w" data-fs="shot">📸 Снять заново</button></div>'+
-'<div class="row" style="margin-top:8px"><button class="btn bs sm g2" data-fs="radar">🛰 Радар</button><button class="btn bw sm g2" data-fs="close">Выйти</button></div>';
+if(ph==="look")right='<div class="fsStat"><b>Как играть.</b> Узнай место по фото. Дойди до него, встань там же и сними так, чтобы кадр совпал. Отправь фото ведущему — он подтвердит.</div><div class="row" style="margin-top:10px"><button class="btn bg big w" data-fs="shot">📸 Я на месте — снять фото</button></div><div class="row" style="margin-top:8px"><button class="btn bs w" data-fs="radar">'+(m.gps?"🛰 Не узнаю место — включить радар":"🛰 Радар недоступен: нет точки")+'</button></div>';
+else if(ph==="shot")right='<div class="fsStat wait"><b>Проверь кадр.</b> Слева загаданное место, справа твой снимок.</div><div class="row" style="margin-top:10px"><button class="btn big w" data-fs="send">📤 Отправить ведущему</button></div><div class="row" style="margin-top:8px"><button class="btn bw sm g2" data-fs="shot">↺ Переснять</button><button class="btn bw sm g2" data-fs="look">← Назад</button></div>';
+else if(ph==="wait")right='<div class="fsStat wait"><b>⏳ У ведущего на проверке.</b> Отправлено '+new Date(SEEK.sub.at).toLocaleTimeString("ru",{hour:"2-digit",minute:"2-digit"})+'.</div><div class="row" style="margin-top:10px"><button class="btn bw w" data-fs="close">Искать другие места</button></div>';
+else if(ph==="ok")right='<div class="fsStat ok"><b>🏆 Подтверждено!</b> «'+F.E(m.ans)+'» засчитано, +'+r+' XP.</div><div class="row" style="margin-top:10px"><button class="btn bg big w" data-fs="close">К другим местам →</button></div>';
+else right='<div class="fsStat no"><b>↩️ Ведущий не принял кадр.</b> Подойди ближе и сними ещё раз.</div><div class="row" style="margin-top:10px"><button class="btn big w" data-fs="shot">📸 Снять заново</button></div><div class="row" style="margin-top:8px"><button class="btn bs sm g2" data-fs="radar">🛰 Радар</button><button class="btn bw sm g2" data-fs="close">Выйти</button></div>';
 var pair=(ph==="shot"&&SEEK.shot)?'<div class="fsPair" style="margin-top:11px"><div><div class="fsPhoto"><img src="'+src+'"></div><div class="fsLab">загадано</div></div><div><div class="fsPhoto"><img src="'+SEEK.shot+'"></div><div class="fsLab">твой кадр</div></div></div>':"";
 var sent=(ph!=="look"&&ph!=="shot"&&SEEK.sub&&getImg(SEEK.sub.id))?'<div class="fsPair" style="margin-top:11px"><div><div class="fsPhoto"><img src="'+src+'"></div><div class="fsLab">загадано</div></div><div><div class="fsPhoto"><img src="'+getImg(SEEK.sub.id)+'"></div><div class="fsLab">отправлено</div></div></div>':"";
-var rad=SEEK.radar?'<div class="radar" style="margin-top:11px"><canvas id="fsRadar" width="320" height="320"></canvas>'+
-(SEEK.pos?"":'<div class="off"><div><b>🛰 Ловлю спутники…</b><p>Выйди на улицу и разреши геолокацию. Точка появится, как только телефон поймёт, где ты.</p><button class="btn bs sm" data-fs="radar">↻ Повторить</button></div></div>')+
-'</div><div class="fsDist"><b id="fsD">—</b><span>метров до точки</span></div><div class="fsHeat" id="fsH">ищем сигнал…</div>':"";
+var rad=SEEK.radar?'<div class="radar" style="margin-top:11px"><canvas id="fsRadar" width="320" height="320"></canvas>'+(SEEK.pos?"":'<div class="off"><div><b>🛰 Ловлю спутники…</b><p>Выйди на улицу и разреши геолокацию.</p><button class="btn bs sm" data-fs="radar">↻ Повторить</button></div></div>')+'</div><div class="fsDist"><b id="fsD">—</b><span>метров до точки</span></div><div class="fsHeat" id="fsH">ищем сигнал…</div>':"";
 Q("#fsSeek").innerHTML='<div class="fsIn"><div class="fsWrap">'+head+'<div class="fsCols"><div>'+left+pair+sent+'</div><div>'+right+rad+'</div></div></div></div>';
 if(SEEK.radar)startLoop()}
 function startLoop(){if(!SEEK||SEEK.raf)return;var t0=performance.now();
 function step(t){if(!SEEK||!SEEK.radar){if(SEEK)SEEK.raf=0;return}drawRadar(t-t0);SEEK.raf=requestAnimationFrame(step)}
 SEEK.raf=requestAnimationFrame(step)}
-function enableRadar(){
-if(!SEEK)return;var m=SEEK.m;
+function enableRadar(){if(!SEEK)return;var m=SEEK.m;
 if(!m.gps){F.TS("📍","Ведущий не отметил точку");return}
 SEEK.radar=true;renderSeek();
-if(!navigator.geolocation){F.TS("📍","GPS недоступен на этом устройстве");return}
+if(!navigator.geolocation){F.TS("📍","GPS недоступен");return}
 if(SEEK.watch)navigator.geolocation.clearWatch(SEEK.watch);
 SEEK.watch=navigator.geolocation.watchPosition(function(p){
 if(!SEEK)return;SEEK.pos={lat:p.coords.latitude,lng:p.coords.longitude,acc:Math.round(p.coords.accuracy)};
 SEEK.d=dist(SEEK.pos.lat,SEEK.pos.lng,m.gps.lat,m.gps.lng);
 SEEK.brg=bear(SEEK.pos.lat,SEEK.pos.lng,m.gps.lat,m.gps.lng);
 var near=Math.max(m.gps.r||25,15);
-if(SEEK.d<=near&&!SEEK.near){SEEK.near=true;F.S.p("ok");F.BU(innerWidth*.7,innerHeight*.5,70);F.TS("🔥","Ты на месте! Снимай с того же ракурса")}
-if(SEEK.d>near*1.6)SEEK.near=false},function(e){if(!SEEK)return;
+if(SEEK.d<=near&&!SEEK.near){SEEK.near=true;F.S.p("ok");F.BU(innerWidth*.7,innerHeight*.5,70);F.TS("🔥","Ты на месте!")}
+if(SEEK.d>near*1.6)SEEK.near=false},function(err){if(!SEEK)return;warn("watch",err);
 var o=Q("#fsSeek .radar .off");
-if(o)o.innerHTML='<div><b>🛰 Нет сигнала</b><p>'+(e&&e.code===1?"Доступ к геолокации запрещён":"Спутники не отвечают")+'. Проверь разрешения и выйди на открытое место.</p><button class="btn bs sm" data-fs="radar">↻ Повторить</button></div>'},
+if(o)o.innerHTML='<div><b>🛰 Нет сигнала</b><p>'+(err&&err.code===1?"Доступ запрещён":"Спутники не отвечают")+'</p><button class="btn bs sm" data-fs="radar">↻ Повторить</button></div>'},
 {enableHighAccuracy:true,maximumAge:1500,timeout:20000})}
-function drawRadar(t){
-var c=Q("#fsRadar");if(!c||!SEEK)return;var x=c.getContext("2d"),cx=160,cy=160,R=148;
+function drawRadar(t){var c=Q("#fsRadar");if(!c||!SEEK)return;var x=c.getContext("2d"),cx=160,cy=160,R=148;
 x.clearRect(0,0,320,320);
 var g=x.createRadialGradient(cx,cy,8,cx,cy,R);g.addColorStop(0,"#1B5C4A");g.addColorStop(1,"#08201B");
 x.fillStyle=g;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
@@ -455,7 +428,6 @@ x.save();x.translate(cx,cy);x.rotate(t/1400);
 var sg=x.createLinearGradient(0,0,R,0);sg.addColorStop(0,"rgba(139,232,60,.3)");sg.addColorStop(1,"rgba(139,232,60,0)");
 x.fillStyle=sg;x.beginPath();x.moveTo(0,0);x.arc(0,0,R,-.55,0);x.closePath();x.fill();x.restore();
 x.fillStyle="rgba(223,247,201,.75)";x.font="900 11px system-ui";x.textAlign="center";x.fillText("С",cx,cy-R+14);
-x.font="800 9px system-ui";x.fillStyle="rgba(223,247,201,.5)";x.fillText(Math.round(SEEK.range)+" м",cx+R-24,cy-6);
 if(SEEK.pos&&d!=null){
 var ra=SEEK.brg*Math.PI/180,px=cx+Math.sin(ra)*(d/SEEK.range)*R,py=cy-Math.cos(ra)*(d/SEEK.range)*R;
 var dd=Math.hypot(px-cx,py-cy);if(dd>R-12){px=cx+(px-cx)/dd*(R-12);py=cy+(py-cy)/dd*(R-12)}
@@ -474,9 +446,9 @@ if(de)de.textContent=SEEK.d!=null?(SEEK.d<1000?Math.round(SEEK.d):(SEEK.d/1000).
 if(he){var nr=Math.max((SEEK.m.gps&&SEEK.m.gps.r)||25,15),tx="ищем сигнал…",hot=false;
 if(SEEK.d!=null){if(SEEK.d<=nr){tx="🔥 ТЫ НА МЕСТЕ — снимай!";hot=true}
 else if(SEEK.d<=nr*2.5)tx="🔥 очень горячо";
-else if(SEEK.d<=nr*6)tx="🌡 тепло · точность ±"+SEEK.pos.acc+" м";
-else if(SEEK.d<=nr*15)tx="🧊 прохладно · точность ±"+SEEK.pos.acc+" м";
-else tx="❄️ далеко · точность ±"+SEEK.pos.acc+" м"}
+else if(SEEK.d<=nr*6)tx="🌡 тепло ±"+SEEK.pos.acc+" м";
+else if(SEEK.d<=nr*15)tx="🧊 прохладно ±"+SEEK.pos.acc+" м";
+else tx="❄️ далеко ±"+SEEK.pos.acc+" м"}
 he.textContent=tx;he.className="fsHeat"+(hot?" hot":"")}}
 function takeShot(){var i=document.createElement("input");i.type="file";i.accept="image/*";i.capture="environment";
 i.onchange=function(){var f=i.files[0];if(!f)return;var rd=new FileReader();
@@ -484,25 +456,23 @@ rd.onload=function(){var im=new Image();im.onload=function(){
 var c=document.createElement("canvas"),s=Math.min(1,620/Math.max(im.width,im.height));
 c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
 c.getContext("2d").drawImage(im,0,0,c.width,c.height);
-SEEK.shot=c.toDataURL("image/jpeg",.6);SEEK.phase="shot";F.S.p("shot");renderSeek()};im.src=String(rd.result)};
-rd.readAsDataURL(f)};i.click()}
-function sendShot(){
-if(!SEEK||!SEEK.shot)return;var m=SEEK.m,me=N.me;
+SEEK.shot=c.toDataURL("image/jpeg",.6);SEEK.phase="shot";F.S.p("shot");renderSeek()};
+im.onerror=function(){warn("shot","кадр не читается");F.TS("⚠️","Кадр не открылся")};im.src=String(rd.result)};
+rd.onerror=function(){warn("filereader","сбой чтения");F.TS("⚠️","Файл не прочитан")};rd.readAsDataURL(f)};i.click()}
+function sendShot(){if(!SEEK||!SEEK.shot)return;var m=SEEK.m,me=N.me;
 var s={id:F.U()+F.U(),mid:m.id,from:me,at:Date.now(),st:"wait",by:"",vt:0};
 putImg(s.id,SEEK.shot);DB.subs.push(s);SEEK.sub=s;F.SAVE();
 if(!m.authorId){s.st="ok";s.by=me;s.vt=Date.now();s.aw=false;verdict(s);SEEK.phase="ok";renderSeek();schedule();return}
 if(N.state==="on"){
 if(pub("p/"+s.id,{id:s.id,mid:s.mid,from:s.from,at:s.at,img:SEEK.shot},true)){sentSub[s.id]=1;
 if(N.host)broadcast();else pub("a",{t:"sub",from:me,s:{id:s.id,mid:s.mid,from:s.from,at:s.at}})}
-SEEK.phase="wait";F.S.p("ok");F.TS("📤","Фото у ведущего на проверке")}
-else{SEEK.phase="wait";F.TS("📴","Нет сети — фото отправится, когда связь вернётся")}
+SEEK.phase="wait";F.S.p("ok");F.TS("📤","Фото у ведущего")}
+else{SEEK.phase="wait";F.TS("📴","Нет сети — отправится позже")}
 renderSeek();schedule()}
 function seekSync(){if(!SEEK)return;
 var s=DB.subs.filter(function(x){return x.mid===SEEK.m.id&&x.from===N.me}).sort(function(a,b){return b.at-a.at})[0];
 if(!s)return;SEEK.sub=s;var ph=s.st==="ok"?"ok":s.st==="no"?"no":"wait";
 if(SEEK.phase!==ph&&SEEK.phase!=="shot"){SEEK.phase=ph;renderSeek()}}
-
-/* ---------- проверка у ведущего ---------- */
 var LEAD=false;
 function mySubs(){var ids={};DB.missions.forEach(function(m){if(m.authorId===N.me)ids[m.id]=1});
 return DB.subs.filter(function(s){return ids[s.mid]}).sort(function(a,b){return (a.st==="wait"?0:1)-(b.st==="wait"?0:1)||b.at-a.at})}
@@ -510,39 +480,28 @@ function waitN(){return mySubs().filter(function(s){return s.st==="wait"}).lengt
 function openLead(){LEAD=true;Q("#fsLead").classList.add("on");renderLead();F.S.p("tap")}
 function closeLead(){LEAD=false;Q("#fsLead").classList.remove("on");Q("#fsLead").innerHTML="";F.TOP();if(!typing())F.DRAW();schedule()}
 function leadSync(){if(LEAD)renderLead();schedule()}
-function renderLead(){
-if(!LEAD)return;var list=mySubs(),n=waitN();
+function renderLead(){if(!LEAD)return;var list=mySubs(),n=waitN();
 var body=list.length?list.map(function(s){
 var m=DB.missions.filter(function(x){return x.id===s.mid})[0],p=F.BY(s.from),img=getImg(s.id),src=m?srcOf(m):"";
 var badge=s.st==="wait"?'<span class="fsBadge">ждёт решения</span>':s.st==="ok"?'<span class="fsBadge ok">принято</span>':'<span class="fsBadge no">отклонено</span>';
 var acts=s.st==="wait"?'<div class="row" style="margin-top:10px"><button class="btn bg g2" data-fs="ok" data-id="'+s.id+'">✅ Это то место</button><button class="btn bw g2" data-fs="no" data-id="'+s.id+'">↩️ Не то</button></div>':'<div class="row" style="margin-top:10px"><button class="btn bw sm" data-fs="undo" data-id="'+s.id+'">↺ Пересмотреть</button></div>';
-return '<div class="fsSub '+s.st+'"><div class="fsWho"><span class="av">'+(p?AV2(p.look,36):"🕵️")+'</span><div><div class="nm">'+F.E(p?p.name:"Игрок")+'</div><div class="s">место '+F.CN(m||{id:s.mid})+' · '+new Date(s.at).toLocaleTimeString("ru",{hour:"2-digit",minute:"2-digit"})+'</div></div>'+badge+'</div>'+
-'<div class="fsPair"><div><div class="fsPhoto">'+(src?'<img src="'+src+'">':"")+'</div><div class="fsLab">загадано</div></div>'+
-'<div><div class="fsPhoto">'+(img?'<img src="'+img+'">':'<div style="padding:30px;text-align:center;font-size:11px;color:#8A7256">фото грузится…</div>')+'</div><div class="fsLab">кадр игрока</div></div></div>'+acts+'</div>'}).join("")
-:'<div class="fsEmpty"><div>📭</div><b>Пока никто не прислал фото</b><p class="note">Загадай место в «Создать» — и сюда начнут приходить кадры на проверку.</p></div>';
-Q("#fsLead").innerHTML='<div class="fsIn"><div class="fsWrap"><div class="fsHead"><button class="bk" data-fs="lclose">←</button>'+
-'<div class="fsT">ПРОВЕРКА ФОТО<small>'+(n?"ждут решения: "+n:"всё разобрано")+' · ты ведущий</small></div>'+
-'<button class="ib" data-fs="help" style="margin-left:auto">❓</button></div>'+
-'<div class="fsStat" style="margin-bottom:12px"><b>Сравни два кадра.</b> Слева твоё загаданное место, справа снимок игрока. Совпадают место и ракурс — жми «Это то место», игрок сразу получит XP.</div>'+body+'</div></div>';
+return '<div class="fsSub '+s.st+'"><div class="fsWho"><span class="av">'+(p?AV2(p.look,36):"🕵️")+'</span><div><div class="nm">'+F.E(p?p.name:"Игрок")+'</div><div class="s">место '+F.CN(m||{id:s.mid})+' · '+new Date(s.at).toLocaleTimeString("ru",{hour:"2-digit",minute:"2-digit"})+'</div></div>'+badge+'</div><div class="fsPair"><div><div class="fsPhoto">'+(src?'<img src="'+src+'">':"")+'</div><div class="fsLab">загадано</div></div><div><div class="fsPhoto">'+(img?'<img src="'+img+'">':'<div style="padding:30px;text-align:center;font-size:11px">фото грузится…</div>')+'</div><div class="fsLab">кадр игрока</div></div></div>'+acts+'</div>'}).join("")
+:'<div class="fsEmpty"><div>📭</div><b>Пока никто не прислал фото</b><p class="note">Загадай место — и сюда придут кадры.</p></div>';
+Q("#fsLead").innerHTML='<div class="fsIn"><div class="fsWrap"><div class="fsHead"><button class="bk" data-fs="lclose">←</button><div class="fsT">ПРОВЕРКА ФОТО<small>'+(n?"ждут решения: "+n:"всё разобрано")+'</small></div><button class="ib" data-fs="help" style="margin-left:auto">❓</button></div><div class="fsStat" style="margin-bottom:12px"><b>Сравни два кадра.</b> Совпадают место и ракурс — жми «Это то место».</div>'+body+'</div></div>';
 schedule()}
-function judge(id,ok){
-var s=DB.subs.filter(function(x){return x.id===id})[0];if(!s)return;
+function judge(id,ok){var s=DB.subs.filter(function(x){return x.id===id})[0];if(!s)return;
 s.st=ok?"ok":"no";s.by=N.me;s.vt=Date.now();F.SAVE();
 if(N.state==="on"){if(N.host)broadcast();else pub("a",{t:"ver",from:N.me,id:id,ok:ok})}
 if(s.from===N.me){s.aw=false;verdict(s)}
 F.S.p(ok?"win":"no");if(ok)F.BU(innerWidth/2,innerHeight*.4,90);
-F.TS(ok?"✅":"↩️",ok?"Кадр принят — игрок получил XP":"Отправлено на пересъёмку");
-renderLead();schedule();if(!typing())F.DRAW()}
-
-/* ---------- обновления по воздуху ---------- */
+F.TS(ok?"✅":"↩️",ok?"Кадр принят":"На пересъёмку");renderLead();schedule();if(!typing())F.DRAW()}
 var OCK="fs_ota_cache",OGK="fs_ota_cfg",DEF_OWN="restart30688-ctrl";
-var OTA={cfg:{own:DEF_OWN,repo:"Fotosled",br:"main",auto:true},cache:null,remote:null,ready:null,
-busy:false,st:"idle",msg:"Ещё не проверялось",pct:0,note:"",sig:""};
-try{var oc=JSON.parse(localStorage.getItem(OGK));if(oc)Object.assign(OTA.cfg,oc)}catch(e){}
-try{var k2=JSON.parse(localStorage.getItem(OCK));
+var OTA={cfg:{own:DEF_OWN,repo:"Fotosled",br:"main",auto:true},cache:null,remote:null,ready:null,busy:false,st:"idle",msg:"Ещё не проверялось",pct:0,note:"",sig:""};
+try{var oc=JSON.parse(localStorage.getItem(OGK)||"null");if(oc)Object.assign(OTA.cfg,oc)}catch(err){warn("ota-cfg",err)}
+try{var k2=JSON.parse(localStorage.getItem(OCK)||"null");
 if(k2&&k2.game&&k2.net&&k2.net.indexOf("netLobby")>=0&&k2.net.indexOf("AV2")>=0)OTA.cache=k2;
-else if(k2)localStorage.removeItem(OCK)}catch(e){}
-function otaCfgSave(){try{localStorage.setItem(OGK,JSON.stringify(OTA.cfg))}catch(e){}}
+else if(k2)localStorage.removeItem(OCK)}catch(err){warn("ota-cache",err)}
+function otaCfgSave(){try{localStorage.setItem(OGK,JSON.stringify(OTA.cfg))}catch(err){warn("ota-save",err)}}
 function otaBase(){return"https://raw.githubusercontent.com/"+String(OTA.cfg.own).trim()+"/"+String(OTA.cfg.repo).trim()+"/"+String(OTA.cfg.br).trim()+"/"}
 function otaLog(ic,m){var b=Q("#otaLog");if(!b)return;var d=document.createElement("div");
 d.innerHTML=ic+" <b>"+new Date().toLocaleTimeString("ru",{hour:"2-digit",minute:"2-digit"})+"</b> "+m;
@@ -559,8 +518,9 @@ function step(){return rd.read().then(function(s){
 if(s.done){var b=new Uint8Array(got),o=0;ch.forEach(function(x){b.set(x,o);o+=x.length});onp(got,total||got);return{buf:b,text:TD.decode(b)}}
 ch.push(s.value);got+=s.value.length;onp(got,total);return step()})}
 return step()})}
-function otaSha(b){try{return crypto.subtle.digest("SHA-256",b).then(function(h){
-return[].map.call(new Uint8Array(h),function(x){return("0"+x.toString(16)).slice(-2)}).join("")},function(){return""})}catch(e){return Promise.resolve("")}}
+function otaSha(b){if(!window.crypto||!crypto.subtle)return Promise.resolve("");
+return crypto.subtle.digest("SHA-256",b).then(function(h){
+return[].map.call(new Uint8Array(h),function(x){return("0"+x.toString(16)).slice(-2)}).join("")},function(err){warn("sha",err);return""})}
 function otaFile(name,meta,onp,tries){
 return otaPull(otaBase()+"www/"+name+"?t="+Date.now(),meta.bytes||0,onp).then(function(res){
 if(name==="game.html"&&(res.text.indexOf("FSOK")<0||!/<\/html>\s*$/.test(res.text)))throw new Error("файл игры повреждён");
@@ -569,107 +529,80 @@ return otaSha(res.buf).then(function(h){
 if(!(meta.sha256&&h===meta.sha256)&&meta.bytes&&res.buf.length!==meta.bytes)
 throw new Error("размер не совпал: "+res.buf.length+" из "+meta.bytes);
 return res})})
-.catch(function(e){if(tries>1){otaLog("↻",name+": повтор ("+(4-tries)+"/3)");
+.catch(function(e){if(tries>1){otaLog("↻",name+": повтор");
 return new Promise(function(r){setTimeout(r,900)}).then(function(){return otaFile(name,meta,onp,tries-1)})}throw e})}
-function otaRender(){
-if(!Q("#otaCard"))return;
+function otaRender(){if(!Q("#otaCard"))return;
 var sg=[OTA.st,OTA.msg,Math.round(OTA.pct*100),OTA.cache?OTA.cache.v:0,OTA.remote?OTA.remote.v:0,!!OTA.ready,OTA.note].join("|");
 if(OTA.sig===sg)return;OTA.sig=sg;
 var c=Q("#otaCur"),r=Q("#otaRem"),s=Q("#otaSrc"),d=Q("#otaDot"),m=Q("#otaMsg"),b=Q("#otaBar"),n=Q("#otaNote"),a=Q("#otaApply");
 if(c){c.textContent="стоит "+(OTA.cache?"v"+OTA.cache.v:"встроенная");c.className=OTA.cache?"cur":"off"}
 if(r){r.textContent=OTA.remote?("в сети v"+OTA.remote.v):(OTA.st==="bad"?"нет связи":"не проверено");
 r.className=(OTA.remote&&(!OTA.cache||OTA.remote.v>OTA.cache.v))?"new":(OTA.remote?"":"off")}
-if(s)s.textContent=OTA.ready?"готово к установке":(OTA.cache?"из кэша":"из APK");
+if(s)s.textContent=OTA.ready?"готово":(OTA.cache?"из кэша":"из APK");
 if(d)d.className=OTA.st==="idle"?"":OTA.st;
 if(m)m.textContent=OTA.msg;
 if(b)b.style.width=Math.round(OTA.pct*100)+"%";
-if(n)n.textContent=OTA.note||"Прогресс, отряд и XP при обновлении не сбрасываются.";
+if(n)n.textContent=OTA.note||"Прогресс, отряд и XP не сбрасываются.";
 if(a)a.disabled=!OTA.ready;
 var nav=document.querySelector('.nb[data-v="set"]');
 if(nav){var dd=nav.querySelector(".navdot");
 if(OTA.ready&&!dd){var sp=document.createElement("span");sp.className="navdot";nav.appendChild(sp)}
 if(!OTA.ready&&dd)dd.remove()}}
-function otaCheck(force,silent){
-if(OTA.busy)return Promise.resolve();
-OTA.busy=true;OTA.st="check";OTA.msg="Проверяю обновления…";OTA.pct=0;OTA.ready=null;OTA.sig="";otaRender();
+function otaCheck(force,silent){if(OTA.busy)return Promise.resolve();
+OTA.busy=true;OTA.st="check";OTA.msg="Проверяю…";OTA.pct=0;OTA.ready=null;OTA.sig="";otaRender();
 if(!silent)otaLog("🔎",otaBase()+"version.json");
 return otaGet(otaBase()+"version.json?t="+Date.now(),8000).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
 .then(function(m){OTA.remote=m;
-if(OTA.cache&&m.v<=OTA.cache.v&&!force){OTA.st="ok";OTA.msg="Установлена свежая версия v"+OTA.cache.v;
-OTA.pct=1;OTA.note=m.note||"";OTA.sig="";otaRender();if(!silent){F.S.p("ok");otaLog("✅","Обновлений нет")}return}
+if(OTA.cache&&m.v<=OTA.cache.v&&!force){OTA.st="ok";OTA.msg="Свежая версия v"+OTA.cache.v;OTA.pct=1;OTA.note=m.note||"";OTA.sig="";otaRender();if(!silent){F.S.p("ok");otaLog("✅","Обновлений нет")}return}
 OTA.st="dl";OTA.msg="Скачиваю v"+m.v+"…";OTA.sig="";otaRender();
-if(!silent)otaLog("⬇️","Обновление до v"+m.v+(m.note?" · "+m.note:""));
+if(!silent)otaLog("⬇️","До v"+m.v);
 var fg=(m.files&&m.files["game.html"])||{},fn=(m.files&&m.files["net.js"])||{},G=null,Nn=null;
-return otaFile("game.html",fg,function(a2,b2){OTA.pct=b2?a2/b2*.7:0;OTA.msg="Игра v"+m.v+" · "+otaKb(a2);OTA.sig="";otaRender()},3)
-.then(function(res){G=res;OTA.msg="Сеть v"+m.v+"…";OTA.sig="";otaRender();
-return otaFile("net.js",fn,function(a2,b2){OTA.pct=.7+(b2?a2/b2*.3:0);OTA.sig="";otaRender()},3)})
+return otaFile("game.html",fg,function(a2,b2){OTA.pct=b2?a2/b2*.7:0;OTA.msg="Игра · "+otaKb(a2);OTA.sig="";otaRender()},3)
+.then(function(res){G=res;return otaFile("net.js",fn,function(a2,b2){OTA.pct=.7+(b2?a2/b2*.3:0);OTA.sig="";otaRender()},3)})
 .then(function(res){Nn=res;var by=G.buf.length+Nn.buf.length;
 OTA.ready={v:m.v,game:G.text,net:Nn.text,bytes:by};OTA.note=m.note||"";OTA.st="ok";OTA.pct=1;
-OTA.msg="Готово к установке · v"+m.v+" · "+otaKb(by);OTA.sig="";otaRender();
-F.S.p("ok");F.BU(innerWidth*.5,innerHeight*.5,80);otaLog("✅","Скачано v"+m.v+" — нажми «Применить»");
+OTA.msg="Готово · v"+m.v+" · "+otaKb(by);OTA.sig="";otaRender();
+F.S.p("ok");F.BU(innerWidth*.5,innerHeight*.5,80);otaLog("✅","Скачано v"+m.v);
 F.TS("🔄","Обновление v"+m.v+" готово",{l:"ПРИМЕНИТЬ",fn:otaApply})})})
 .catch(function(e){var t=e.name==="AbortError"?"сеть не ответила":e.message;
 OTA.st="bad";OTA.msg="Не удалось: "+t;OTA.pct=0;OTA.sig="";
-OTA.note=/размер не совпал/.test(t)?"Манифест устарел. Запусти в GitHub: Actions → OTA manifest → Run workflow.":"Текущая версия осталась рабочей.";
+OTA.note=/размер не совпал/.test(t)?"Запусти Actions → OTA manifest → Run workflow.":"Текущая версия осталась рабочей.";
 otaRender();if(!silent){F.S.p("no");otaLog("⚠️",t)}})
 .then(function(){OTA.busy=false;OTA.sig="";otaRender()})}
-function otaApply(){
-if(!OTA.ready)return;
-if(!OTA.ready.net||OTA.ready.net.indexOf("AV2")<0){F.TS("⚠️","Обновление без сетевого модуля — отменено");otaLog("⛔","net.js не прошёл проверку");return}
+function otaApply(){if(!OTA.ready)return;
+if(!OTA.ready.net||OTA.ready.net.indexOf("AV2")<0){F.TS("⚠️","Обновление без сети — отменено");return}
 F.SAVE();
 try{localStorage.setItem(OCK,JSON.stringify({v:OTA.ready.v,game:OTA.ready.game,net:OTA.ready.net,bytes:OTA.ready.bytes,at:Date.now()}))}
-catch(e){F.TS("💾","Не хватило памяти для обновления");otaLog("⚠️","Кэш переполнен");return}
+catch(err){warn("ota-store",err);F.TS("💾","Мало памяти");return}
 otaLog("🚀","Запуск v"+OTA.ready.v);F.S.p("ok");
-try{if(typeof window.__fsNetStop==="function")window.__fsNetStop()}catch(e){}
+try{if(typeof window.__fsNetStop==="function")window.__fsNetStop()}catch(err){warn("stop",err)}
 var html=OTA.ready.game,net=OTA.ready.net;
 var re=/<script[^>]*src=["']net\.js["'][^>]*>\s*<\/script>/i;
-html=re.test(html)?html.replace(re,"<scr"+"ipt>"+net+"<\/scr"+"ipt>"):html.replace("</body>","<scr"+"ipt>"+net+"<\/scr"+"ipt></body>");
+html=re.test(html)?html.replace(re,function(){return "<scr"+"ipt>"+net+"<\/scr"+"ipt>"}):html.replace("</body>",function(){return "<scr"+"ipt>"+net+"<\/scr"+"ipt></body>"});
 setTimeout(function(){document.open();document.write(html);document.close()},260)}
-function otaReset(){try{localStorage.removeItem(OCK)}catch(e){}
-OTA.cache=null;OTA.ready=null;OTA.remote=null;OTA.st="idle";OTA.pct=0;OTA.msg="Кэш очищен — вернётся встроенная версия";OTA.sig="";
-otaRender();otaLog("🗑","Кэш обновления удалён");F.S.p("no");F.TS("↩️","Обновление сброшено");
-setTimeout(function(){location.reload()},700)}
-function otaMount(){
-var grid=document.querySelector("#v-set .setg");if(!grid||Q("#otaCard"))return;
+function otaReset(){try{localStorage.removeItem(OCK)}catch(err){warn("ota-reset",err)}
+OTA.cache=null;OTA.ready=null;OTA.remote=null;OTA.st="idle";OTA.pct=0;OTA.msg="Кэш очищен";OTA.sig="";
+otaRender();F.S.p("no");F.TS("↩️","Сброшено");setTimeout(function(){location.reload()},700)}
+function otaMount(){var grid=document.querySelector("#v-set .setg");if(!grid||Q("#otaCard"))return;
 var card=document.createElement("div");card.className="pan sc2";card.id="otaCard";
-card.innerHTML='<h3>🔄 ОБНОВЛЕНИЯ ИГРЫ</h3>'+
-'<div class="ov"><span id="otaCur" class="off">стоит —</span><span id="otaRem" class="off">не проверено</span><span id="otaSrc" class="off">из APK</span></div>'+
-'<div id="otaSt"><span id="otaDot"></span><span id="otaMsg">Ещё не проверялось</span></div>'+
-'<div id="otaTrack"><div id="otaBar"></div></div><div id="otaNote"></div>'+
-'<div class="orow"><button class="btn bs sm g2" data-ota="check">↻ Проверить</button><button class="btn sm g2" data-ota="force">⬇️ Скачать заново</button></div>'+
-'<div class="orow"><button class="btn bg sm g2" id="otaApply" data-ota="apply" disabled>🚀 Применить и перезапустить</button><button class="btn bw sm" data-ota="reset">↩︎ Сброс</button></div>'+
-'<div class="of"><label>Репозиторий · можно «владелец/имя»</label><input type="text" id="otaRepo" spellcheck="false" autocomplete="off"></div>'+
-'<div class="of"><label>Ветка (канал)</label><input type="text" id="otaBr" spellcheck="false" autocomplete="off"></div>'+
-'<label class="sw" style="margin-top:8px"><input type="checkbox" id="otaAuto"><span class="t"></span><span class="l">Проверять при запуске</span></label>'+
-'<div id="otaLog"></div>';
+card.innerHTML='<h3>🔄 ОБНОВЛЕНИЯ ИГРЫ</h3><div class="ov"><span id="otaCur" class="off">стоит —</span><span id="otaRem" class="off">не проверено</span><span id="otaSrc" class="off">из APK</span></div><div id="otaSt"><span id="otaDot"></span><span id="otaMsg">Ещё не проверялось</span></div><div id="otaTrack"><div id="otaBar"></div></div><div id="otaNote"></div><div class="orow"><button class="btn bs sm g2" data-ota="check">↻ Проверить</button><button class="btn sm g2" data-ota="force">⬇️ Скачать заново</button></div><div class="orow"><button class="btn bg sm g2" id="otaApply" data-ota="apply" disabled>🚀 Применить</button><button class="btn bw sm" data-ota="reset">↩︎ Сброс</button></div><div class="of"><label>Репозиторий · можно «владелец/имя»</label><input type="text" id="otaRepo" spellcheck="false" autocomplete="off"></div><div class="of"><label>Ветка</label><input type="text" id="otaBr" spellcheck="false" autocomplete="off"></div><label class="sw" style="margin-top:8px"><input type="checkbox" id="otaAuto"><span class="t"></span><span class="l">Проверять при запуске</span></label><div id="otaLog"></div>';
 grid.insertBefore(card,grid.firstChild);
-var rp=Q("#otaRepo");
-rp.value=OTA.cfg.own===DEF_OWN?OTA.cfg.repo:OTA.cfg.own+"/"+OTA.cfg.repo;
+var rp=Q("#otaRepo");rp.value=OTA.cfg.own===DEF_OWN?OTA.cfg.repo:OTA.cfg.own+"/"+OTA.cfg.repo;
 Q("#otaBr").value=OTA.cfg.br;Q("#otaAuto").checked=OTA.cfg.auto;
-rp.addEventListener("change",function(){
-var v=rp.value.trim().replace(/^\/+|\/+$/g,"");
+rp.addEventListener("change",function(){var v=rp.value.trim().replace(/^\/+|\/+$/g,"");
 if(v.indexOf("/")>0){var a=v.split("/");OTA.cfg.own=a[0].trim()||DEF_OWN;OTA.cfg.repo=a.slice(1).join("/").trim()||OTA.cfg.repo}
 else if(v)OTA.cfg.repo=v;
 rp.value=OTA.cfg.own===DEF_OWN?OTA.cfg.repo:OTA.cfg.own+"/"+OTA.cfg.repo;
-otaCfgSave();OTA.remote=null;OTA.sig="";otaRender();otaLog("⚙️","Источник: "+otaBase())});
-Q("#otaBr").addEventListener("change",function(e){OTA.cfg.br=e.target.value.trim()||"main";e.target.value=OTA.cfg.br;
-otaCfgSave();OTA.remote=null;OTA.sig="";otaRender();otaLog("⚙️","Ветка: "+OTA.cfg.br)});
+otaCfgSave();OTA.remote=null;OTA.sig="";otaRender()});
+Q("#otaBr").addEventListener("change",function(e){OTA.cfg.br=e.target.value.trim()||"main";e.target.value=OTA.cfg.br;otaCfgSave();OTA.sig="";otaRender()});
 [rp,Q("#otaBr")].forEach(function(el){el.addEventListener("focus",function(){pending=true});el.addEventListener("blur",function(){setTimeout(refresh,80)})});
-Q("#otaAuto").addEventListener("change",function(e){OTA.cfg.auto=e.target.checked;otaCfgSave();
-otaLog("⚙️","Автопроверка: "+(e.target.checked?"вкл":"выкл"));F.S.p("tap")});
+Q("#otaAuto").addEventListener("change",function(e){OTA.cfg.auto=e.target.checked;otaCfgSave();F.S.p("tap")});
 card.addEventListener("pointerdown",function(e){e.stopPropagation()},true);
-card.addEventListener("click",function(e){
-var t=e.target.closest?e.target.closest("[data-ota]"):null;if(!t)return;e.stopPropagation();
+card.addEventListener("click",function(e){var t=e.target.closest?e.target.closest("[data-ota]"):null;if(!t)return;e.stopPropagation();
 var a=t.dataset.ota;F.S.p("tap");
-if(a==="check")otaCheck(false,false);
-else if(a==="force")otaCheck(true,false);
-else if(a==="apply")otaApply();
-else if(a==="reset")otaReset()});
-otaLog("🔗",otaBase());
-if(OTA.cache)otaLog("💾","В кэше v"+OTA.cache.v+" · "+otaKb(OTA.cache.bytes||OTA.cache.game.length));
-OTA.sig="";otaRender()}
-
-/* ---------- лобби и украшения ---------- */
+if(a==="check")otaCheck(false,false);else if(a==="force")otaCheck(true,false);
+else if(a==="apply")otaApply();else if(a==="reset")otaReset()});
+otaLog("🔗",otaBase());OTA.sig="";otaRender()}
 function locks(){var on=N.state==="on",host=N.host||!on;
 ["sqR","leadB"].forEach(function(id){var box=document.getElementById(id);if(!box)return;
 [].forEach.call(box.querySelectorAll("[data-act]"),function(b){var a=b.dataset.act;
@@ -696,15 +629,20 @@ var box=document.getElementById("labGps");
 if(!box){box=document.createElement("div");box.id="labGps";var p2=lab.querySelector(".pub");
 if(p2&&p2.parentNode)p2.parentNode.insertBefore(box,p2);else lab.appendChild(box);
 box.addEventListener("click",function(e){var t=e.target.closest?e.target.closest("[data-fs]"):null;if(!t)return;
-if(t.dataset.fs==="grab"){F.S.p("tap");grab(function(){decorateLab();F.TS("📍","Точка снимка запомнена")})}})}
-var txt=lastPos?"📍 Точка снимка запомнена · ±"+lastPos.acc+" м":"📍 Точка не захвачена — радар у игроков не заработает";
-if(box.dataset.sig===txt)return;box.dataset.sig=txt;
+if(t.dataset.fs==="grab"){F.S.p("tap");grab(function(){gpsDone=true;decorateLab();F.TS("📍","Точка запомнена")})}})}
+var txt=lastPos?"📍 Точка снимка запомнена · ±"+lastPos.acc+" м":"📍 Точка не захвачена — радар не заработает";
+if(box.dataset.sig!==txt){box.dataset.sig=txt;
 box.innerHTML='<span style="flex:1">'+txt+'</span><button class="btn bs sm" data-fs="grab">'+(lastPos?"↻ Обновить":"Захватить")+'</button>'}
+var shot=Q("#clrB"),has=!!(shot&&shot.style.display!=="none");
+if(has&&!hadPhoto){hadPhoto=true;gpsDone=false;gpsPending=false;lastPos=null;box.dataset.sig=""}
+if(!has&&hadPhoto){hadPhoto=false;gpsDone=false;gpsPending=false}
+if(has&&!gpsDone&&!gpsPending&&!lastPos){gpsPending=true;
+grab(function(){gpsPending=false;gpsDone=true;decorateLab();F.TS("📍","Точка снимка запомнена")},
+function(){gpsPending=false;gpsDone=true;decorateLab()})}}
 function lobbyCount(){var e=document.getElementById("netShared");if(!e)return;
 var t="📡 Моих мест у отряда: "+mine().filter(function(m){return DEL[m.id]&&DEL[m.id].st==="sent"}).length+" из "+mine().length;
 if(e.textContent!==t)e.textContent=t}
-function lobby(){
-if(typing()){pending=true;return}
+function lobby(){if(typing()){pending=true;return}
 var top=document.getElementById("netTop"),list=document.getElementById("netList"),join=document.getElementById("netJoin");
 if(!top||!list||!join)return;
 var on=N.state==="on",busy=N.state==="conn"||N.state==="recon",host=N.host||!on;
@@ -712,18 +650,18 @@ var jd=(on||busy)?"none":"block";if(join.style.display!==jd)join.style.display=j
 var head;
 if(on||busy){var dc=on?"":(N.state==="conn"?" wait":" off");
 head='<div class="nstat"><span class="ndot'+dc+'"></span>'+N.msg+" · "+(N.host?"ты хост":"подключён")+'<span class="ncnt">'+DB.players.length+'</span></div>'+
-'<div class="ncode">'+N.room+'</div><div class="nrow"><button class="btn bs sm g2" data-net="copy">📋 Код</button><button class="btn sm g2" data-net="invite">💬 Пригласить</button><button class="btn bw sm" data-net="leave">Выйти</button></div>'}
-else{head='<h2 class="sub" style="margin-top:0">🌐 СЕТЕВАЯ ИГРА</h2><p class="tn mu">Один телефон — один игрок. Создай игру и дай друзьям код: места и фото будут приходить всем сами.</p>'+
-'<button class="btn big w" data-net="create" style="margin-top:9px">🌐 Создать игру</button>'}
+'<div class="ncode">'+N.room+'</div>'+
+(N.err?'<p class="note" style="color:#E05555">Сеть: '+F.E(N.err)+'</p>':"")+
+(N.stale&&!N.host?'<div class="nrow"><button class="btn bo sm w" data-net="takehost">👑 Забрать хост — старый молчит</button></div>':"")+
+'<div class="nrow"><button class="btn bs sm g2" data-net="copy">📋 Код</button><button class="btn sm g2" data-net="invite">💬 Пригласить</button><button class="btn bw sm" data-net="leave">Выйти</button></div>'}
+else{head='<h2 class="sub" style="margin-top:0">🌐 СЕТЕВАЯ ИГРА</h2><p class="tn mu">Один телефон — один игрок. Создай игру и дай друзьям код.</p><button class="btn big w" data-net="create" style="margin-top:9px">🌐 Создать игру</button>'}
 if(top.dataset.sig!==head){top.dataset.sig=head;top.innerHTML=head}
 var roster=DB.players.map(function(p){
 var online=!on||p.id===N.me||Date.now()-(p.seen||0)<45000;
 var isL=DB.leaderId===p.id,cls=(p.id===N.me?" me":"")+(isL?" ld":"")+(online?"":" off");
 var act=isL?'<span class="chip on">👑</span>':(host?'<button class="btn bo sm" data-net="lead" data-id="'+p.id+'">👑</button>':"");
 return '<div class="np'+cls+'"><span class="av">'+AV2(p.look,36)+(isL?'<span class="crown">👑</span>':"")+'</span><div class="g2"><div class="nm">'+F.E(p.name)+(p.id===N.me?' <span class="tn mu">(ты)</span>':"")+'</div><div class="s">'+F.E(p.xp+" XP")+'</div></div><span class="ndot'+(online?"":" off")+'"></span>'+act+'</div>'}).join("");
-var tail=(on||busy)?'<div class="nrow" style="margin-top:8px"><button class="btn bg sm w" data-net="push">📡 Разослать мои места</button></div><p class="note" id="netShared"></p>'+
-(DB.players.length<2?'<p class="note">Ждём друзей: «Отряд» → код <b>'+N.room+'</b> → «Войти».</p>':'<p class="note">Места и кадры игроков летают между телефонами сами.</p>')
-:'<p class="note">Без сети можно тренироваться: открой «Тренировку» и сверь свой кадр сам.</p>';
+var tail=(on||busy)?'<div class="nrow" style="margin-top:8px"><button class="btn bg sm w" data-net="push">📡 Разослать мои места</button></div><p class="note" id="netShared"></p>'+(DB.players.length<2?'<p class="note">Ждём друзей: код <b>'+N.room+'</b> → «Войти».</p>':'<p class="note">Места и кадры летают сами.</p>'):'<p class="note">Без сети можно тренироваться одному.</p>';
 var html='<h2 class="sub">'+((on||busy)?"ПРИСОЕДИНИЛИСЬ":"В ОТРЯДЕ")+' · '+DB.players.length+'</h2><div id="netRoster">'+roster+'</div>'+tail;
 if(list.dataset.sig!==html){list.dataset.sig=html;list.innerHTML=html}
 lobbyCount()}
@@ -732,16 +670,11 @@ function setCode(v){var el=codeEl();if(!el)return;el.value=String(v||"").replace
 var e=document.getElementById("netErr");if(e)e.textContent=""}
 function doJoin(){var el=codeEl();if(!el)return;var c=(el.value||"").replace(/\D/g,"");
 if(c.length!==4){var e=document.getElementById("netErr");if(e)e.textContent="Нужно 4 цифры";el.focus();return}
-var e2=document.getElementById("netErr");if(e2)e2.textContent="";
 el.blur();start(c,false)}
-function mountLobby(){
-var sq=document.getElementById("v-squad");if(!sq)return false;
+function mountLobby(){var sq=document.getElementById("v-squad");if(!sq)return false;
 if(document.getElementById("netLobby"))return true;
 var d=document.createElement("div");d.id="netLobby";sq.insertBefore(d,sq.firstChild);
-d.innerHTML='<div class="pan"><div id="netTop"></div><div id="netJoin"><div class="njoin">'+
-'<input id="netCode" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="Код из 4 цифр" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">'+
-'<button class="btn bw sm" data-net="paste">📋</button><button class="btn bg" data-net="join">🔑 Войти</button></div>'+
-'<div class="err2" id="netErr"></div></div><div id="netList"></div></div>';
+d.innerHTML='<div class="pan"><div id="netTop"></div><div id="netJoin"><div class="njoin"><input id="netCode" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="Код из 4 цифр" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button class="btn bw sm" data-net="paste">📋</button><button class="btn bg" data-net="join">🔑 Войти</button></div><div class="err2" id="netErr"></div></div><div id="netList"></div></div>';
 var inp=d.querySelector("#netCode");
 inp.addEventListener("input",function(){var v=inp.value.replace(/\D/g,"").slice(0,4);if(inp.value!==v)inp.value=v;
 var e=document.getElementById("netErr");if(e)e.textContent=""});
@@ -753,16 +686,16 @@ d.addEventListener("click",function(e){var t=e.target.closest?e.target.closest("
 var a=t.dataset.net;F.S.p("tap");
 if(a==="create")start(String(Math.floor(1000+Math.random()*9000)),true);
 else if(a==="join")doJoin();
-else if(a==="paste"){if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(function(x){setCode(x);F.TS("📋","Код вставлен")},function(){F.TS("⚠️","Вставь код вручную")});else F.TS("⚠️","Вставь код вручную")}
+else if(a==="paste"){if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(function(x){setCode(x);F.TS("📋","Код вставлен")},function(err){warn("clipboard",err);F.TS("⚠️","Вставь вручную")});else F.TS("⚠️","Вставь вручную")}
 else if(a==="leave")leave();
-else if(a==="push"){mine().forEach(function(m){DEL[m.id]={st:"wait",n:0}});push(true);F.TS("📡","Отправляю места отряду")}
+else if(a==="push"){mine().forEach(function(m){DEL[m.id]={st:"wait",n:0}});push(true);F.TS("📡","Отправляю места")}
 else if(a==="lead"){F.SETL(t.dataset.id);DB.leaderMode="manual";F.SAVE();
 if(N.host)broadcast();else pub("a",{t:"hb",from:N.me,p:prof()});lobby();schedule()}
-else if(a==="copy"){if(navigator.clipboard)navigator.clipboard.writeText(N.room).then(function(){F.TS("📋","Код скопирован")}).catch(function(){F.TS("🔑","Код: "+N.room)});else F.TS("🔑","Код: "+N.room)}
-else if(a==="invite"){F.TS("🔑","Код игры: "+N.room);F.CHAT()}});
+else if(a==="copy"){if(navigator.clipboard)navigator.clipboard.writeText(N.room).then(function(){F.TS("📋","Код скопирован")},function(err){warn("clipboard",err);F.TS("🔑","Код: "+N.room)});else F.TS("🔑","Код: "+N.room)}
+else if(a==="invite"){F.TS("🔑","Код игры: "+N.room);F.CHAT()}
+else if(a==="takehost"){N.host=true;N.stale=false;DB.net.host=true;F.SAVE();broadcast();lobby();schedule();F.TS("👑","Ты теперь хост")}});
 lobby();return true}
-function mount(){
-mountLobby();
+function mount(){mountLobby();
 ["fsSeek","fsLead","fsHelp"].forEach(function(id){if(!document.getElementById(id)){var e=document.createElement("div");e.id=id;document.body.appendChild(e)}});
 Q("#fsSeek").addEventListener("click",onSeekClick);
 Q("#fsLead").addEventListener("click",onLeadClick);
@@ -770,8 +703,7 @@ otaMount();applyDecor();
 MO=new MutationObserver(function(){schedule()});
 moEls=["cont","mc","ob","sqR","leadB","board","v-lab"].map(function(id){return document.getElementById(id)}).filter(Boolean);
 moEls.forEach(function(el){MO.observe(el,{childList:true,subtree:true})});
-guard=setInterval(function(){
-if(dead)return;
+guard=setInterval(function(){if(dead)return;
 if(!document.getElementById("netLobby"))mountLobby();
 if(!document.getElementById("otaCard"))otaMount();
 if(!document.getElementById("labGps"))decorateLab();
@@ -791,38 +723,14 @@ else if(a==="help")openHelp();
 else if(a==="ok")judge(id,true);
 else if(a==="no")judge(id,false);
 else if(a==="undo"){var s=DB.subs.filter(function(x){return x.id===id})[0];
-if(s){s.st="wait";s.by="";F.SAVE();if(N.host)broadcast();else pub("a",{t:"ver",from:N.me,id:id,ok:false});renderLead();schedule()}}}
-function refresh(){
-if(typing()){pending=true;return}
+if(s){s.st="wait";s.by="";F.SAVE();if(N.host)broadcast();renderLead();schedule()}}}
+function refresh(){if(typing()){pending=true;return}
 if(N.state==="on")push();else mine().forEach(function(m){if(!DEL[m.id])DEL[m.id]={st:"off",n:0}});
 lobby();schedule();pending=false}
-function openHelp(){
-var o=Q("#fsHelp");
-o.innerHTML='<div class="fsHelpCard"><h3>🧭 '+NAME+' · как играть<button class="btn bw sm" data-hh style="margin-left:auto">✕</button></h3>'+
-'<p>Никаких вариантов ответа и подсказок. Только фото, ноги и глаз.</p>'+
-'<h4>Ведущий</h4><div class="hhSteps">'+
-'<div class="hhStep"><b>1</b><span>«Создать» → снимает место, пишет название и жмёт «Захватить» — телефон запоминает GPS-точку кадра.</span></div>'+
-'<div class="hhStep"><b>2</b><span>Публикует. Место мгновенно появляется у всего отряда на доске.</span></div>'+
-'<div class="hhStep"><b>3</b><span>«Проверка фото» → сравнивает свой кадр с присланным и жмёт «Это то место» или «Не то».</span></div></div>'+
-'<h4>Искатель</h4><div class="hhSteps">'+
-'<div class="hhStep"><b>1</b><span>Открывает место на доске и смотрит фото. Узнал — идёт туда.</span></div>'+
-'<div class="hhStep"><b>2</b><span>Не узнал — «Включить радар»: мигает жёлтая точка снимка, синяя точка — ты, расстояние в метрах.</span></div>'+
-'<div class="hhStep"><b>3</b><span>Доходит, встаёт в ту же точку и снимает <b>с того же ракурса</b>. Отправляет кадр ведущему.</span></div>'+
-'<div class="hhStep"><b>4</b><span>Ведущий подтвердил — 🏆 и XP. Отклонил — можно переснять и отправить снова.</span></div></div>'+
-'<h4>Что показывает радар</h4><div class="hhGrid">'+
-'<div class="hhM"><b>Жёлтая точка</b><em>Место, где стоял ведущий. Пульсирует, чтобы её было видно.</em></div>'+
-'<div class="hhM"><b>Синяя точка</b><em>Ты. Голубой круг вокруг — погрешность GPS в метрах.</em></div>'+
-'<div class="hhM"><b>Метры</b><em>Реальное расстояние до точки, пересчитывается каждый тик GPS.</em></div>'+
-'<div class="hhM"><b>Кольца</b><em>Масштаб подстраивается сам: чем ближе, тем мельче деления.</em></div>'+
-'<div class="hhM"><b>Температура</b><em>Далеко → прохладно → тепло → очень горячо → «ты на месте».</em></div>'+
-'<div class="hhM"><b>Буква С</b><em>Север сверху. Пунктир ведёт от тебя к цели.</em></div></div>'+
-'<h4>Агент</h4><p>Причёски отдельные для мальчиков и девочек, цвет волос, глаз, кожи и костюма, шляпы, очки и рамки — всё применяется сразу.</p>'+
-'<h4>Обновления</h4><p>Настройки → «Обновления игры» → «Проверить», затем «Применить». Игра перезапустится на новой версии без переустановки APK.</p>'+
-'<div class="row" style="margin-top:12px"><button class="btn bg big w" data-hh>Понятно, играем 🧭</button></div></div>';
+function openHelp(){var o=Q("#fsHelp");
+o.innerHTML='<div class="fsHelpCard"><h3>🧭 '+NAME+' · как играть<button class="btn bw sm" data-hh style="margin-left:auto">✕</button></h3><p>Никаких вариантов ответа. Только фото, ноги и глаз.</p><h4>Ведущий</h4><div class="hhSteps"><div class="hhStep"><b>1</b><span>«Создать» → снимает место, пишет название. GPS-точка берётся сама после закрытия камеры.</span></div><div class="hhStep"><b>2</b><span>Публикует — место появляется у всего отряда.</span></div><div class="hhStep"><b>3</b><span>«Проверка фото» → сравнивает кадры и подтверждает.</span></div></div><h4>Искатель</h4><div class="hhSteps"><div class="hhStep"><b>1</b><span>Открывает место, смотрит фото, идёт туда.</span></div><div class="hhStep"><b>2</b><span>Не узнал — радар: жёлтая точка снимка, синяя — ты, метры вживую.</span></div><div class="hhStep"><b>3</b><span>Снимает с того же ракурса и отправляет ведущему.</span></div><div class="hhStep"><b>4</b><span>Подтвердил — 🏆 и XP. Отклонил — переснять.</span></div></div><h4>Сеть</h4><p>Если брокер отказал или обрыв — причина пишется в «Отряде», сервер меняется сам. Хост не отбирается автоматически: кнопка появляется после 30 с тишины.</p><div class="row" style="margin-top:12px"><button class="btn bg big w" data-hh>Понятно 🧭</button></div></div>';
 o.classList.add("on");
 o.onclick=function(e){if(e.target===o||(e.target.closest&&e.target.closest("[data-hh]"))){F.S.p("tap");o.classList.remove("on")}}}
-
-/* ---------- события и запуск ---------- */
 function onDocClick(e){
 if(e.target.closest&&(e.target.closest("#netLobby")||e.target.closest("#otaCard")))return;
 var c=e.target.closest?e.target.closest("[data-act]"):null;
@@ -832,24 +740,22 @@ var m=DB.missions.filter(function(x){return x.id===c.dataset.id})[0];if(!m)retur
 if(m.authorId===N.me)openLead();else openSeek(m);return}
 if(a==="hunt"||a==="shhunt"||a==="hstart"){e.stopPropagation();e.preventDefault();F.CM();openLead();return}
 if(a==="help"){e.stopPropagation();e.preventDefault();F.CM();openHelp();return}
-if(a==="capture"){setTimeout(function(){grab(function(){decorateLab()})},1200)}
 if(a==="publish"){setTimeout(function(){
 var m=window.MM;
 if(m){m.decoys=[];
-if(!m.gps&&lastPos){m.gps={lat:lastPos.lat,lng:lastPos.lng,r:25};F.TS("📍","Точка снимка прикреплена к месту")}
+if(!m.gps&&lastPos){m.gps={lat:lastPos.lat,lng:lastPos.lng,r:25};F.TS("📍","Точка прикреплена")}
 DEL[m.id]={st:"wait",n:0};F.SAVE();push(true)}
 decorateLab()},220)}}
 setTimeout(refresh,140)}
 function onFocusOut(){setTimeout(refresh,90)}
-function onUnload(){try{if(N.state==="on")pub("a",{t:"leave",from:N.me})}catch(e){}}
+function onUnload(){try{if(N.state==="on")pub("a",{t:"leave",from:N.me})}catch(err){warn("unload",err)}}
 document.addEventListener("click",onDocClick,true);
 document.addEventListener("focusout",onFocusOut);
 window.addEventListener("beforeunload",onUnload);
 window.addEventListener("pagehide",onUnload);
-
 window.__fsNetStop=function(){
 dead=true;N.dead=true;stop();clearInterval(guard);
-if(MO){try{MO.disconnect()}catch(e){}MO=null}
+if(MO){try{MO.disconnect()}catch(err){warn("mo-stop",err)}MO=null}
 if(decorRaf){cancelAnimationFrame(decorRaf);decorRaf=0}
 stopRadar();
 document.removeEventListener("click",onDocClick,true);
@@ -858,12 +764,11 @@ window.removeEventListener("beforeunload",onUnload);
 window.removeEventListener("pagehide",onUnload);
 ["netLobby","otaCard","fsSeek","fsLead","fsHelp","labGps","fsNetStyle"].forEach(function(id){
 var el=document.getElementById(id);if(el&&el.parentNode)el.parentNode.removeChild(el)})};
-
 try{
 if(!(DB.net&&DB.net.room))solo();
 mount();F.TOP();F.DRAW();
-try{if(!localStorage.getItem("fs_help_sl")){localStorage.setItem("fs_help_sl","1");setTimeout(openHelp,700)}}catch(e){}
+try{if(!localStorage.getItem("fs_help_sl")){localStorage.setItem("fs_help_sl","1");setTimeout(openHelp,700)}}catch(err){warn("help-flag",err)}
 if(DB.net&&DB.net.room){N.me=DB.net.me||DB.activeId;start(DB.net.room,!!DB.net.host)}
 if(OTA.cfg.auto)setTimeout(function(){if(!dead)otaCheck(false,true)},3200);
-}catch(e){fatal(e.message)}
+}catch(err){warn("boot",err);fatal(err.message)}
 })();
